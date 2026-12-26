@@ -1,4 +1,5 @@
 let catalogSets=[], boardTab='sets', boardSetId=null, boardTeam='all', boardStatus='all';
+let boardQuery='';
 function boardSets(){return room?.sets||catalogSets}
 function saleMap(){return new Map((room?.sales||[]).map(s=>[s.player,s]))}
 function setForPlayer(id){return boardSets().find(s=>s.players.includes(id))}
@@ -25,14 +26,31 @@ function boardSetsView(){
  const sets=boardSets();if(!sets.length)return '<p class="muted">Loading player sets…</p>';
  const active=sets.find(s=>s.id===boardSetId)||sets.find(s=>s.id===room?.currentSet)||sets[0];
  const sales=saleMap(),count=active.players.filter(id=>sales.has(id)).length;
+ const liveIndex=sets.findIndex(s=>s.id===room?.currentSet),next=liveIndex>=0?sets[liveIndex+1]:null;
+ if(boardQuery){
+  const matches=players.filter(p=>(p.name+' '+p.role+' '+p.country).toLowerCase().includes(boardQuery.toLowerCase()));
+  return '<div class="board-toolbar"><label>Search players<input id="board-search" value="'+esc(boardQuery)+'" placeholder="Name, role or country"></label></div>'+
+  '<div class="panel board-panel">'+matches.map(p=>boardRow(p.id,sales,true)).join('')+(!matches.length?'<p class="squad-empty">No matches.</p>':'')+'</div>';
+ }
  return '<div class="panel board-panel"><div class="board-toolbar"><label>Player set<select id="board-set-select">'+sets.map(s=>'<option value="'+esc(s.id)+'" '+(s.id===active.id?'selected':'')+'>'+esc(s.id+' · '+s.name)+'</option>').join('')+'</select></label>'+
- '<button class="btn secondary" data-action="follow-set">'+icon('bolt',16)+'Follow live set</button></div>'+
+ '<label>Search players<input id="board-search" placeholder="Name, role or country"></label>'+
+ '<button class="btn secondary" data-action="follow-set">'+icon('bolt',16)+'Follow live set</button>'+
+ (next?'<button class="btn secondary" data-next-set="'+esc(next.id)+'">Next set · '+esc(next.name)+'</button>':'')+'</div>'+
  '<div class="board-set-head"><div><span class="eyebrow">'+esc(active.id)+'</span><h3>'+esc(active.name)+'</h3></div><span class="tag">'+(room&&room.phase!=='lobby'?count+' / '+active.players.length+' completed':active.players.length+' players')+'</span></div>'+
  (room?.currentSet===active.id?'<div class="board-live-note"><i class="pulse"></i> Live set · '+esc(P(room.current)?.name||'')+' is on the block</div>':'')+
  '<div class="board-columns"><span>Player</span><span>Team</span><span>Price</span><span>Status</span></div>'+
- '<p class="board-order-note">Players are called in random order within each set.</p>'+
+ '<p class="board-order-note">Players are called in random order within each set. Upcoming players are marked Upcoming.</p>'+
  [...active.players].sort((a,b)=>(P(a)?.name||'').localeCompare(P(b)?.name||'')).map(id=>boardRow(id,sales)).join('')+'</div>';
 }
+document.addEventListener('input',e=>{
+ if(e.target.id==='board-search'){
+  boardQuery=e.target.value;const pos=e.target.selectionStart;render();
+  const input=$('#board-search');if(input){input.focus();input.setSelectionRange(pos,pos)}
+ }
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-next-set]');if(b){boardSetId=b.dataset.nextSet;boardQuery='';render()}
+});
 function boardSquadsView(){
  if(!room)return '<div class="empty-strip">Create or join a room to see franchise squads.</div>';
  const sales=saleMap();

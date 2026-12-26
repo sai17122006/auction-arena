@@ -27,11 +27,13 @@ To change the port, set the `PORT` environment variable before starting the serv
 
 The server listens on all network interfaces. Your firewall must allow the chosen port on your private network. If the address list contains several network adapters, try the address belonging to your Wi-Fi or Ethernet connection. A `localhost` link only works on the computer running the server.
 
-Separate browser tabs can join as different managers. Each tab keeps its own session. Use **Browse rooms → Your saved rooms** to resume a previous session on the same browser. Keep session tokens private.
+Separate browser tabs can join as different managers. Each tab keeps its own session and reconnects to its team after a connection drop. Keep session tokens private. Completed rooms are cleared from the browser session when you leave the results.
 
 ### Play over the internet
 
 Deploy this folder to a Node.js hosting service or a container host with a public HTTPS address. Run **one server instance** with a persistent writable disk. Set `ARENA_DATA_FILE` to a file on that disk. If the host supplies a port, set `PORT` to that value. Set `PUBLIC_URL` to the public HTTPS origin, such as `https://your-arena.example`, if you also access the server locally. Ensure the proxy streams `/api/events` without buffering.
+
+**Render free hosting:** the default filesystem is ephemeral. Rooms can disappear when the instance sleeps, restarts or redeploys. Finish an auction in one sitting and avoid deployments during a game. For durable rooms, use a persistent disk on a supported plan and point `ARENA_DATA_FILE` at it. Setting the variable alone does not make storage persistent.
 
 A Dockerfile is included. For a local container test, run
 
@@ -63,6 +65,8 @@ This is an independent fan project. It is not affiliated with the BCCI, IPL or a
 
 ## Development
 
-Run `node --test test.js` to check the multiplayer lifecycle, host permissions, purse checks, mini retention and bots.
+Run `node --test test.js` to check the multiplayer lifecycle, host permissions, purse checks, mini retention, bots, RTM, the unsold round and overseas limits. On Windows you can use ` .\runtime\node.exe --test .\test.js` from this folder.
+
+The auction clock synchronizes with server time. The live screen updates changed elements in place. On phones, the bid controls stay visible and squad, teams and chat use tabs. Player portraits are compressed WebP files. Wishlists stay in the browser. Effects and voice announcements have separate controls in the auction menu. Voice and vibration availability depend on the browser and device.
 
 The server saves rooms to `rooms.json` beside `server.js`. Set `ARENA_DATA_FILE` to use another writable path. Room session tokens are stored in browser storage for resuming. This is a single-instance prototype with no account system. A public production deployment should add rate limiting, expiry, monitoring and a managed database.

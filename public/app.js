@@ -31,15 +31,31 @@ const nav=[['lobby','grid','Lobby overview'],['auction','hammer','Auction room']
 let players=[],teams=[],room=null,stream=null,view=location.hash.slice(1)||'lobby',modal=null,publicRooms=[],online=true,search='',roleFilter='All',selectedXI=new Set(),retained=new Set(),lastRoomPhase='',mobileNav=false;
 let session;
 try {
- session=JSON.parse(sessionStorage.getItem('arena-session')||localStorage.getItem('arena-session')||'null');
- if(session){sessionStorage.setItem('arena-session',JSON.stringify(session));localStorage.removeItem('arena-session')}
+ session=JSON.parse(sessionStorage.getItem('arena-session')||'null');
+ localStorage.removeItem('arena-session');localStorage.removeItem('arena-saved-rooms');
 }catch{}
-function savedRooms(){try{return JSON.parse(localStorage.getItem('arena-saved-rooms')||'[]')}catch{return []}}
-function rememberRoom(s,r){
- const entry={...s,name:r.name,team:r.myTeam};
- localStorage.setItem('arena-saved-rooms',JSON.stringify([entry,...savedRooms().filter(x=>x.code!==s.code)].slice(0,20)));
+function clearFinishedRoom(){
+ if(room?.phase!=='finished')return;
+ if(stream)stream.close();
+ stream=null;room=null;session=null;sessionStorage.removeItem('arena-session');
+ boardSetId=null;boardTeam='all';boardStatus='all';
 }
 let guest=localStorage.getItem('arena-name')||'Guest manager';
+let serverOffset=0,clockSampleRTT=Infinity;
+function serverTime(){return Date.now()+serverOffset}
+function syncClock(serverNow,sent,received){
+ if(!Number.isFinite(serverNow))return;
+ if(Number.isFinite(sent)){
+  const rtt=received-sent;
+  if(rtt<=clockSampleRTT*1.5){serverOffset=serverNow-(sent+received)/2;clockSampleRTT=rtt}
+ }else if(clockSampleRTT===Infinity)serverOffset=serverNow-Date.now();
+}
+let wishlist;try{wishlist=new Set(JSON.parse(localStorage.getItem('arena-wishlist')||'[]'))}catch{wishlist=new Set()}
+function wishButton(id){return '<button type="button" class="wish-btn '+(wishlist.has(id)?'wished':'')+'" data-wish="'+esc(id)+'" aria-label="'+(wishlist.has(id)?'Remove from':'Add to')+' private wishlist" aria-pressed="'+wishlist.has(id)+'">★</button>'}
+function toggleWish(id){
+ if(wishlist.has(id))wishlist.delete(id);else wishlist.add(id);
+ localStorage.setItem('arena-wishlist',JSON.stringify([...wishlist]));toast(wishlist.has(id)?'Added to your private wishlist.':'Removed from wishlist.');
+}
 const P=id=>players.find(p=>p.id===id);
 const T=id=>teams.find(t=>t.id===id)||{id:id||'—',name:id||'Unknown',color:'#ec7941',city:''};
 function crest(t,sz=54){
@@ -57,13 +73,15 @@ function crest(t,sz=54){
  return '<svg class="crest" width="'+sz+'" height="'+sz+'" viewBox="0 0 56 60" aria-hidden="true"><path d="M28 2 51 9v24c0 11-12 19-23 25C17 52 5 44 5 33V9z" fill="'+c+'" fill-opacity=".12" stroke="'+c+'" stroke-width="1.6"/><path d="M28 6 47 12v20c0 9-10 16-19 21C19 48 9 41 9 32V12z" fill="none" stroke="'+c+'" stroke-opacity=".5"/><g fill="'+c+'" stroke="'+c+'" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">'+(marks[t.mark]||marks.shield)+'</g><path d="M21 43h14" stroke="'+c+'" stroke-width="2"/></svg>';
 }
 async function api(route,body={}){
+ const sent=Date.now();
  const res=await fetch('/api/'+route,{method:'POST',headers:{'Content-Type':'application/json',...(session?.token?{Authorization:'Bearer '+session.token}:{})},body:JSON.stringify(body)});
- const data=await res.json(); if(!res.ok)throw Error(data.error||'Request failed');return data;
+ const data=await res.json();if(!res.ok)throw Error(data.error||'Request failed');
+ syncClock(data.serverNow||data.room?.serverNow,sent,Date.now());return data;
 }
 let toastTimer;
 function toast(msg){$('#toast').textContent=msg;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),3000)}
-function go(v){view=v;mobileNav=false;location.hash=v;closeModal();if(v==='rooms')refreshRooms();render()}
-window.addEventListener('hashchange',()=>{view=location.hash.slice(1)||'lobby';if(view==='rooms')refreshRooms();render()});
+function go(v){if(!['auction','standings','board'].includes(v))clearFinishedRoom();view=v;mobileNav=false;location.hash=v;closeModal();if(v==='rooms')refreshRooms();render()}
+window.addEventListener('hashchange',()=>{view=location.hash.slice(1)||'lobby';if(!['auction','standings','board'].includes(view))clearFinishedRoom();if(view==='rooms')refreshRooms();render()});
 async function refreshRooms(){try{publicRooms=await api('rooms');if(view==='rooms'||view==='lobby')render()}catch{online=false}}
 function sidebar(){
  const item=([id,ic,label])=>'<button class="nav-item '+(view===id?'active':'')+'" data-go="'+id+'">'+icon(ic)+'<span>'+label+'</span>'+(id==='auction'&&room?'<i class="nav-dot"></i>':'')+'</button>';
@@ -73,7 +91,7 @@ function topbar(){
  const title=nav.find(n=>n[0]===view)?.[2]||'Lobby overview';
  return '<header class="topbar"><button class="mobile-menu icon-btn" data-action="menu" aria-label="Open navigation">'+icon('menu')+'</button><div class="breadcrumb"><span>Arena</span>'+icon('chevron',14)+'<b>'+title+'</b></div><div class="top-right"><span class="online"><i></i>'+(online?'Server online':'Connecting')+'</span><span class="top-divider"></span><button class="profile-btn" data-modal="profile"><span class="avatar">'+esc(guest.charAt(0).toUpperCase())+'</span><span>'+esc(guest)+'</span></button></div></header>';
 }
-function hero(){return '<section class="hero"><div class="hero-copy"><div class="eyebrow"><span class="eyebrow-line"></span> IPL AUCTION SIMULATOR</div><h1>Build your <em>dynasty.</em></h1><p>Run the auction. Build your squad. Lead your franchise to the top with friends in a live IPL auction.</p><div class="hero-actions"><button class="btn primary" data-modal="create">'+icon('plus',19)+'Create auction room</button><button class="btn secondary" data-modal="join">'+icon('code',18)+'Join with code</button></div></div><div class="hero-art"><div class="hero-ring"></div><img src="/assets/virat-spotlight.png" alt="Virat Kohli"><div class="spotlight"><i></i><span><small>PLAYER SPOTLIGHT</small><b>Virat Kohli</b></span></div></div><div class="hero-index">01 / 01</div></section>'}
+function hero(){return '<section class="hero"><div class="hero-copy"><div class="eyebrow"><span class="eyebrow-line"></span> IPL AUCTION SIMULATOR</div><h1>Build your <em>dynasty.</em></h1><p>Run the auction. Build your squad. Lead your franchise to the top with friends in a live IPL auction.</p><div class="hero-actions"><button class="btn primary" data-modal="create">'+icon('plus',19)+'Create auction room</button><button class="btn secondary" data-modal="join">'+icon('code',18)+'Join with code</button></div></div><div class="hero-art"><div class="hero-ring"></div><img src="/assets/virat-spotlight.webp" alt="Virat Kohli"><div class="spotlight"><i></i><span><small>PLAYER SPOTLIGHT</small><b>Virat Kohli</b></span></div></div><div class="hero-index">01 / 01</div></section>'}
 function metrics(){
  return '<div class="metrics">'+[['shield','10','IPL franchises',''],['wallet','₹120 Cr','Mega auction purse',''],['users','15–25','Squad size options','']].map(([ic,val,label])=>'<div class="metric"><div class="metric-icon">'+icon(ic,23)+'</div><div><strong>'+val+'</strong><small>'+label+'</small></div></div>').join('')+'</div>';
 }

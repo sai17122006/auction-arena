@@ -57,7 +57,7 @@
     "country": "India",
     "team": "MI",
     "base": 2,
-    "image": "/assets/rohit-sharma.png",
+    "image": "/assets/rohit-sharma.webp",
     "stats": {
       "Matches": 257,
       "Runs": 6628,
@@ -74,7 +74,7 @@
     "country": "West Indies",
     "team": "LSG",
     "base": 2,
-    "image": "/assets/nicholas-pooran.png",
+    "image": "/assets/nicholas-pooran.webp",
     "stats": {
       "Matches": 78,
       "Runs": 1920,
@@ -91,7 +91,7 @@
     "country": "India",
     "team": "PBKS",
     "base": 2,
-    "image": "/assets/arshdeep-singh.png",
+    "image": "/assets/arshdeep-singh.webp",
     "stats": {
       "Matches": 65,
       "Runs": 14,
@@ -108,7 +108,7 @@
     "country": "South Africa",
     "team": "SRH",
     "base": 2,
-    "image": "/assets/heinrich-klaasen.png",
+    "image": "/assets/heinrich-klaasen.webp",
     "stats": {
       "Matches": 42,
       "Runs": 1385,
@@ -125,7 +125,7 @@
     "country": "India",
     "team": "RCB",
     "base": 2,
-    "image": "/assets/venkatesh-iyer.png",
+    "image": "/assets/venkatesh-iyer.webp",
     "stats": {
       "Matches": 62,
       "Runs": 1154,
@@ -142,7 +142,7 @@
     "country": "India",
     "team": "RR",
     "base": 2,
-    "image": "/assets/yashasvi-jaiswal.png",
+    "image": "/assets/yashasvi-jaiswal.webp",
     "stats": {
       "Matches": 58,
       "Runs": 2532,
@@ -176,7 +176,7 @@
     "country": "India",
     "team": "LSG",
     "base": 1.5,
-    "image": "/assets/mayank-yadav.png",
+    "image": "/assets/mayank-yadav.webp",
     "stats": {
       "Matches": 4,
       "Runs": 5,
@@ -193,7 +193,7 @@
     "country": "Afghanistan",
     "team": "GT",
     "base": 2,
-    "image": "/assets/rashid-khan.png",
+    "image": "/assets/rashid-khan.webp",
     "stats": {
       "Matches": 119,
       "Runs": 688,
@@ -210,7 +210,7 @@
     "country": "England",
     "team": "GT",
     "base": 2,
-    "image": "/assets/jos-buttler.png",
+    "image": "/assets/jos-buttler.webp",
     "stats": {
       "Matches": 82,
       "Runs": 2838,
@@ -227,7 +227,7 @@
     "country": "India",
     "team": "RR",
     "base": 2,
-    "image": "/assets/ravindra-jadeja.png",
+    "image": "/assets/ravindra-jadeja.webp",
     "stats": {
       "Matches": 226,
       "Runs": 2692,
@@ -244,7 +244,7 @@
     "country": "Afghanistan",
     "team": "CSK",
     "base": 1.5,
-    "image": "/assets/noor-ahmad.png",
+    "image": "/assets/noor-ahmad.webp",
     "stats": {
       "Matches": 12,
       "Runs": 2,
@@ -261,7 +261,7 @@
     "country": "India",
     "team": "PBKS",
     "base": 2,
-    "image": "/assets/yuzvendra-chahal.png",
+    "image": "/assets/yuzvendra-chahal.webp",
     "stats": {
       "Matches": 160,
       "Runs": 79,
@@ -278,7 +278,7 @@
     "country": "India",
     "team": "RR",
     "base": 1.5,
-    "image": "/assets/dhruv-jurel.png",
+    "image": "/assets/dhruv-jurel.webp",
     "stats": {
       "Matches": 16,
       "Runs": 252,
@@ -295,7 +295,7 @@
     "country": "Sri Lanka",
     "team": "KKR",
     "base": 1.5,
-    "image": "/assets/matheesha-pathirana.png",
+    "image": "/assets/matheesha-pathirana.webp",
     "stats": {
       "Matches": 26,
       "Runs": 4,
@@ -312,7 +312,7 @@
     "country": "India",
     "team": "RCB",
     "base": 1.5,
-    "image": "/assets/bhuvneshwar-kumar.png",
+    "image": "/assets/bhuvneshwar-kumar.webp",
     "stats": {
       "Matches": 176,
       "Runs": 317,
@@ -329,7 +329,7 @@
     "country": "India",
     "team": "MI",
     "base": 2,
-    "image": "/assets/suryakumar-yadav.png",
+    "image": "/assets/suryakumar-yadav.webp",
     "stats": {
       "Matches": 145,
       "Runs": 3228,
@@ -346,7 +346,7 @@
     "country": "India",
     "team": "KKR",
     "base": 1.5,
-    "image": "/assets/rinku-singh.png",
+    "image": "/assets/rinku-singh.webp",
     "stats": {
       "Matches": 52,
       "Runs": 1197,
@@ -363,7 +363,7 @@
     "country": "India",
     "team": "MI",
     "base": 2,
-    "image": "/assets/jasprit-bumrah.png",
+    "image": "/assets/jasprit-bumrah.webp",
     "stats": {
       "Matches": 133,
       "Runs": 56,
@@ -380,7 +380,7 @@
     "country": "England",
     "team": "RR",
     "base": 1.5,
-    "image": "/assets/jofra-archer.png",
+    "image": "/assets/jofra-archer.webp",
     "stats": {
       "Matches": 35,
       "Runs": 73,
@@ -397,7 +397,7 @@
     "country": "West Indies",
     "team": "KKR",
     "base": 1.5,
-    "image": "/assets/sunil-narine.png",
+    "image": "/assets/sunil-narine.webp",
     "stats": {
       "Matches": 195,
       "Runs": 4012,
@@ -414,7 +414,7 @@
     "country": "Australia",
     "team": "DC",
     "base": 1.5,
-    "image": "/assets/mitchell-starc.png",
+    "image": "/assets/mitchell-starc.webp",
     "stats": {
       "Matches": 30,
       "Runs": 110,
@@ -431,7 +431,7 @@
     "country": "South Africa",
     "team": "DC",
     "base": 1.5,
-    "image": "/assets/tristan-stubbs.png",
+    "image": "/assets/tristan-stubbs.webp",
     "stats": {
       "Matches": 22,
       "Runs": 341,
@@ -448,7 +448,7 @@
     "country": "West Indies",
     "team": "RR",
     "base": 1.5,
-    "image": "/assets/shimron-hetmyer.png",
+    "image": "/assets/shimron-hetmyer.webp",
     "stats": {
       "Matches": 72,
       "Runs": 1414,
@@ -482,7 +482,7 @@
     "country": "India",
     "team": "KKR",
     "base": 1.5,
-    "image": "/assets/varun-chakaravarthy.png",
+    "image": "/assets/varun-chakaravarthy.webp",
     "stats": {
       "Matches": 62,
       "Runs": 14,
@@ -499,7 +499,7 @@
     "country": "Australia",
     "team": "PBKS",
     "base": 1.5,
-    "image": "/assets/marcus-stoinis.png",
+    "image": "/assets/marcus-stoinis.webp",
     "stats": {
       "Matches": 65,
       "Runs": 1270,
@@ -516,7 +516,7 @@
     "country": "India",
     "team": "GT",
     "base": 1.5,
-    "image": "/assets/mohammed-siraj.png",
+    "image": "/assets/mohammed-siraj.webp",
     "stats": {
       "Matches": 80,
       "Runs": 32,
@@ -533,7 +533,7 @@
     "country": "India",
     "team": "SRH",
     "base": 1.5,
-    "image": "/assets/abhishek-sharma.png",
+    "image": "/assets/abhishek-sharma.webp",
     "stats": {
       "Matches": 77,
       "Runs": 1816,
@@ -550,7 +550,7 @@
     "country": "India",
     "team": "DC",
     "base": 1.5,
-    "image": "/assets/kuldeep-yadav.png",
+    "image": "/assets/kuldeep-yadav.webp",
     "stats": {
       "Matches": 75,
       "Runs": 91,
@@ -584,7 +584,7 @@
     "country": "India",
     "team": "RCB",
     "base": 1,
-    "image": "/assets/krunal-pandya.png",
+    "image": "/assets/krunal-pandya.webp",
     "stats": {
       "Matches": 122,
       "Runs": 1327,
@@ -601,7 +601,7 @@
     "country": "India",
     "team": "RCB",
     "base": 1.5,
-    "image": "/assets/rajat-patidar.png",
+    "image": "/assets/rajat-patidar.webp",
     "stats": {
       "Matches": 33,
       "Runs": 807,
@@ -618,7 +618,7 @@
     "country": "Australia",
     "team": "RCB",
     "base": 1.5,
-    "image": "/assets/josh-hazlewood.png",
+    "image": "/assets/josh-hazlewood.webp",
     "stats": {
       "Matches": 33,
       "Runs": 24,
@@ -635,7 +635,7 @@
     "country": "India",
     "team": "CSK",
     "base": 1,
-    "image": "/assets/kartik-sharma.jpg",
+    "image": "/assets/kartik-sharma.webp",
     "stats": {}
   },
   {
@@ -645,7 +645,7 @@
     "country": "India",
     "team": "RCB",
     "base": 1.5,
-    "image": "/assets/jitesh-sharma.png",
+    "image": "/assets/jitesh-sharma.webp",
     "stats": {
       "Matches": 39,
       "Runs": 553,
@@ -662,7 +662,7 @@
     "country": "England",
     "team": "RCB",
     "base": 1.5,
-    "image": "/assets/phil-salt.png",
+    "image": "/assets/phil-salt.webp",
     "stats": {
       "Matches": 15,
       "Runs": 435,
@@ -689,7 +689,7 @@
     "country": "India",
     "team": "CSK",
     "base": 1.5,
-    "image": "/assets/shivam-dube.png",
+    "image": "/assets/shivam-dube.webp",
     "stats": {
       "Matches": 80,
       "Runs": 1503,
@@ -723,7 +723,7 @@
     "country": "India",
     "team": "RCB",
     "base": 1,
-    "image": "/assets/yash-dayal.png",
+    "image": "/assets/yash-dayal.webp",
     "stats": {
       "Matches": 27,
       "Runs": 18,
@@ -740,7 +740,7 @@
     "country": "India",
     "team": "LSG",
     "base": 1,
-    "image": "/assets/avesh-khan.png",
+    "image": "/assets/avesh-khan.webp",
     "stats": {
       "Matches": 58,
       "Runs": 22,
@@ -757,7 +757,7 @@
     "country": "India",
     "team": "PBKS",
     "base": 1,
-    "image": "/assets/shashank-singh.png",
+    "image": "/assets/shashank-singh.webp",
     "stats": {
       "Matches": 31,
       "Runs": 455,
@@ -774,7 +774,7 @@
     "country": "India",
     "team": "SRH",
     "base": 1,
-    "image": "/assets/harshal-patel.png",
+    "image": "/assets/harshal-patel.webp",
     "stats": {
       "Matches": 114,
       "Runs": 482,
@@ -791,7 +791,7 @@
     "country": "India",
     "team": "GT",
     "base": 1,
-    "image": "/assets/prasidh-krishna.png",
+    "image": "/assets/prasidh-krishna.webp",
     "stats": {
       "Matches": 30,
       "Runs": 18,
@@ -825,7 +825,7 @@
     "country": "India",
     "team": "GT",
     "base": 1,
-    "image": "/assets/sai-sudharsan.png",
+    "image": "/assets/sai-sudharsan.webp",
     "stats": {
       "Matches": 32,
       "Runs": 920,
@@ -842,7 +842,7 @@
     "country": "South Africa",
     "team": "DC",
     "base": 1,
-    "image": "/assets/david-miller.png",
+    "image": "/assets/david-miller.webp",
     "stats": {
       "Matches": 130,
       "Runs": 3020,
@@ -859,7 +859,7 @@
     "country": "India",
     "team": "MI",
     "base": 1,
-    "image": "/assets/naman-dhir.png",
+    "image": "/assets/naman-dhir.webp",
     "stats": {
       "Matches": 4,
       "Runs": 42,
@@ -876,7 +876,7 @@
     "country": "India",
     "team": "KKR",
     "base": 1,
-    "image": "/assets/akash-deep.png",
+    "image": "/assets/akash-deep.webp",
     "stats": {
       "Matches": 14,
       "Runs": 22,
@@ -893,7 +893,7 @@
     "country": "India",
     "team": "RR",
     "base": 1,
-    "image": "/assets/tushar-deshpande.png",
+    "image": "/assets/tushar-deshpande.webp",
     "stats": {
       "Matches": 37,
       "Runs": 20,
@@ -910,7 +910,7 @@
     "country": "India",
     "team": "MI",
     "base": 1,
-    "image": "/assets/deepak-chahar.png",
+    "image": "/assets/deepak-chahar.webp",
     "stats": {
       "Matches": 92,
       "Runs": 203,
@@ -927,7 +927,7 @@
     "country": "India",
     "team": "SRH",
     "base": 1,
-    "image": "/assets/nitish-kumar-reddy.png",
+    "image": "/assets/nitish-kumar-reddy.webp",
     "stats": {
       "Matches": 16,
       "Runs": 380,
@@ -944,7 +944,7 @@
     "country": "South Africa",
     "team": "LSG",
     "base": 1,
-    "image": "/assets/anrich-nortje.png",
+    "image": "/assets/anrich-nortje.webp",
     "stats": {
       "Matches": 44,
       "Runs": 22,
@@ -978,7 +978,7 @@
     "country": "India",
     "team": "DC",
     "base": 1,
-    "image": "/assets/mukesh-kumar.png",
+    "image": "/assets/mukesh-kumar.webp",
     "stats": {
       "Matches": 24,
       "Runs": 8,
@@ -995,7 +995,7 @@
     "country": "South Africa",
     "team": "PBKS",
     "base": 1,
-    "image": "/assets/marco-jansen.png",
+    "image": "/assets/marco-jansen.webp",
     "stats": {
       "Matches": 19,
       "Runs": 210,
@@ -1012,7 +1012,7 @@
     "country": "India",
     "team": "CSK",
     "base": 0.5,
-    "image": "/assets/anshul-kamboj.png",
+    "image": "/assets/anshul-kamboj.webp",
     "stats": {
       "Matches": 11,
       "Runs": 45,
@@ -1029,7 +1029,7 @@
     "country": "India",
     "team": "DC",
     "base": 0.5,
-    "image": "/assets/ashutosh-sharma.png",
+    "image": "/assets/ashutosh-sharma.webp",
     "stats": {
       "Matches": 8,
       "Runs": 122,
@@ -1063,7 +1063,7 @@
     "country": "India",
     "team": "GT",
     "base": 0.5,
-    "image": "/assets/rahul-tewatia.png",
+    "image": "/assets/rahul-tewatia.webp",
     "stats": {
       "Matches": 90,
       "Runs": 1264,
@@ -1080,7 +1080,7 @@
     "country": "India",
     "team": "LSG",
     "base": 0.5,
-    "image": "/assets/ayush-badoni.png",
+    "image": "/assets/ayush-badoni.webp",
     "stats": {
       "Matches": 40,
       "Runs": 824,
@@ -1097,7 +1097,7 @@
     "country": "India",
     "team": "DC",
     "base": 0.5,
-    "image": "/assets/auqib-dar.jpg",
+    "image": "/assets/auqib-dar.webp",
     "stats": {}
   },
   {
@@ -1107,7 +1107,7 @@
     "country": "India",
     "team": "KKR",
     "base": 0.5,
-    "image": "/assets/ramandeep-singh.png",
+    "image": "/assets/ramandeep-singh.webp",
     "stats": {
       "Matches": 24,
       "Runs": 225,
@@ -1124,7 +1124,7 @@
     "country": "India",
     "team": "RCB",
     "base": 0.5,
-    "image": "/assets/devdutt-padikkal.png",
+    "image": "/assets/devdutt-padikkal.webp",
     "stats": {
       "Matches": 58,
       "Runs": 1354,
@@ -1141,7 +1141,7 @@
     "country": "West Indies",
     "team": "MI",
     "base": 0.5,
-    "image": "/assets/sherfane-rutherford.png",
+    "image": "/assets/sherfane-rutherford.webp",
     "stats": {
       "Matches": 24,
       "Runs": 318,
@@ -1175,7 +1175,7 @@
     "country": "India",
     "team": "KKR",
     "base": 0.5,
-    "image": "/assets/harshit-rana.png",
+    "image": "/assets/harshit-rana.webp",
     "stats": {
       "Matches": 17,
       "Runs": 28,
@@ -1192,7 +1192,7 @@
     "country": "England",
     "team": "RCB",
     "base": 0.5,
-    "image": "/assets/jordan-cox.png",
+    "image": "/assets/jordan-cox.webp",
     "stats": {}
   },
   {
@@ -1202,7 +1202,7 @@
     "country": "India",
     "team": "PBKS",
     "base": 0.5,
-    "image": "/assets/prabhsimran-singh.png",
+    "image": "/assets/prabhsimran-singh.webp",
     "stats": {
       "Matches": 21,
       "Runs": 348,
@@ -1219,7 +1219,7 @@
     "country": "India",
     "team": "CSK",
     "base": 0.5,
-    "image": "/assets/khaleel-ahmed.png",
+    "image": "/assets/khaleel-ahmed.webp",
     "stats": {
       "Matches": 71,
       "Runs": 32,
@@ -1236,7 +1236,7 @@
     "country": "India",
     "team": "GT",
     "base": 0.5,
-    "image": "/assets/washington-sundar.png",
+    "image": "/assets/washington-sundar.webp",
     "stats": {
       "Matches": 60,
       "Runs": 486,
@@ -1253,7 +1253,7 @@
     "country": "New Zealand",
     "team": "MI",
     "base": 0.5,
-    "image": "/assets/mitchell-santner.png",
+    "image": "/assets/mitchell-santner.webp",
     "stats": {
       "Matches": 36,
       "Runs": 236,
@@ -1270,7 +1270,7 @@
     "country": "South Africa",
     "team": "CSK",
     "base": 0.5,
-    "image": "/assets/dewald-brevis.png",
+    "image": "/assets/dewald-brevis.webp",
     "stats": {
       "Matches": 14,
       "Runs": 199,
@@ -1287,7 +1287,7 @@
     "country": "Afghanistan",
     "team": "PBKS",
     "base": 0.5,
-    "image": "/assets/azmatullah-omarzai.png",
+    "image": "/assets/azmatullah-omarzai.webp",
     "stats": {
       "Matches": 7,
       "Runs": 84,
@@ -1304,7 +1304,7 @@
     "country": "India",
     "team": "PBKS",
     "base": 0.5,
-    "image": "/assets/priyansh-arya.png",
+    "image": "/assets/priyansh-arya.webp",
     "stats": {
       "Matches": 5,
       "Runs": 35,
@@ -1355,7 +1355,7 @@
     "country": "India",
     "team": "PBKS",
     "base": 0.5,
-    "image": "/assets/nehal-wadhera.png",
+    "image": "/assets/nehal-wadhera.webp",
     "stats": {
       "Matches": 12,
       "Runs": 172,
@@ -1372,7 +1372,7 @@
     "country": "India",
     "team": "CSK",
     "base": 0.5,
-    "image": "/assets/ayush-mhatre.png",
+    "image": "/assets/ayush-mhatre.webp",
     "stats": {}
   },
   {
@@ -1382,7 +1382,7 @@
     "country": "India",
     "team": "CSK",
     "base": 0.5,
-    "image": "/assets/ms-dhoni.png",
+    "image": "/assets/ms-dhoni.webp",
     "stats": {
       "Matches": 264,
       "Runs": 5243,
@@ -1433,7 +1433,7 @@
     "country": "India",
     "team": "MI",
     "base": 1,
-    "image": "/assets/tilak-varma.png",
+    "image": "/assets/tilak-varma.webp",
     "stats": {
       "Matches": 41,
       "Runs": 994,
@@ -1467,7 +1467,7 @@
     "country": "India",
     "team": "GT",
     "base": 0.5,
-    "image": "/assets/shahrukh-khan.png",
+    "image": "/assets/shahrukh-khan.webp",
     "stats": {
       "Matches": 40,
       "Runs": 426,
@@ -1484,7 +1484,7 @@
     "country": "India",
     "team": "LSG",
     "base": 0.5,
-    "image": "/assets/abdul-samad.png",
+    "image": "/assets/abdul-samad.webp",
     "stats": {
       "Matches": 63,
       "Runs": 741,
@@ -1501,7 +1501,7 @@
     "country": "India",
     "team": "MI",
     "base": 0.5,
-    "image": "/assets/shardul-thakur.png",
+    "image": "/assets/shardul-thakur.webp",
     "stats": {
       "Matches": 102,
       "Runs": 584,
@@ -1552,7 +1552,7 @@
     "country": "India",
     "team": "DC",
     "base": 0.5,
-    "image": "/assets/nitish-rana.png",
+    "image": "/assets/nitish-rana.webp",
     "stats": {
       "Matches": 109,
       "Runs": 2443,
@@ -1569,7 +1569,7 @@
     "country": "Australia",
     "team": "CSK",
     "base": 0.5,
-    "image": "/assets/nathan-ellis.png",
+    "image": "/assets/nathan-ellis.webp",
     "stats": {
       "Matches": 21,
       "Runs": 28,
@@ -1603,7 +1603,7 @@
     "country": "India",
     "team": "DC",
     "base": 0.5,
-    "image": "/assets/abhishek-porel.png",
+    "image": "/assets/abhishek-porel.webp",
     "stats": {
       "Matches": 8,
       "Runs": 80,
@@ -1620,7 +1620,7 @@
     "country": "India",
     "team": "LSG",
     "base": 0.5,
-    "image": "/assets/mohsin-khan.png",
+    "image": "/assets/mohsin-khan.webp",
     "stats": {
       "Matches": 11,
       "Runs": 2,
@@ -1637,7 +1637,7 @@
     "country": "Afghanistan",
     "team": "MI",
     "base": 0.5,
-    "image": "/assets/allah-ghazanfar.png",
+    "image": "/assets/allah-ghazanfar.webp",
     "stats": {
       "Matches": 6,
       "Runs": 5,
@@ -1654,7 +1654,7 @@
     "country": "South Africa",
     "team": "LSG",
     "base": 0.5,
-    "image": "/assets/aiden-markram.png",
+    "image": "/assets/aiden-markram.webp",
     "stats": {
       "Matches": 28,
       "Runs": 582,
@@ -1671,7 +1671,7 @@
     "country": "England",
     "team": "RCB",
     "base": 0.5,
-    "image": "/assets/jacob-bethell.png",
+    "image": "/assets/jacob-bethell.webp",
     "stats": {
       "Matches": 3,
       "Runs": 30,
@@ -1688,7 +1688,7 @@
     "country": "Australia",
     "team": "RCB",
     "base": 0.5,
-    "image": "/assets/tim-david.png",
+    "image": "/assets/tim-david.webp",
     "stats": {
       "Matches": 36,
       "Runs": 595,
@@ -1705,7 +1705,7 @@
     "country": "India",
     "team": "KKR",
     "base": 0.5,
-    "image": "/assets/rahul-tripathi.jpg",
+    "image": "/assets/rahul-tripathi.webp",
     "stats": {
       "Matches": 93,
       "Runs": 2313,
@@ -1722,7 +1722,7 @@
     "country": "India",
     "team": "SRH",
     "base": 0.5,
-    "image": "/assets/aniket-verma.png",
+    "image": "/assets/aniket-verma.webp",
     "stats": {
       "Matches": 4,
       "Runs": 18,
@@ -1739,7 +1739,7 @@
     "country": "India",
     "team": "KKR",
     "base": 0.5,
-    "image": "/assets/angkrish-raghuvanshi.png",
+    "image": "/assets/angkrish-raghuvanshi.webp",
     "stats": {
       "Matches": 7,
       "Runs": 88,
@@ -1756,7 +1756,7 @@
     "country": "India",
     "team": "PBKS",
     "base": 0.5,
-    "image": "/assets/vyshak-vijaykumar.png",
+    "image": "/assets/vyshak-vijaykumar.webp",
     "stats": {
       "Matches": 14,
       "Runs": 4,
@@ -1773,7 +1773,7 @@
     "country": "South Africa",
     "team": "MI",
     "base": 0.5,
-    "image": "/assets/ryan-rickelton.png",
+    "image": "/assets/ryan-rickelton.webp",
     "stats": {
       "Matches": 6,
       "Runs": 90,
@@ -1817,7 +1817,7 @@
     "country": "India",
     "team": "KKR",
     "base": 0.5,
-    "image": "/assets/vaibhav-arora.png",
+    "image": "/assets/vaibhav-arora.webp",
     "stats": {
       "Matches": 15,
       "Runs": 10,
@@ -1834,7 +1834,7 @@
     "country": "India",
     "team": "DC",
     "base": 0.5,
-    "image": "/assets/prithvi-shaw.png",
+    "image": "/assets/prithvi-shaw.webp",
     "stats": {
       "Matches": 67,
       "Runs": 1588,
@@ -1851,7 +1851,7 @@
     "country": "New Zealand",
     "team": "GT",
     "base": 0.5,
-    "image": "/assets/glenn-phillips.png",
+    "image": "/assets/glenn-phillips.webp",
     "stats": {
       "Matches": 18,
       "Runs": 283,
@@ -1878,7 +1878,7 @@
     "country": "India",
     "team": "CSK",
     "base": 0.5,
-    "image": "/assets/aman-khan.jpg",
+    "image": "/assets/aman-khan.webp",
     "stats": {}
   },
   {
@@ -1888,7 +1888,7 @@
     "country": "India",
     "team": "KKR",
     "base": 0.5,
-    "image": "/assets/manish-pandey.png",
+    "image": "/assets/manish-pandey.webp",
     "stats": {
       "Matches": 173,
       "Runs": 3563,
@@ -1905,7 +1905,7 @@
     "country": "West Indies",
     "team": "RCB",
     "base": 0.5,
-    "image": "/assets/romario-shepherd.png",
+    "image": "/assets/romario-shepherd.webp",
     "stats": {
       "Matches": 21,
       "Runs": 210,
@@ -1922,7 +1922,7 @@
     "country": "India",
     "team": "CSK",
     "base": 0.5,
-    "image": "/assets/urvil-patel.png",
+    "image": "/assets/urvil-patel.webp",
     "stats": {}
   },
   {
@@ -1932,7 +1932,7 @@
     "country": "India",
     "team": "DC",
     "base": 0.5,
-    "image": "/assets/sameer-rizvi.png",
+    "image": "/assets/sameer-rizvi.webp",
     "stats": {
       "Matches": 7,
       "Runs": 71,
@@ -1959,7 +1959,7 @@
     "country": "India",
     "team": "KKR",
     "base": 0.5,
-    "image": "/assets/umran-malik.jpg",
+    "image": "/assets/umran-malik.webp",
     "stats": {
       "Matches": 28,
       "Runs": 18,
@@ -1976,7 +1976,7 @@
     "country": "West Indies",
     "team": "KKR",
     "base": 0.5,
-    "image": "/assets/rovman-powell.png",
+    "image": "/assets/rovman-powell.webp",
     "stats": {
       "Matches": 36,
       "Runs": 443,
@@ -1993,7 +1993,7 @@
     "country": "India",
     "team": "LSG",
     "base": 0.5,
-    "image": "/assets/m-siddharth.png",
+    "image": "/assets/m-siddharth.webp",
     "stats": {
       "Matches": 12,
       "Runs": 10,
@@ -2010,7 +2010,7 @@
     "country": "Sri Lanka",
     "team": "SRH",
     "base": 0.5,
-    "image": "/assets/kamindu-mendis.png",
+    "image": "/assets/kamindu-mendis.webp",
     "stats": {
       "Matches": 5,
       "Runs": 42,
@@ -2027,7 +2027,7 @@
     "country": "South Africa",
     "team": "LSG",
     "base": 0.5,
-    "image": "/assets/matthew-breetzke.png",
+    "image": "/assets/matthew-breetzke.webp",
     "stats": {
       "Matches": 3,
       "Runs": 20,
@@ -2061,7 +2061,7 @@
     "country": "India",
     "team": "LSG",
     "base": 0.5,
-    "image": "/assets/shahbaz-ahmed.png",
+    "image": "/assets/shahbaz-ahmed.webp",
     "stats": {
       "Matches": 45,
       "Runs": 497,
@@ -2078,7 +2078,7 @@
     "country": "India",
     "team": "RR",
     "base": 0.5,
-    "image": "/assets/vaibhav-suryavanshi.png",
+    "image": "/assets/vaibhav-suryavanshi.webp",
     "stats": {
       "Matches": 5,
       "Runs": 68,
@@ -2095,7 +2095,7 @@
     "country": "Sri Lanka",
     "team": "DC",
     "base": 0.5,
-    "image": "/assets/dushmantha-chameera.png",
+    "image": "/assets/dushmantha-chameera.webp",
     "stats": {
       "Matches": 10,
       "Runs": 10,
@@ -2112,7 +2112,7 @@
     "country": "Sri Lanka",
     "team": "SRH",
     "base": 0.5,
-    "image": "/assets/eshan-malinga.png",
+    "image": "/assets/eshan-malinga.webp",
     "stats": {
       "Matches": 2,
       "Runs": 0,
@@ -2129,7 +2129,7 @@
     "country": "India",
     "team": "SRH",
     "base": 0.5,
-    "image": "/assets/jaydev-unadkat.png",
+    "image": "/assets/jaydev-unadkat.webp",
     "stats": {
       "Matches": 103,
       "Runs": 130,
@@ -2146,7 +2146,7 @@
     "country": "South Africa",
     "team": "DC",
     "base": 0.5,
-    "image": "/assets/lungi-ngidi.png",
+    "image": "/assets/lungi-ngidi.webp",
     "stats": {
       "Matches": 22,
       "Runs": 22,
@@ -2163,7 +2163,7 @@
     "country": "India",
     "team": "GT",
     "base": 0.5,
-    "image": "/assets/jayant-yadav.png",
+    "image": "/assets/jayant-yadav.webp",
     "stats": {
       "Matches": 35,
       "Runs": 136,
@@ -2180,7 +2180,7 @@
     "country": "India",
     "team": "GT",
     "base": 0.5,
-    "image": "/assets/arshad-khan.png",
+    "image": "/assets/arshad-khan.webp",
     "stats": {
       "Matches": 5,
       "Runs": 5,
@@ -2197,7 +2197,7 @@
     "country": "India",
     "team": "PBKS",
     "base": 0.5,
-    "image": "/assets/harpreet-brar.png",
+    "image": "/assets/harpreet-brar.webp",
     "stats": {
       "Matches": 35,
       "Runs": 153,
@@ -2214,7 +2214,7 @@
     "country": "England",
     "team": "CSK",
     "base": 0.5,
-    "image": "/assets/jamie-overton.png",
+    "image": "/assets/jamie-overton.webp",
     "stats": {
       "Matches": 5,
       "Runs": 51,
@@ -2231,7 +2231,7 @@
     "country": "India",
     "team": "RR",
     "base": 0.5,
-    "image": "/assets/kuldeep-sen.png",
+    "image": "/assets/kuldeep-sen.webp",
     "stats": {
       "Matches": 7,
       "Runs": 8,
@@ -2248,7 +2248,7 @@
     "country": "Australia",
     "team": "PBKS",
     "base": 0.5,
-    "image": "/assets/ben-dwarshuis.png",
+    "image": "/assets/ben-dwarshuis.webp",
     "stats": {}
   },
   {
@@ -2258,7 +2258,7 @@
     "country": "South Africa",
     "team": "RR",
     "base": 0.5,
-    "image": "/assets/kwena-maphaka.png",
+    "image": "/assets/kwena-maphaka.webp",
     "stats": {
       "Matches": 3,
       "Runs": 0,
@@ -2275,7 +2275,7 @@
     "country": "India",
     "team": "RR",
     "base": 0.5,
-    "image": "/assets/shubham-dubey.png",
+    "image": "/assets/shubham-dubey.webp",
     "stats": {
       "Matches": 5,
       "Runs": 35,
@@ -2292,7 +2292,7 @@
     "country": "India",
     "team": "DC",
     "base": 0.5,
-    "image": "/assets/vipraj-nigam.png",
+    "image": "/assets/vipraj-nigam.webp",
     "stats": {
       "Matches": 3,
       "Runs": 15,
@@ -2309,7 +2309,7 @@
     "country": "India",
     "team": "GT",
     "base": 0.5,
-    "image": "/assets/gurnoor-brar.png",
+    "image": "/assets/gurnoor-brar.webp",
     "stats": {
       "Matches": 8,
       "Runs": 12,
@@ -2326,7 +2326,7 @@
     "country": "India",
     "team": "KKR",
     "base": 0.5,
-    "image": "/assets/anukul-roy.png",
+    "image": "/assets/anukul-roy.webp",
     "stats": {
       "Matches": 12,
       "Runs": 50,
@@ -2343,7 +2343,7 @@
     "country": "Australia",
     "team": "PBKS",
     "base": 0.5,
-    "image": "/assets/xavier-bartlett.png",
+    "image": "/assets/xavier-bartlett.webp",
     "stats": {
       "Matches": 5,
       "Runs": 5,
@@ -2360,7 +2360,7 @@
     "country": "India",
     "team": "GT",
     "base": 0.5,
-    "image": "/assets/ishant-sharma.png",
+    "image": "/assets/ishant-sharma.webp",
     "stats": {
       "Matches": 93,
       "Runs": 81,
@@ -2377,7 +2377,7 @@
     "country": "India",
     "team": "CSK",
     "base": 0.5,
-    "image": "/assets/shreyas-gopal.png",
+    "image": "/assets/shreyas-gopal.webp",
     "stats": {
       "Matches": 56,
       "Runs": 180,
@@ -2394,7 +2394,7 @@
     "country": "India",
     "team": "SRH",
     "base": 0.5,
-    "image": "/assets/sakib-hussain.jpg",
+    "image": "/assets/sakib-hussain.webp",
     "stats": {}
   },
   {
@@ -2404,7 +2404,7 @@
     "country": "India",
     "team": "PBKS",
     "base": 0.5,
-    "image": "/assets/yash-thakur.png",
+    "image": "/assets/yash-thakur.webp",
     "stats": {
       "Matches": 13,
       "Runs": 20,
@@ -2421,7 +2421,7 @@
     "country": "South Africa",
     "team": "RR",
     "base": 0.5,
-    "image": "/assets/nandre-burger.png",
+    "image": "/assets/nandre-burger.webp",
     "stats": {}
   },
   {
@@ -2431,7 +2431,7 @@
     "country": "India",
     "team": "CSK",
     "base": 0.5,
-    "image": "/assets/mukesh-choudhary.png",
+    "image": "/assets/mukesh-choudhary.webp",
     "stats": {
       "Matches": 20,
       "Runs": 18,
@@ -2448,7 +2448,7 @@
     "country": "India",
     "team": "LSG",
     "base": 0.5,
-    "image": "/assets/arjun-tendulkar.png",
+    "image": "/assets/arjun-tendulkar.webp",
     "stats": {
       "Matches": 5,
       "Runs": 8,
@@ -2465,7 +2465,7 @@
     "country": "India",
     "team": "PBKS",
     "base": 0.5,
-    "image": "/assets/vishnu-vinod.png",
+    "image": "/assets/vishnu-vinod.webp",
     "stats": {
       "Matches": 11,
       "Runs": 108,
@@ -2482,7 +2482,7 @@
     "country": "India",
     "team": "RCB",
     "base": 0.5,
-    "image": "/assets/abhinandan-singh.png",
+    "image": "/assets/abhinandan-singh.webp",
     "stats": {
       "Matches": 1,
       "Runs": 5,
@@ -2516,7 +2516,7 @@
     "country": "India",
     "team": "MI",
     "base": 0.5,
-    "image": "/assets/ashwani-kumar.png",
+    "image": "/assets/ashwani-kumar.webp",
     "stats": {
       "Matches": 2,
       "Runs": 0,
@@ -2533,7 +2533,7 @@
     "country": "India",
     "team": "GT",
     "base": 0.5,
-    "image": "/assets/manav-suthar.png",
+    "image": "/assets/manav-suthar.webp",
     "stats": {
       "Matches": 5,
       "Runs": 5,
@@ -2550,7 +2550,7 @@
     "country": "India",
     "team": "RCB",
     "base": 0.5,
-    "image": "/assets/swapnil-singh.png",
+    "image": "/assets/swapnil-singh.webp",
     "stats": {
       "Matches": 17,
       "Runs": 47,
@@ -2567,7 +2567,7 @@
     "country": "India",
     "team": "PBKS",
     "base": 0.5,
-    "image": "/assets/suryansh-shedge.png",
+    "image": "/assets/suryansh-shedge.webp",
     "stats": {
       "Matches": 4,
       "Runs": 25,
@@ -2601,7 +2601,7 @@
     "country": "India",
     "team": "DC",
     "base": 0.5,
-    "image": "/assets/ajay-mandal.png",
+    "image": "/assets/ajay-mandal.webp",
     "stats": {
       "Matches": 2,
       "Runs": 8,
@@ -2618,7 +2618,7 @@
     "country": "India",
     "team": "DC",
     "base": 0.5,
-    "image": "/assets/karun-nair.png",
+    "image": "/assets/karun-nair.webp",
     "stats": {
       "Matches": 52,
       "Runs": 496,
@@ -2635,7 +2635,7 @@
     "country": "India",
     "team": "DC",
     "base": 0.5,
-    "image": "/assets/tripurana-vijay.png",
+    "image": "/assets/tripurana-vijay.webp",
     "stats": {
       "Matches": 1,
       "Runs": 5,
@@ -2652,7 +2652,7 @@
     "country": "India",
     "team": "LSG",
     "base": 0.5,
-    "image": "/assets/digvesh-rathi.png",
+    "image": "/assets/digvesh-rathi.webp",
     "stats": {
       "Matches": 8,
       "Runs": 5,
@@ -2669,7 +2669,7 @@
     "country": "India",
     "team": "LSG",
     "base": 0.5,
-    "image": "/assets/prince-yadav.png",
+    "image": "/assets/prince-yadav.webp",
     "stats": {
       "Matches": 3,
       "Runs": 5,
@@ -2686,7 +2686,7 @@
     "country": "India",
     "team": "SRH",
     "base": 0.5,
-    "image": "/assets/zeeshan-ansari.png",
+    "image": "/assets/zeeshan-ansari.webp",
     "stats": {
       "Matches": 4,
       "Runs": 5,
@@ -2703,7 +2703,7 @@
     "country": "India",
     "team": "GT",
     "base": 0.5,
-    "image": "/assets/anuj-rawat.png",
+    "image": "/assets/anuj-rawat.webp",
     "stats": {
       "Matches": 26,
       "Runs": 315,
@@ -2720,7 +2720,7 @@
     "country": "India",
     "team": "GT",
     "base": 0.5,
-    "image": "/assets/kumar-kushagra.png",
+    "image": "/assets/kumar-kushagra.webp",
     "stats": {
       "Matches": 5,
       "Runs": 42,
@@ -2737,7 +2737,7 @@
     "country": "India",
     "team": "GT",
     "base": 0.5,
-    "image": "/assets/nishant-sindhu.png",
+    "image": "/assets/nishant-sindhu.webp",
     "stats": {
       "Matches": 9,
       "Runs": 51,
@@ -2754,7 +2754,7 @@
     "country": "India",
     "team": "RR",
     "base": 0.5,
-    "image": "/assets/vignesh-puthur.png",
+    "image": "/assets/vignesh-puthur.webp",
     "stats": {
       "Matches": 1,
       "Runs": 5,
@@ -2771,7 +2771,7 @@
     "country": "India",
     "team": "MI",
     "base": 0.5,
-    "image": "/assets/robin-minz.png",
+    "image": "/assets/robin-minz.webp",
     "stats": {
       "Matches": 4,
       "Runs": 32,
@@ -2788,7 +2788,7 @@
     "country": "India",
     "team": "DC",
     "base": 0.5,
-    "image": "/assets/madhav-tiwari.png",
+    "image": "/assets/madhav-tiwari.webp",
     "stats": {
       "Matches": 2,
       "Runs": 10,
@@ -2805,7 +2805,7 @@
     "country": "India",
     "team": "MI",
     "base": 0.5,
-    "image": "/assets/raj-bawa.png",
+    "image": "/assets/raj-bawa.webp",
     "stats": {
       "Matches": 8,
       "Runs": 45,
@@ -2822,7 +2822,7 @@
     "country": "India",
     "team": "PBKS",
     "base": 0.5,
-    "image": "/assets/pyla-avinash.png",
+    "image": "/assets/pyla-avinash.webp",
     "stats": {
       "Matches": 2,
       "Runs": 10,
@@ -2839,7 +2839,7 @@
     "country": "India",
     "team": "PBKS",
     "base": 0.5,
-    "image": "/assets/musheer-khan.png",
+    "image": "/assets/musheer-khan.webp",
     "stats": {
       "Matches": 3,
       "Runs": 15,
@@ -2856,7 +2856,7 @@
     "country": "India",
     "team": "LSG",
     "base": 0.5,
-    "image": "/assets/akash-singh.png",
+    "image": "/assets/akash-singh.webp",
     "stats": {
       "Matches": 10,
       "Runs": 10,
@@ -2873,7 +2873,7 @@
     "country": "India",
     "team": "LSG",
     "base": 0.5,
-    "image": "/assets/arshin-kulkarni.png",
+    "image": "/assets/arshin-kulkarni.webp",
     "stats": {
       "Matches": 5,
       "Runs": 35,
@@ -2890,7 +2890,7 @@
     "country": "India",
     "team": "PBKS",
     "base": 0.5,
-    "image": "/assets/pravin-dubey.png",
+    "image": "/assets/pravin-dubey.webp",
     "stats": {
       "Matches": 12,
       "Runs": 22,
@@ -2907,7 +2907,7 @@
     "country": "India",
     "team": "PBKS",
     "base": 2,
-    "image": "/assets/shreyas-iyer.png",
+    "image": "/assets/shreyas-iyer.webp",
     "stats": {
       "Matches": 115,
       "Runs": 3127,
@@ -2924,7 +2924,7 @@
     "country": "Australia",
     "team": "SRH",
     "base": 2,
-    "image": "/assets/pat-cummins.png",
+    "image": "/assets/pat-cummins.webp",
     "stats": {
       "Matches": 38,
       "Runs": 491,
@@ -2941,7 +2941,7 @@
     "country": "India",
     "team": "LSG",
     "base": 2,
-    "image": "/assets/rishabh-pant.png",
+    "image": "/assets/rishabh-pant.webp",
     "stats": {
       "Matches": 111,
       "Runs": 3284,
@@ -2958,7 +2958,7 @@
     "country": "India",
     "team": "MI",
     "base": 2,
-    "image": "/assets/hardik-pandya.png",
+    "image": "/assets/hardik-pandya.webp",
     "stats": {
       "Matches": 131,
       "Runs": 2525,
@@ -2975,7 +2975,7 @@
     "country": "South Africa",
     "team": "GT",
     "base": 1.5,
-    "image": "/assets/kagiso-rabada.png",
+    "image": "/assets/kagiso-rabada.webp",
     "stats": {
       "Matches": 67,
       "Runs": 102,
@@ -2992,7 +2992,7 @@
     "country": "India",
     "team": "DC",
     "base": 2,
-    "image": "/assets/axar-patel.png",
+    "image": "/assets/axar-patel.webp",
     "stats": {
       "Matches": 132,
       "Runs": 1542,
@@ -3009,7 +3009,7 @@
     "country": "England",
     "team": "DC",
     "base": 0.5,
-    "image": "/assets/ben-duckett.png",
+    "image": "/assets/ben-duckett.webp",
     "stats": {
       "Matches": 5,
       "Runs": 55,
@@ -3026,7 +3026,7 @@
     "country": "India",
     "team": "CSK",
     "base": 2,
-    "image": "/assets/ruturaj-gaikwad.png",
+    "image": "/assets/ruturaj-gaikwad.webp",
     "stats": {
       "Matches": 82,
       "Runs": 2635,
@@ -3043,7 +3043,7 @@
     "country": "England",
     "team": "SRH",
     "base": 1,
-    "image": "/assets/liam-livingstone.png",
+    "image": "/assets/liam-livingstone.webp",
     "stats": {
       "Matches": 26,
       "Runs": 437,
@@ -3060,7 +3060,7 @@
     "country": "Bangladesh",
     "team": "KKR",
     "base": 0.5,
-    "image": "/assets/mustafizur-rahman.png",
+    "image": "/assets/mustafizur-rahman.webp",
     "stats": {
       "Matches": 40,
       "Runs": 35,
@@ -3077,7 +3077,7 @@
     "country": "India",
     "team": "CSK",
     "base": 0.5,
-    "image": "/assets/rahul-chahar.png",
+    "image": "/assets/rahul-chahar.webp",
     "stats": {
       "Matches": 68,
       "Runs": 42,
@@ -3094,7 +3094,7 @@
     "country": "India",
     "team": "SRH",
     "base": 1.5,
-    "image": "/assets/ishan-kishan.png",
+    "image": "/assets/ishan-kishan.webp",
     "stats": {
       "Matches": 105,
       "Runs": 2644,
@@ -3111,7 +3111,7 @@
     "country": "India",
     "team": "RR",
     "base": 0.5,
-    "image": "/assets/sandeep-sharma.png",
+    "image": "/assets/sandeep-sharma.webp",
     "stats": {
       "Matches": 104,
       "Runs": 38,
@@ -3128,7 +3128,7 @@
     "country": "India",
     "team": "GT",
     "base": 2,
-    "image": "/assets/shubman-gill.png",
+    "image": "/assets/shubman-gill.webp",
     "stats": {
       "Matches": 82,
       "Runs": 2753,
@@ -3145,7 +3145,7 @@
     "country": "India",
     "team": "RCB",
     "base": 0.5,
-    "image": "/assets/suyash-sharma.png",
+    "image": "/assets/suyash-sharma.webp",
     "stats": {
       "Matches": 6,
       "Runs": 2,
@@ -3162,7 +3162,7 @@
     "country": "New Zealand",
     "team": "KKR",
     "base": 0.5,
-    "image": "/assets/tim-seifert.png",
+    "image": "/assets/tim-seifert.webp",
     "stats": {
       "Matches": 8,
       "Runs": 67,
@@ -3179,7 +3179,7 @@
     "country": "New Zealand",
     "team": "DC",
     "base": 0.5,
-    "image": "/assets/kyle-jamieson.png",
+    "image": "/assets/kyle-jamieson.webp",
     "stats": {
       "Matches": 14,
       "Runs": 92,
@@ -3196,7 +3196,7 @@
     "country": "India",
     "team": "KKR",
     "base": 0.5,
-    "image": "/assets/ajinkya-rahane.png",
+    "image": "/assets/ajinkya-rahane.webp",
     "stats": {
       "Matches": 170,
       "Runs": 3920,
@@ -3213,7 +3213,7 @@
     "country": "New Zealand",
     "team": "RR",
     "base": 0.5,
-    "image": "/assets/adam-milne.png",
+    "image": "/assets/adam-milne.webp",
     "stats": {
       "Matches": 12,
       "Runs": 12,
@@ -3230,7 +3230,7 @@
     "country": "India",
     "team": "RCB",
     "base": 1,
-    "image": "/assets/rasikh-dar.png",
+    "image": "/assets/rasikh-dar.webp",
     "stats": {
       "Matches": 7,
       "Runs": 2,
@@ -3247,7 +3247,7 @@
     "country": "India",
     "team": "LSG",
     "base": 0.5,
-    "image": "/assets/himmat-singh.png",
+    "image": "/assets/himmat-singh.webp",
     "stats": {
       "Matches": 6,
       "Runs": 42,
@@ -3264,7 +3264,7 @@
     "country": "India",
     "team": "RR",
     "base": 1.5,
-    "image": "/assets/riyan-parag.png",
+    "image": "/assets/riyan-parag.webp",
     "stats": {
       "Matches": 60,
       "Runs": 1185,
@@ -3328,7 +3328,7 @@
     "country": "Australia",
     "team": "SRH",
     "base": 1.5,
-    "image": "/assets/travis-head.png",
+    "image": "/assets/travis-head.webp",
     "stats": {
       "Matches": 15,
       "Runs": 567,
@@ -3362,7 +3362,7 @@
     "country": "Australia",
     "team": "LSG",
     "base": 0.5,
-    "image": "/assets/mitchell-marsh.png",
+    "image": "/assets/mitchell-marsh.webp",
     "stats": {
       "Matches": 22,
       "Runs": 422,
@@ -3379,7 +3379,7 @@
     "country": "England",
     "team": "GT",
     "base": 0.5,
-    "image": "/assets/luke-wood.png",
+    "image": "/assets/luke-wood.webp",
     "stats": {}
   },
   {
@@ -3389,7 +3389,7 @@
     "country": "India",
     "team": "DC",
     "base": 1.5,
-    "image": "/assets/kl-rahul.png",
+    "image": "/assets/kl-rahul.webp",
     "stats": {
       "Matches": 132,
       "Runs": 4683,
@@ -3436,7 +3436,7 @@
     "country": "India",
     "team": "RR",
     "base": 0.5,
-    "image": "/assets/sushant-mishra.png",
+    "image": "/assets/sushant-mishra.webp",
     "stats": {}
   },
   {
@@ -3493,7 +3493,7 @@
     "country": "India",
     "team": "DC",
     "base": 1.5,
-    "image": "/assets/t-natarajan.png",
+    "image": "/assets/t-natarajan.webp",
     "stats": {
       "Matches": 52,
       "Runs": 37,
@@ -3560,7 +3560,7 @@
     "country": "Sri Lanka",
     "team": "RCB",
     "base": 0.5,
-    "image": "/assets/nuwan-thushara.png",
+    "image": "/assets/nuwan-thushara.webp",
     "stats": {
       "Matches": 10,
       "Runs": 0,
@@ -3597,7 +3597,7 @@
     "country": "India",
     "team": "KKR",
     "base": 0.5,
-    "image": "/assets/prashant-solanki.png",
+    "image": "/assets/prashant-solanki.webp",
     "stats": {}
   },
   {
@@ -3761,7 +3761,7 @@
     "country": "India",
     "team": "RCB",
     "base": 0.5,
-    "image": "/assets/vicky-ostwal.png",
+    "image": "/assets/vicky-ostwal.webp",
     "stats": {}
   },
   {
@@ -3781,7 +3781,7 @@
     "country": "India",
     "team": "KKR",
     "base": 0.5,
-    "image": "/assets/kartik-tyagi.png",
+    "image": "/assets/kartik-tyagi.webp",
     "stats": {}
   },
   {
@@ -3851,7 +3851,7 @@
     "country": "India",
     "team": "RR",
     "base": 0.5,
-    "image": "/assets/yudhvir-singh-charak.png",
+    "image": "/assets/yudhvir-singh-charak.webp",
     "stats": {
       "Matches": 3,
       "Runs": 15,
@@ -3868,7 +3868,7 @@
     "country": "Australia",
     "team": "DC",
     "base": 1.5,
-    "image": "/assets/david-warner.png",
+    "image": "/assets/david-warner.webp",
     "stats": {}
   },
   {
@@ -3878,7 +3878,7 @@
     "country": "Australia",
     "team": "PBKS",
     "base": 1.5,
-    "image": "/assets/glenn-maxwell.png",
+    "image": "/assets/glenn-maxwell.webp",
     "stats": {}
   },
   {
@@ -3888,7 +3888,7 @@
     "country": "South Africa",
     "team": "DC",
     "base": 1.5,
-    "image": "/assets/faf-du-plessis.png",
+    "image": "/assets/faf-du-plessis.webp",
     "stats": {}
   },
   {
@@ -3898,7 +3898,7 @@
     "country": "West Indies",
     "team": "KKR",
     "base": 1.5,
-    "image": "/assets/andre-russell.png",
+    "image": "/assets/andre-russell.webp",
     "stats": {}
   },
   {
@@ -3908,7 +3908,7 @@
     "country": "New Zealand",
     "team": "GT",
     "base": 1.5,
-    "image": "/assets/kane-williamson.png",
+    "image": "/assets/kane-williamson.webp",
     "stats": {}
   },
   {
@@ -3918,7 +3918,7 @@
     "country": "New Zealand",
     "team": "CSK",
     "base": 1.5,
-    "image": "/assets/devon-conway.png",
+    "image": "/assets/devon-conway.webp",
     "stats": {}
   }
 ]

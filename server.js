@@ -86,6 +86,7 @@ function publicState(r,t) {
   ensureAuctionData(r);
   const me=member(r,t);
   return {
+    serverNow:Date.now(), ephemeralHost:!!process.env.RENDER&&!process.env.ARENA_DATA_FILE,
     code:r.code, name:r.name, visibility:r.visibility, mode:r.mode, squadSize:r.squadSize,
     purse:r.purse, bots:r.bots, phase:r.phase, host:me?.host||false, myTeam:me?.team||null,
     members:r.members.map(({name,team,host,bot})=>({name,team,host,bot:!!bot})),
@@ -250,7 +251,7 @@ setInterval(()=>{
 },1000).unref();
 function api(route,b,t,remoteAddress) {
   if(route==='/api/catalog') return {players,teams,sets:auctionSets};
-  if(route==='/api/health') return {online:true};
+  if(route==='/api/health') return {online:true,serverNow:Date.now()};
   if(route==='/api/rooms') return [...rooms.values()].filter(r=>r.visibility==='public'&&r.phase==='lobby').map(r=>({code:r.code,name:r.name,mode:r.mode,squadSize:r.squadSize,members:r.members.length,bots:r.bots}));
   if(route==='/api/create') {
     if(!['mega','mini'].includes(b.mode)||![15,20,25].includes(Number(b.squadSize))) fail('Invalid auction settings.');

@@ -1,5 +1,5 @@
 function playerCard(p){
- return '<button class="player-card" data-player="'+p.id+'"><div class="player-image"><span class="player-team">'+esc(p.team)+'</span><img loading="lazy" src="'+esc(p.image)+'" alt="'+esc(p.name)+'"></div><div class="player-info"><span class="tag">'+esc(p.role)+'</span><strong>'+esc(p.name)+'</strong><small>'+esc(p.country)+' · ₹'+fmt(p.base)+' Cr</small></div></button>';
+ return '<div class="wish-card"><button class="player-card" data-player="'+p.id+'"><div class="player-image"><span class="player-team">'+esc(p.team)+'</span><img loading="lazy" src="'+esc(p.image)+'" alt="'+esc(p.name)+'"></div><div class="player-info"><span class="tag">'+esc(p.role)+'</span><strong>'+esc(p.name)+'</strong><small>'+esc(p.country)+' · ₹'+fmt(p.base)+' Cr</small></div></button>'+wishButton(p.id)+'</div>';
 }
 let playerLimit=48;
 function filteredPlayers(){return players.filter(p=>(roleFilter==='All'||p.role===roleFilter)&&(!search||(p.name+' '+p.team+' '+p.country).toLowerCase().includes(search.toLowerCase())))}
@@ -10,16 +10,15 @@ function playerResults(){
 function playerPage(){return sectionHead('Player database','Browse the player pool, roles and base prices.')+'<div class="filters"><label class="search-box">'+icon('search')+'<input id="player-search" placeholder="Search players or teams" value="'+esc(search)+'"></label><select id="role-filter">'+['All','Batter','Wicketkeeper','All-rounder','Bowler'].map(r=>'<option '+(roleFilter===r?'selected':'')+'>'+r+'</option>').join('')+'</select></div><div id="player-results">'+playerResults()+'</div>'}
 function teamsPage(){return sectionHead('IPL franchises','Ten franchises compete for the same player pool.')+teamGrid()}
 function roomsPage(){
- const saved=savedRooms();
  return sectionHead('Browse rooms','Join a public lobby or create your own auction.','<button class="btn primary" data-modal="create">'+icon('plus',18)+'Create room</button>')+
- '<div class="inline-actions"><button class="btn secondary" data-modal="join">'+icon('code',18)+'Join with code</button><button class="text-btn" data-action="refresh">Refresh rooms</button></div>'+roomCards()+
- (saved.length?'<section class="content-section">'+sectionHead('Your saved rooms','Resume a room on this device.')+'<div class="room-grid">'+saved.map(r=>'<div class="panel room-card"><h3>'+esc(r.name||'Auction room')+'</h3><p>'+esc(r.team||'')+' · '+esc(r.code)+'</p><button class="btn secondary" data-resume="'+esc(r.code)+'">Resume room</button></div>').join('')+'</div></section>':'');
+ '<div class="inline-actions"><button class="btn secondary" data-modal="join">'+icon('code',18)+'Join with code</button><button class="text-btn" data-action="refresh">Refresh rooms</button></div>'+roomCards();
 }
 function roomHeader(title,sub){return sectionHead(title,sub,'<div class="inline-actions room-header-actions"><button class="btn secondary" data-action="copy-code">'+icon('copy',16)+' '+esc(room.code)+'</button>'+(room.phase==='lobby'?'<button class="btn primary" data-modal="invite">'+icon('users',17)+'Invite friends</button>':'')+'</div>')}
 function roomLobby(){
  const taken=room.members.map(m=>m.team);
  return roomHeader(esc(room.name),'Lobby · '+room.mode.toUpperCase()+' auction · '+room.squadSize+' player squads')+
- '<div class="panel version-notice"><b>Auction Arena v2.5</b><span>RTM '+(room.rules?.rtm?(room.rules.rtmCards||1)+' card(s) per team':'off')+' · Quick reactions enabled</span></div>'+
+ (room.ephemeralHost?'<div class="panel squad-warnings">This Render server has no persistent data file configured. Rooms can disappear on sleep, restart or redeploy. Finish the auction in one sitting and avoid redeploying during play.</div>':'')+
+ '<div class="panel version-notice"><b>Auction Arena v2.7</b><span>RTM '+(room.rules?.rtm?(room.rules.rtmCards||1)+' card(s) per team':'off')+' · Quick reactions enabled</span></div>'+
  '<div class="panel lobby-panel"><div class="panel-heading"><div><h3>Room settings</h3><p>Invite friends with a link or share the room code.</p></div><span class="tag green">'+esc(room.visibility.toUpperCase())+'</span></div>'+
  '<div class="setting-grid"><div><small>Auction type</small><b>'+room.mode.toUpperCase()+'</b></div><div><small>Starting purse</small><b>₹'+fmt(room.purse)+' Cr</b></div><div><small>Squad size</small><b>'+room.squadSize+'</b></div><div><small>Bots</small><b>'+(room.bots?'Enabled':'Disabled')+'</b></div></div>'+
  (room.host?'<label class="toggle-row"><input type="checkbox" id="bots-toggle" '+(room.bots?'checked':'')+'> Fill empty franchises with bots</label>':'')+'</div>'+
@@ -72,6 +71,7 @@ function standingsPage(){
  return sectionHead('Final standings','Ranked by player quality and role balance.')+
  '<div class="winner panel"><div class="winner-icon">'+icon('trophy',32)+'</div><div><span class="eyebrow">'+(winners.length>1?'JOINT WINNERS':'AUCTION WINNER')+'</span><h2>'+winners.map(r=>esc(T(r.team).name)).join(' · ')+'</h2><p>'+fmt(rows[0].score)+' points</p></div></div>'+
  '<div class="panel standings">'+rows.map((r,i)=>'<div class="rank-row"><b>#'+(rows.findIndex(x=>x.score===r.score)+1)+'</b>'+crest(T(r.team),36)+'<div><strong>'+esc(T(r.team).name)+'</strong><small>'+esc(r.name)+'</small></div><strong>'+fmt(r.score)+' pts</strong></div>').join('')+'</div>'+
+ finalReport()+
  '<section class="content-section">'+sectionHead('Playing XIs','Final team selections')+rows.map(r=>'<details class="panel xi-details"><summary>'+esc(T(r.team).name)+'</summary><p>'+((room.selections[r.team]||[]).map(id=>esc(P(id)?.name||id)).join(' · ')||'No players selected')+'</p></details>').join('')+'</section>';
 }
 function auctionView(){
@@ -84,7 +84,7 @@ function render(){
  if(!pages[view])view='lobby';
  if(view==='auction'&&room?.phase==='auction'){
   const chat=$('#chat-form input'),draft=chat?.value||'',focused=document.activeElement===chat;
-  $('#app').innerHTML=liveAuctionPage();
+  patchLiveScreen($('#app'),liveAuctionPage());
   const newChat=$('#chat-form input');if(newChat){newChat.value=draft;if(focused)newChat.focus()}
   updateTimer();return;
  }
@@ -93,11 +93,12 @@ function render(){
 }
 function updateTimer(){
  const el=$('#timer'),fill=$('#timer-fill');if(!el||!room)return;
- const ms=room.rtm?Math.max(0,room.rtm.deadline-Date.now()):room.paused?(room.remaining||0):Math.max(0,(room.deadline||0)-Date.now());
+ const ms=room.rtm?Math.max(0,room.rtm.deadline-serverTime()):room.paused?(room.remaining||0):Math.max(0,(room.deadline||0)-serverTime());
  const seconds=Math.ceil(ms/1000);
  el.textContent=room.paused?'Paused':seconds+'s';
  if(fill){fill.style.width=Math.min(100,ms/100)+'%';fill.classList.toggle('urgent',seconds<=5&&!room.paused);fill.parentElement.setAttribute('aria-valuenow',Math.min(10,seconds))}
  const topFill=$('#live-time-fill');if(topFill)topFill.style.width=Math.min(100,ms/100)+'%';
+ updateCountdownSound(seconds);
 }
 setInterval(updateTimer,250);
 function closeModal(){modal=null;$('#modal-root').innerHTML=''}
@@ -136,7 +137,7 @@ function showModal(type,extra){
   body='<form id="profile-form" class="modal-form"><label>Manager name<input name="name" maxlength="24" value="'+esc(guest)+'" required></label><button class="btn primary wide">Save name</button></form>';
  } else if(type==='guide'){
   title='How to play';sub='Your guide to Auction Arena.';
-  body='<div class="guide-steps">'+[['Create or join','Host a public or private room, or enter a friend’s room code.'],['Choose a franchise','Each manager controls one IPL team. The host can fill open teams with bots.'],['Bid for players','Use your virtual purse to bid on each lot. Mega auctions start at ₹120 Cr. Mini auctions allow retentions.'],['Build your Playing XI','After the auction, select 11 players. Rankings combine player quality and role balance.']].map(([a,b],i)=>'<div><b>0'+(i+1)+'</b><span><strong>'+a+'</strong><small>'+b+'</small></span></div>').join('')+'</div><button class="btn primary wide" data-close>Got it</button>';
+  body='<div class="guide-steps">'+[['Create or join','Host a public or private room, or enter a friend’s room code.'],['Choose a franchise','Each manager controls one IPL team. The host can fill open teams with bots.'],['Bid for players','Use your virtual purse to bid on each lot. Bids reset the 10-second clock.'],['Right to Match','If another team wins your former player, use an RTM card to match its price within 10 seconds.'],['Overseas limits','When enabled, squads may contain 8 overseas players and the Playing XI may contain 4.'],['Build your Playing XI','After the auction, select 11 players. Rankings combine player quality and role balance.']].map(([a,b],i)=>'<div><b>0'+(i+1)+'</b><span><strong>'+a+'</strong><small>'+b+'</small></span></div>').join('')+'</div><button class="btn primary wide" data-close>Got it</button>';
  } else if(type==='team'){
   const t=T(extra);title=t.name;sub=t.city+' · '+t.id;
   const list=players.filter(p=>p.team===t.id);
@@ -154,6 +155,8 @@ function showModal(type,extra){
  }
  $('#modal-root').innerHTML='<div class="overlay"><section class="modal" role="dialog" aria-modal="true" aria-label="'+esc(title)+'"><div class="modal-head"><div><h2>'+esc(title)+'</h2><p>'+esc(sub)+'</p></div><button class="icon-btn" data-close aria-label="Close">'+icon('close')+'</button></div>'+body+'</section></div>';
  if(type==='invite') prepareInvite();
+ if(type==='live-menu')$('.modal-form').insertAdjacentHTML('beforeend',
+  '<button class="btn secondary" data-action="voice-toggle">'+(voiceEnabled?'Disable voice announcements':'Enable voice announcements')+'</button>');
  if(type==='create')$('#create-form .form-note').insertAdjacentHTML('beforebegin',
   '<label class="toggle-row"><input type="checkbox" name="rtm" checked> Right to Match</label>'+
   '<label>RTM cards per franchise<select name="rtmCards"><option value="1">1 card</option><option value="2">2 cards</option></select></label>'+
@@ -185,12 +188,13 @@ function connectRoom(data){
  if(stream)stream.close();
  session={code:data.room.code,token:data.token};sessionStorage.setItem('arena-session',JSON.stringify(session));
  boardSetId=null;boardTeam='all';boardStatus='all';
- rememberRoom(session,data.room);
  setRoom(data.room);closeModal();go('auction');openStream();
 }
 function setRoom(next){
  const phase=room?.phase;const previous=room;room=next;
+ if(next.phase==='finished')sessionStorage.removeItem('arena-session');
  if(previous?.code===next.code&&phase==='auction') checkLotEffects(previous,next);
+ if(previous?.code===next.code)roomAnnouncements(previous,next);
  if(next.rtm?.team===next.myTeam&&view!=='auction'){view='auction';location.hash='auction'}
  if(next.phase==='selection'&&phase!=='selection')selectedXI=initialXI();
  if(phase&&phase!==next.phase&&(next.phase==='selection'||next.phase==='finished')){view=next.phase==='finished'?'standings':'auction';location.hash=view}
@@ -199,9 +203,9 @@ function setRoom(next){
 function openStream(){
  if(!session)return;
  stream=new EventSource('/api/events?code='+encodeURIComponent(session.code)+'&token='+encodeURIComponent(session.token));
- stream.onmessage=e=>{online=true;setRoom(JSON.parse(e.data))};
- stream.onerror=()=>{online=false;const el=$('.online');if(el)el.innerHTML='<i></i>Reconnecting'};
- stream.onopen=()=>{online=true;const el=$('.online');if(el)el.innerHTML='<i></i>Server online'};
+ stream.onmessage=e=>{online=true;const next=JSON.parse(e.data);syncClock(next.serverNow);setRoom(next)};
+ stream.onerror=()=>{online=false;reconnectNotice(true);const el=$('.online');if(el)el.innerHTML='<i></i>Reconnecting'};
+ stream.onopen=()=>{online=true;reconnectNotice(false);api('health').catch(()=>{});const el=$('.online');if(el)el.innerHTML='<i></i>Server online'};
 }
 async function roomAction(action,body={}){
  if(!session)return;
@@ -211,6 +215,7 @@ document.addEventListener('click',async e=>{
  const b=e.target.closest('button,[data-close]');if(!b||b.disabled)return;
  try{
   if(b.hasAttribute('data-close')){closeModal();return}
+  if(b.dataset.wish){toggleWish(b.dataset.wish);render();return}
   if(b.dataset.openBoard){boardTab=b.dataset.openBoard;boardSetId=null;go('board');return}
   if(b.dataset.boardTab){boardTab=b.dataset.boardTab;render();return}
   if(b.dataset.go){go(b.dataset.go);return}
@@ -218,14 +223,6 @@ document.addEventListener('click',async e=>{
   if(b.dataset.teamDetail){showModal('team',b.dataset.teamDetail);return}
   if(b.dataset.player){showModal('player',b.dataset.player);return}
   if(b.dataset.joinCode){showModal('join',b.dataset.joinCode);return}
-  if(b.dataset.resume){
-   const saved=savedRooms().find(r=>r.code===b.dataset.resume);
-   if(!saved)throw Error('Saved room not found.');
-   const previous=session;session=saved;
-   try {const state=await api('state',{code:saved.code});connectRoom({token:saved.token,room:state});toast('Room resumed.')}
-   catch(err){session=previous;throw err}
-   return;
-  }
   if(b.dataset.pickTeam){await roomAction('team',{team:b.dataset.pickTeam});return}
   if(b.dataset.xi){
    const id=b.dataset.xi;if(selectedXI.has(id))selectedXI.delete(id);
@@ -239,7 +236,8 @@ document.addEventListener('click',async e=>{
   }
   const a=b.dataset.action;
   if(a==='sound-toggle'){toggleSound();render();if(modal==='live-menu')showModal('live-menu');return}
-  if(a==='follow-set'){boardSetId=null;render()}
+  if(a==='voice-toggle'){toggleVoice();showModal('live-menu');toast(voiceEnabled?'Voice enabled.':'Voice disabled.');return}
+  if(a==='follow-set'){boardSetId=null;boardQuery='';render()}
   if(a==='menu'){mobileNav=!mobileNav;render()}
   if(a==='refresh'){await refreshRooms();toast('Room list refreshed.')}
   if(a==='more'){playerLimit+=48;$('#player-results').innerHTML=playerResults()}
@@ -280,6 +278,7 @@ document.addEventListener('submit',async e=>{
  const form=e.target;if(!['create-form','join-form','profile-form','bid-form'].includes(form.id))return;
  e.preventDefault();const data=Object.fromEntries(new FormData(form));
  const btn=form.querySelector('button');if(btn)btn.disabled=true;
+ if(form.id==='bid-form'){if(bidPending)return;bidPending=true;bidFeedback='';render()}
  try{
   if(form.id==='create-form'||form.id==='join-form'){
    for(const key of ['bots','rtm','unsold','overseas'])data[key]=!!data[key];
@@ -287,14 +286,20 @@ document.addEventListener('submit',async e=>{
    const result=await api(form.id==='create-form'?'create':'join',data);connectRoom(result);toast('Connected to room '+result.room.code);
   } else if(form.id==='profile-form'){guest=data.name.trim()||'Guest manager';localStorage.setItem('arena-name',guest);closeModal();render();toast('Profile saved.')}
   else await roomAction('bid',{amount:Number(data.amount)});
- }catch(err){toast(err.message)}finally{if(btn)btn.disabled=false}
+ }catch(err){
+  if(form.id==='bid-form')bidFeedback='Bid failed: '+err.message;
+  toast(err.message);
+ }finally{if(form.id==='bid-form'){bidPending=false;render()}else if(btn)btn.disabled=false}
 });
 async function init(){
  try{
   const catalog=await api('catalog');players=catalog.players;teams=catalog.teams;catalogSets=catalog.sets||[];
   const heroOrder=['virat-kohli','rohit-sharma','ms-dhoni','jasprit-bumrah'];
   players.sort((a,b)=>(heroOrder.includes(a.id)?heroOrder.indexOf(a.id):10)-(heroOrder.includes(b.id)?heroOrder.indexOf(b.id):10)||a.name.localeCompare(b.name));
-  if(session){try{room=await api('state',{code:session.code});rememberRoom(session,room);if(room.phase==='selection')selectedXI=initialXI();openStream()}catch(err){
+  if(session){try{room=await api('state',{code:session.code});
+   if(room.phase==='finished'){clearFinishedRoom()}
+   else {if(room.phase==='selection')selectedXI=initialXI();openStream()}
+  }catch(err){
    if(err.message==='Room not found.'||err.message.startsWith('Session expired.')){session=null;sessionStorage.removeItem('arena-session')}
   }}
   render();refreshRooms();

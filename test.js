@@ -20,7 +20,7 @@ async function call(route,body={},token) {
   const res=await fetch(base+'/api/'+route,{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body)});
   return {status:res.status,data:await res.json()};
 }
-test('multiplayer auction lifecycle',async()=>{
+test('multiplayer auction lifecycle',async(ctx)=>{
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   base='http://127.0.0.1:'+server.address().port;
   try {
@@ -84,6 +84,8 @@ test('multiplayer auction lifecycle',async()=>{
     assert.equal(bots.data.mode,'mini');
     const chat=await call('chat',{code:c,text:'Ready to bid!'},t);
     assert.equal(chat.data.chat[0].text,'Ready to bid!');
+    const pool=require('./players.json');
+    await ctx.test('RTM matches the winning bid and consumes one card',async()=>{
     const rtmRoom=await call('create',{name:'RTM test',team:'RCB',mode:'mega',squadSize:15,rtm:true,rtmCards:2,unsold:true,overseas:true});
     const rc=rtmRoom.data.room.code, rt=rtmRoom.data.token;
     assert.equal(rtmRoom.data.room.rtmRemaining.RCB,2);
@@ -92,7 +94,6 @@ test('multiplayer auction lifecycle',async()=>{
     const opponent=await call('join',{code:rc,team:'MI'});
     const ot=opponent.data.token;
     let state=(await call('start',{code:rc},rt)).data;
-    const pool=require('./players.json');
     for(let i=0;i<16&&!['RCB','MI'].includes(pool.find(p=>p.id===state.current)?.team);i++)
       state=(await call('next',{code:rc},rt)).data;
     const current=pool.find(p=>p.id===state.current);
@@ -104,6 +105,7 @@ test('multiplayer auction lifecycle',async()=>{
     state=(await call('rtm',{code:rc,take:true},ownerToken)).data;
     assert.equal(state.sales.find(s=>s.player===current.id).team,current.team);
     assert.equal(state.rtmRemaining[current.team],1);
+    });
     const increments=await call('create',{name:'Bid steps',team:'RCB',mode:'mega',squadSize:15});
     const ic=increments.data.room.code,it=increments.data.token;
     const other=await call('join',{code:ic,team:'MI'});
@@ -116,6 +118,32 @@ test('multiplayer auction lifecycle',async()=>{
       assert.equal(result.status,200);
       assert.ok(result.data.deadline-Date.now()<=10000);
     }
+    await ctx.test('overseas cap and unsold second round',async()=>{
+      const created=await call('create',{name:'Rules test',team:'RCB',mode:'mega',squadSize:15,unsold:true,overseas:true});
+      const code=created.data.room.code,host=created.data.token;
+      await call('join',{code,team:'MI'});
+      let s=(await call('start',{code},host)).data,foreign=0,capChecked=false;
+      for(let i=0;i<pool.length+2&&s.round!==2;i++){
+        const p=pool.find(x=>x.id===s.current);
+        if(p.country!=='India'){
+          const result=await call('bid',{code,amount:p.base},host);
+          if(foreign<8){assert.equal(result.status,200);foreign++}
+          else {assert.equal(result.status,400);capChecked=true}
+        }
+        s=(await call('next',{code},host)).data;
+      }
+      assert.equal(foreign,8);assert.ok(capChecked);
+      assert.equal(s.round,2);assert.equal(s.currentSet,'UNS');
+      for(let i=0;i<pool.length&&pool.find(x=>x.id===s.current)?.country!=='India';i++)
+        s=(await call('next',{code},host)).data;
+      const id=s.current,p=pool.find(x=>x.id===id);
+      assert.ok(p&&s.sales.some(x=>x.player===id&&x.status==='unsold'));
+      assert.equal((await call('bid',{code,amount:p.base},host)).status,200);
+      // A second-round sale replaces the unsold result.
+      s=(await call('next',{code},host)).data;
+      assert.equal(s.sales.filter(x=>x.player===id).length,1);
+      assert.equal(s.sales.find(x=>x.player===id).status,'sold');
+    });
   } finally {
     await new Promise(resolve=>server.close(resolve));
     if(fs.existsSync(process.env.ARENA_DATA_FILE))fs.unlinkSync(process.env.ARENA_DATA_FILE);
