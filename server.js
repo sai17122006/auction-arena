@@ -1,0 +1,403 @@
+const http = require('node:http');
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const os = require('node:os');
+const players = require('./players.json');
+const teams = require('./teams.json');
+const root = path.join(__dirname,'public');
+const saveFile = process.env.ARENA_DATA_FILE || path.join(__dirname,'rooms.json');
+const rooms = new Map();
+try { for (const r of JSON.parse(fs.readFileSync(saveFile,'utf8'))) {
+  r.clients = new Set(); rooms.set(r.code,r);
+} } catch {}
+const persist = () => {
+  const data = [...rooms.values()].map(({clients,...r})=>r);
+  fs.writeFileSync(saveFile+'.tmp',JSON.stringify(data));
+  fs.renameSync(saveFile+'.tmp',saveFile);
+};
+const money = n => Math.round(n*100)/100;
+const nextBid = n => money(n+(n<=10?0.20:n<=20?0.25:0.50));
+const token = () => crypto.randomBytes(24).toString('hex');
+const code = () => crypto.randomBytes(4).toString('hex').slice(0,6).toUpperCase();
+const playerMap = new Map(players.map(p=>[p.id,p]));
+const teamMap = new Map(teams.map(t=>[t.id,t]));
+// Marquee lots lead the auction, followed by rotating role-based sets.
+function buildAuctionSets() {
+  const marquee=[
+    'virat-kohli','rohit-sharma','ms-dhoni','jasprit-bumrah','shubman-gill','rishabh-pant',
+    'suryakumar-yadav','rashid-khan','shreyas-iyer','hardik-pandya','ravindra-jadeja',
+    'kl-rahul','pat-cummins','axar-patel','yashasvi-jaiswal','ruturaj-gaikwad'
+  ].filter(id=>playerMap.has(id));
+  const sets=[];
+  for(let i=0;i<marquee.length;i+=8) sets.push({
+    id:'M'+(i/8+1),name:'Marquee players '+(i/8+1),role:'Marquee',players:marquee.slice(i,i+8)
+  });
+  const used=new Set(marquee);
+  const roles=['Batter','Wicketkeeper','All-rounder','Bowler'];
+  const groups=roles.map(role=>players.filter(p=>p.role===role&&!used.has(p.id))
+    .sort((a,b)=>(b.stats?.Matches||0)-(a.stats?.Matches||0)||b.base-a.base||a.name.localeCompare(b.name)));
+  const labels=['BAT','WK','AR','BOWL'];
+  for(let round=0;groups.some(g=>g.length);round++) {
+    groups.forEach((group,i)=>{
+      if(!group.length)return;
+      const n=round+1;
+      sets.push({id:labels[i]+n,name:roles[i]+' set '+n,role:roles[i],players:group.splice(0,12).map(p=>p.id)});
+    });
+  }
+  return sets;
+}
+const auctionSets=buildAuctionSets();
+function shuffle(ids) {
+  const out=[...ids];
+  for(let i=out.length-1;i>0;i--) {
+    const j=crypto.randomInt(i+1);[out[i],out[j]]=[out[j],out[i]];
+  }
+  return out;
+}
+function ensureAuctionData(r) {
+  if(r.phase==='lobby'||r.sales)return;
+  // Older saved rooms did not store sale prices separately. Recover only known prices.
+  r.sets ||= auctionSets;
+  r.sales=[];
+  for(const [team,ids] of Object.entries(r.squads||{})) for(const id of ids) {
+    const p=playerMap.get(id);
+    const prefix=p?.name+' sold to '+team+' for ₹';
+    const entry=(r.log||[]).find(l=>l.text.startsWith(prefix));
+    const amount=entry?Number(entry.text.slice(prefix.length).replace(' Cr','')):null;
+    r.sales.push({player:id,team,amount:Number.isFinite(amount)?amount:null,status:'sold',source:'legacy'});
+  }
+}
+const member = (r,t) => r.members.find(m=>m.token===t);
+const fail = (message,status=400) => { const e=new Error(message); e.status=status; throw e; };
+function networkAddresses(port) {
+  const addresses=Object.values(os.networkInterfaces()).flat()
+    .filter(x=>x&&!x.internal&&(x.family==='IPv4'||x.family===4))
+    .map(x=>'http://'+x.address+':'+port);
+  return [...new Set(addresses)];
+}
+function publicOrigin() {
+  try {
+    const u=new URL(process.env.PUBLIC_URL);
+    return ['http:','https:'].includes(u.protocol)?u.origin:null;
+  } catch {return null;}
+}
+function publicState(r,t) {
+  ensureAuctionData(r);
+  const me=member(r,t);
+  return {
+    code:r.code, name:r.name, visibility:r.visibility, mode:r.mode, squadSize:r.squadSize,
+    purse:r.purse, bots:r.bots, phase:r.phase, host:me?.host||false, myTeam:me?.team||null,
+    members:r.members.map(({name,team,host,bot})=>({name,team,host,bot:!!bot})),
+    squads:r.squads, balances:r.balances, current:r.current, bid:r.bid, deadline:r.deadline, paused:!!r.pausedRemaining, remaining:r.pausedRemaining||null,
+    index:r.index, total:r.order?.length||0, log:r.log, standings:r.standings||[],
+    selections:r.selections||{}, retained:me?r.squads[me.team]||[]:[],
+    sets:r.sets||auctionSets, sales:r.sales||[], round:r.round||1,
+    rtm:r.rtm||null, rules:{rtm:!!r.rules?.rtm,rtmCards:r.rules?.rtmCards||1,unsold:!!r.rules?.unsold,overseas:!!r.rules?.overseas},
+    rtmRemaining:Object.fromEntries(r.members.map(m=>[m.team,Math.max(0,(r.rules?.rtmCards||1)-Number(r.rtmUsed?.[m.team]||0))])),
+    chat:r.chat||[],
+    currentSet:r.round===2?'UNS':(r.sets||auctionSets).find(s=>s.players.includes(r.current))?.id||null,
+  };
+}
+function publish(r) {
+  persist();
+  for(const c of r.clients) {
+    try { c.res.write('data: '+JSON.stringify(publicState(r,c.token))+'\n\n'); } catch {}
+  }
+}
+function addMember(r,name,team,host=false,bot=false) {
+  if(!teamMap.has(team)) fail('Choose a valid franchise.');
+  if(r.members.some(m=>m.team===team)) fail('That franchise is already taken.');
+  const m={name:String(name||'Guest').trim().slice(0,24)||'Guest',team,host,bot,token:token()};
+  r.members.push(m); r.squads[team]=[]; r.balances[team]=r.purse; return m;
+}
+function log(r,text) {r.log.push({text,time:Date.now()});}
+function startPlayer(r) {
+  const available=r.members.some(m=>r.squads[m.team].length<r.squadSize && r.balances[m.team]>=0.3);
+  while(r.index<r.order.length && Object.values(r.squads).some(s=>s.includes(r.order[r.index]))) r.index++;
+  if(available&&r.index>=r.order.length&&r.rules?.unsold&&r.round!==2) {
+    const ids=(r.sales||[]).filter(s=>s.status==='unsold').map(s=>s.player);
+    if(ids.length) {
+      r.round=2;r.order=shuffle(ids);r.index=0;
+      r.sets=[...(r.sets||auctionSets),{id:'UNS',name:'Unsold round',role:'Unsold',players:ids}];
+      log(r,'Unsold round started.');
+    }
+  }
+  if(!available || r.index>=r.order.length) {
+    r.phase='selection'; r.current=null; r.bid=null; r.deadline=null;
+    log(r,'Auction complete. Select your Playing XI.'); autoSelections(r); return;
+  }
+  r.current=r.order[r.index]; r.bid=null; r.deadline=Date.now()+10000;
+}
+function recordLot(r) {
+  if(!r.current)return;
+  r.sales ||= [];
+  r.sales=r.sales.filter(s=>s.player!==r.current);
+  if(r.bid) {
+    r.squads[r.bid.team].push(r.current);
+    r.balances[r.bid.team]=money(r.balances[r.bid.team]-r.bid.amount);
+    r.sales.push({player:r.current,team:r.bid.team,amount:r.bid.amount,status:'sold'});
+    log(r,playerMap.get(r.current)?.name+' sold to '+r.bid.team+' for ₹'+r.bid.amount+' Cr');
+  } else {
+    r.sales.push({player:r.current,team:null,amount:null,status:'unsold'});
+    log(r,(playerMap.get(r.current)?.name||'Player')+' went unsold');
+  }
+}
+function finalizeLot(r) {
+  r.rtm=null;
+  recordLot(r);
+  r.index++; startPlayer(r);
+}
+function settle(r) {
+  if(r.phase!=='auction'||r.rtm)return;
+  const old=playerMap.get(r.current)?.team;
+  const owner=r.members.find(m=>m.team===old);
+  if(r.rules?.rtm&&r.bid&&owner&&old!==r.bid.team&&Number(r.rtmUsed?.[old]||0)<(r.rules.rtmCards||1)&&canBid(r,old,r.bid.amount)) {
+    r.rtm={team:old,amount:r.bid.amount,deadline:Date.now()+10000,opened:Date.now()};
+    r.deadline=null;log(r,old+' may use RTM for '+playerMap.get(r.current).name+'.');return;
+  }
+  finalizeLot(r);
+}
+function overseas(id){return playerMap.get(id)?.country!=='India'}
+function xiLimit(r,team) {
+  const ids=r.squads[team];
+  return r.rules?.overseas?Math.min(11,ids.filter(id=>!overseas(id)).length+Math.min(4,ids.filter(overseas).length)):Math.min(11,ids.length);
+}
+function decideRtm(r,take) {
+  if(!r.rtm)return;
+  const {team,amount}=r.rtm;
+  if(take&&canBid(r,team,amount)) {
+    r.rtmUsed ||= {};r.rtmUsed[team]=Number(r.rtmUsed[team]||0)+1;r.bid={team,amount};
+    log(r,team+' used RTM for '+playerMap.get(r.current).name+'.');
+  } else log(r,team+' declined RTM.');
+  finalizeLot(r);
+}
+function canBid(r,team,amount) {
+  const slots=r.squadSize-r.squads[team].length;
+  if(r.rules?.overseas&&overseas(r.current)&&r.squads[team].filter(overseas).length>=8)return false;
+  return slots>0 && amount<=money(r.balances[team]-Math.max(0,slots-1)*0.3);
+}
+function bid(r,team,amount) {
+  if(r.rtm) fail('Waiting for the RTM decision.');
+  if(r.pausedRemaining) fail('The host has paused the auction.');
+  if(r.phase!=='auction'||!r.current||Date.now()>=r.deadline) fail('Bidding is closed.');
+  const min=r.bid?nextBid(r.bid.amount):playerMap.get(r.current).base;
+  if(r.bid?.team===team) fail('Your team already leads.');
+  if(!Number.isFinite(amount)||Math.abs(amount-min)>0.000001) fail('Next bid is ₹'+min+' Cr.');
+  if(!canBid(r,team,amount)) fail('Insufficient purse or squad space.');
+  r.bid={team,amount}; r.deadline=Date.now()+10000;
+  log(r,team+' bid ₹'+amount+' Cr for '+playerMap.get(r.current).name);
+}
+function autoXI(r,team) {
+  const ids=r.squads[team]; const groups=['Wicketkeeper','Batter','All-rounder','Bowler'];
+  const selected=[];
+  for(const role of groups) {
+    const count=role==='Bowler'?3:role==='Batter'?3:1;
+    selected.push(...ids.filter(id=>playerMap.get(id)?.role===role).slice(0,count));
+  }
+  const ordered=[...new Set([...selected,...ids])];
+  if(!r.rules?.overseas)return ordered.slice(0,11);
+  const xi=[];let foreign=0;
+  for(const id of ordered){if(overseas(id)&&foreign>=4)continue;xi.push(id);if(overseas(id))foreign++;if(xi.length===11)break;}
+  return xi;
+}
+function autoSelections(r) {
+  r.selections={};
+  for(const m of r.members) if(m.bot) r.selections[m.team]=autoXI(r,m.team);
+}
+function score(r,team) {
+  const ids=r.selections[team]||autoXI(r,team);
+  const ps=ids.map(id=>playerMap.get(id)).filter(Boolean);
+  const roles=Object.fromEntries(['Wicketkeeper','Batter','All-rounder','Bowler'].map(k=>[k,ps.filter(p=>p.role===k).length]));
+  const quality=ps.reduce((sum,p)=>{
+    const s=p.stats||{}, matches=Math.max(1,s.Matches||1);
+    const batting=Math.min(1,(s.Runs||0)/matches/35);
+    const bowling=Math.min(1,(s.Wickets||0)/matches/1.5);
+    const performance=p.role==='Bowler'?bowling:p.role==='All-rounder'?(batting+bowling)/2:batting;
+    return sum+Math.min(7,3+Math.min(2,p.base)+performance*2);
+  },0);
+  const balance=Math.min(1,roles.Wicketkeeper)*5+Math.min(3,roles.Batter)*2+Math.min(2,roles['All-rounder'])*3+Math.min(3,roles.Bowler)*2;
+  return Math.round((quality+balance)*10)/10;
+}
+function finish(r) {
+  for(const m of r.members) if(!r.selections[m.team]) r.selections[m.team]=autoXI(r,m.team);
+  r.standings=r.members.map(m=>({team:m.team,name:m.name,score:score(r,m.team)})).sort((a,b)=>b.score-a.score);
+  r.phase='finished'; log(r,'Final standings published.');
+}
+setInterval(()=>{
+  for(const r of rooms.values()) {
+    if(r.phase==='auction'&&r.rtm) {
+      const owner=r.members.find(m=>m.team===r.rtm.team);
+      if(Date.now()>=r.rtm.deadline||(owner?.bot&&Date.now()-r.rtm.opened>3000)) {
+        decideRtm(r,!!owner?.bot&&Math.random()<.5);publish(r);
+      }
+      continue;
+    }
+    if(r.phase!=='auction'||r.pausedRemaining) continue;
+    const now=Date.now(); let changed=false;
+    if(now>=r.deadline) {settle(r);changed=true;}
+    else if(r.bots && now>(r.nextBot||0) && r.deadline-now<14000) {
+      r.nextBot=now+3500+Math.random()*3000;
+      const p=playerMap.get(r.current);
+      const min=r.bid?nextBid(r.bid.amount):p?.base;
+      const candidates=r.members.filter(m=>m.bot&&m.team!==r.bid?.team&&canBid(r,m.team,min));
+      if(candidates.length && Math.random()<0.72 && min<=Math.max(1,p.base*(1.5+Math.random()*2))) {
+        try{bid(r,candidates[Math.floor(Math.random()*candidates.length)].team,min);changed=true;}catch{}
+      }
+    }
+    if(changed) publish(r);
+  }
+},1000).unref();
+function api(route,b,t,remoteAddress) {
+  if(route==='/api/catalog') return {players,teams,sets:auctionSets};
+  if(route==='/api/health') return {online:true};
+  if(route==='/api/rooms') return [...rooms.values()].filter(r=>r.visibility==='public'&&r.phase==='lobby').map(r=>({code:r.code,name:r.name,mode:r.mode,squadSize:r.squadSize,members:r.members.length,bots:r.bots}));
+  if(route==='/api/create') {
+    if(!['mega','mini'].includes(b.mode)||![15,20,25].includes(Number(b.squadSize))) fail('Invalid auction settings.');
+    let c; do{c=code()}while(rooms.has(c));
+    const purse=b.mode==='mega'?120:Number(b.purse);
+    if(!Number.isFinite(purse)||purse<20||purse>120) fail('Mini purse must be between 20 and 120 Cr.');
+    const r={code:c,name:String(b.name||'Auction room').trim().slice(0,40)||'Auction room',visibility:b.visibility==='public'?'public':'private',mode:b.mode,squadSize:Number(b.squadSize),purse,bots:!!b.bots,rules:{rtm:!!b.rtm,rtmCards:Number(b.rtmCards)===2?2:1,unsold:!!b.unsold,overseas:!!b.overseas},phase:'lobby',members:[],squads:{},balances:{},log:[],chat:[],clients:new Set()};
+    const m=addMember(r,b.playerName,b.team||'RCB',true); rooms.set(c,r); log(r,m.name+' created the room');publish(r);
+    return {token:m.token,room:publicState(r,m.token)};
+  }
+  const r=rooms.get(String(b.code||'').toUpperCase()); if(!r) fail('Room not found.',404);
+  if(route==='/api/join') {
+    if(r.phase!=='lobby') fail('This auction has already started.');
+    const team=b.team||teams.find(x=>!r.members.some(m=>m.team===x.id))?.id;
+    const m=addMember(r,b.playerName,team);log(r,m.name+' joined the room');publish(r);
+    return {token:m.token,room:publicState(r,m.token)};
+  }
+  const m=member(r,t); if(!m) fail('Session expired. Join the room again.',403);
+  if(route==='/api/state') return publicState(r,t);
+  if(route==='/api/chat') {
+    const text=String(b.text||'').trim().slice(0,240);
+    if(!text)fail('Enter a message.');
+    r.chat ||= [];r.chat.push({name:m.name,team:m.team,text,time:Date.now()});r.chat=r.chat.slice(-100);
+    publish(r);return publicState(r,t);
+  }
+  if(route==='/api/reaction') {
+    const allowed=['🔥','👏','😂','😮','💸','🏏'];
+    if(!allowed.includes(b.reaction))fail('Invalid reaction.');
+    if(m.lastReaction&&Date.now()-m.lastReaction<1000)fail('Wait a moment before reacting.');
+    m.lastReaction=Date.now();r.chat ||= [];
+    r.chat.push({name:m.name,team:m.team,text:b.reaction,reaction:true,time:m.lastReaction});
+    r.chat=r.chat.slice(-100);publish(r);return publicState(r,t);
+  }
+  if(route==='/api/network') return {
+    publicOrigin:publicOrigin(),
+    lanUrls:process.env.NODE_ENV!=='production'&&!publicOrigin()&&/^(::1|127\.|::ffff:127\.)/.test(remoteAddress||'')
+      ?networkAddresses(server.address()?.port||Number(process.env.PORT)||3000):[]
+  };
+  if(route==='/api/team') {
+    if(r.phase!=='lobby') fail('Team selection is closed.');
+    if(!teamMap.has(b.team)||r.members.some(x=>x.team===b.team&&x!==m)) fail('Team unavailable.');
+    if(b.team!==m.team) {delete r.squads[m.team];delete r.balances[m.team];m.team=b.team;r.squads[m.team]=[];r.balances[m.team]=r.purse;}
+  } else if(route==='/api/settings') {
+    if(!m.host||!['lobby','auction'].includes(r.phase)) fail('Host only.',403);
+    if(r.phase==='auction'&&b.bots&&!r.bots) {
+      for(const team of teams) if(!r.members.some(x=>x.team===team.id)) addMember(r,team.id+' Bot',team.id,false,true);
+    }
+    r.bots=!!b.bots;
+    log(r,'Host '+(r.bots?'enabled':'disabled')+' bot bidding.');
+  } else if(route==='/api/pause') {
+    if(!m.host||r.phase!=='auction'||r.pausedRemaining||r.rtm) fail('Cannot pause auction.',403);
+    r.pausedRemaining=Math.max(1,r.deadline-Date.now());r.deadline=null;log(r,'Host paused the auction.');
+  } else if(route==='/api/resume') {
+    if(!m.host||r.phase!=='auction'||!r.pausedRemaining) fail('Cannot resume auction.',403);
+    r.deadline=Date.now()+r.pausedRemaining;r.pausedRemaining=null;log(r,'Host resumed the auction.');
+  } else if(route==='/api/retain') {
+    if(r.phase!=='lobby'||r.mode!=='mini') fail('Retention is available in mini auction lobbies.');
+    const ids=Array.isArray(b.ids)?[...new Set(b.ids)]:[];
+    if(ids.length>4||ids.some(id=>playerMap.get(id)?.team!==m.team)) fail('Select up to four players from your franchise.');
+    const cost=money(ids.reduce((s,id)=>s+playerMap.get(id).base,0));
+    if(cost>r.purse-(r.squadSize-ids.length)*0.3) fail('Retention exceeds your purse.');
+    r.squads[m.team]=ids;r.balances[m.team]=money(r.purse-cost);
+  } else if(route==='/api/start') {
+    if(!m.host||r.phase!=='lobby') fail('Host only.',403);
+    if(r.bots) for(const team of teams) if(!r.members.some(x=>x.team===team.id)) addMember(r,team.id+' Bot',team.id,false,true);
+    if(r.members.length<2) fail('Invite another member or enable bots.');
+    r.phase='auction';r.index=0;
+    const retainedIds=new Set(Object.values(r.squads).flat());
+    r.sales=Object.entries(r.squads).flatMap(([team,ids])=>ids.map(id=>({
+      player:id,team,amount:playerMap.get(id)?.base??null,status:'retained'
+    })));
+    r.sets=auctionSets;
+    r.order=r.sets.flatMap(s=>shuffle(s.players.filter(id=>!retainedIds.has(id))));
+    log(r,'Auction started');startPlayer(r);
+  } else if(route==='/api/bid') {
+    bid(r,m.team,Number(b.amount));
+  } else if(route==='/api/rtm') {
+    if(!r.rtm||r.rtm.team!==m.team||Date.now()>=r.rtm.deadline)fail('RTM is unavailable.',403);
+    decideRtm(r,!!b.take);
+  } else if(route==='/api/next') {
+    if(!m.host||r.phase!=='auction') fail('Host only.',403);
+    if(r.pausedRemaining||r.rtm) fail('Resume or resolve RTM first.');
+    settle(r);
+  } else if(route==='/api/end') {
+    if(!m.host||r.phase!=='auction') fail('Host only.',403);
+    r.rtm=null;recordLot(r);
+    r.phase='selection';r.current=null;r.bid=null;r.deadline=null;r.pausedRemaining=null;autoSelections(r);log(r,'Host closed the auction.');
+  } else if(route==='/api/xi') {
+    if(r.phase!=='selection') fail('Playing XI selection is closed.');
+    const ids=Array.isArray(b.ids)?[...new Set(b.ids)]:[];
+    if(ids.length!==xiLimit(r,m.team)||ids.some(id=>!r.squads[m.team].includes(id))) fail('Select the required number of squad players.');
+    if(r.rules?.overseas&&ids.filter(overseas).length>4)fail('Playing XI allows at most four overseas players.');
+    r.selections[m.team]=ids;
+    if(r.members.every(x=>r.selections[x.team])) finish(r);
+  } else if(route==='/api/finish') {
+    if(!m.host||r.phase!=='selection') fail('Host only.',403);finish(r);
+  } else fail('Unknown action.',404);
+  publish(r);return publicState(r,t);
+}
+const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.avif':'image/avif','.webp':'image/webp','.svg':'image/svg+xml'};
+const server=http.createServer(async(req,res)=>{
+  const u=new URL(req.url,'http://localhost');
+  if(u.pathname==='/api/events') {
+    const r=rooms.get(u.searchParams.get('code'));const t=u.searchParams.get('token');
+    if(!r||!member(r,t)){res.writeHead(403);res.end();return;}
+    res.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-cache','Connection':'keep-alive','X-Accel-Buffering':'no'});
+    const c={res,token:t};r.clients.add(c);res.write('data: '+JSON.stringify(publicState(r,t))+'\n\n');
+    const ping=setInterval(()=>res.write(': heartbeat\n\n'),20000);
+    req.on('close',()=>{clearInterval(ping);r.clients.delete(c)});return;
+  }
+  if(u.pathname.startsWith('/api/')) {
+    try {
+      let raw=''; for await(const chunk of req){raw+=chunk;if(raw.length>20000) fail('Request too large.',413);}
+      const body=raw?JSON.parse(raw):{};
+      const result=api(u.pathname,body,req.headers.authorization?.replace(/^Bearer /,''),req.socket.remoteAddress);
+      res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify(result));
+    } catch(e){res.writeHead(e.status||400,{'Content-Type':'application/json'});res.end(JSON.stringify({error:e.message}));}
+    return;
+  }
+  let file;
+  try {file=path.resolve(root,'.'+decodeURIComponent(u.pathname));}
+  catch {res.writeHead(400);res.end('Invalid path');return;}
+  if(!file.startsWith(root+path.sep)&&file!==root){res.writeHead(403);res.end();return;}
+  if(file===root) file=path.join(root,'index.html');
+  fs.readFile(file,(err,data)=>{
+    if(err){res.writeHead(404);res.end('Not found');return;}
+    res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream',
+      'Cache-Control':'no-store'});res.end(data);
+  });
+});
+if(require.main===module) {
+  const port=Number(process.env.PORT)||3000;
+  server.on('error',err=>{
+    console.error('Could not start Auction Arena:',err.message);
+    console.error('If the port is in use, set PORT to another number and try again.');
+    process.exitCode=1;
+  });
+  server.listen(port,'0.0.0.0',()=>{
+    const url='http://localhost:'+port;
+    console.log('Auction Arena running at '+url);
+    for(const address of networkAddresses(port)) console.log('Network address: '+address);
+    console.log('Keep this window open while playing. Press Ctrl+C to stop.');
+    if(process.argv.includes('--open')&&process.platform==='win32') {
+      require('node:child_process').exec('start "" "'+url+'"',{windowsHide:true},err=>{
+        if(err)console.log('Open '+url+' in your browser.');
+      });
+    }
+  });
+}
+module.exports={server};

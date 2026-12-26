@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 360" preserveAspectRatio="xMidYMid slice">
+ <defs>
+  <linearGradient id="sky" x2="1" y2="1"><stop stop-color="#171b26"/><stop offset=".58" stop-color="#38251f"/><stop offset="1" stop-color="#8c4222"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#f67831" stop-opacity=".65"/><stop offset="1" stop-color="#f67831" stop-opacity="0"/></radialGradient>
+  <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#ff9955" opacity=".32"/></pattern>
+  <linearGradient id="fade"><stop stop-color="#151922"/><stop offset=".55" stop-color="#171a22" stop-opacity=".65"/><stop offset="1" stop-color="#171a22" stop-opacity="0"/></linearGradient>
+ </defs>
+ <path fill="url(#sky)" d="M0 0h1100v360H0z"/>
+ <ellipse cx="830" cy="145" rx="370" ry="255" fill="url(#glow)"/>
+ <g fill="none" stroke="#f49857" opacity=".26">
+  <path d="M365 284Q720 67 1120 128M337 297Q720 91 1120 151M305 316Q720 119 1120 177M270 338Q720 148 1120 204M240 360Q720 179 1120 233" stroke-width="2"/>
+  <path d="M440 254l-50 106m90-124-32 124m78-142-10 142m57-159 16 159m29-174 43 174m0-187 74 187m-24-199 103 199m-52-211 129 211m-74-220 160 220m-100-226 188 226"/>
+ </g>
+ <path fill="url(#dots)" opacity=".7" d="M470 0h630v360H350z"/>
+ <g transform="translate(905 27) rotate(9)" opacity=".64">
+  <path d="M25 18l-18 144m65-143 17 145M16 90h65M13 115h71M19 61l61 49M73 61l-58 49" stroke="#e6945b" stroke-width="3" fill="none"/>
+  <rect width="94" height="39" rx="5" fill="#37261f" stroke="#e6945b"/>
+  <g fill="#ffd5a2">
+   <circle cx="11" cy="10" r="3"/><circle cx="25" cy="10" r="3"/><circle cx="39" cy="10" r="3"/><circle cx="53" cy="10" r="3"/><circle cx="67" cy="10" r="3"/><circle cx="81" cy="10" r="3"/>
+   <circle cx="11" cy="25" r="3"/><circle cx="25" cy="25" r="3"/><circle cx="39" cy="25" r="3"/><circle cx="53" cy="25" r="3"/><circle cx="67" cy="25" r="3"/><circle cx="81" cy="25" r="3"/>
+  </g>
+ </g>
+ <path fill="url(#fade)" d="M0 0h1100v360H0z"/>
+</svg>

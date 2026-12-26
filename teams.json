@@ -1,0 +1,12 @@
+[
+ {"id":"CSK","name":"Chennai Super Kings","city":"Chennai","color":"#f9d443","mark":"lion"},
+ {"id":"MI","name":"Mumbai Indians","city":"Mumbai","color":"#48a4ff","mark":"wave"},
+ {"id":"RCB","name":"Royal Challengers Bengaluru","city":"Bengaluru","color":"#f05255","mark":"crown"},
+ {"id":"KKR","name":"Kolkata Knight Riders","city":"Kolkata","color":"#ad82f5","mark":"helm"},
+ {"id":"SRH","name":"Sunrisers Hyderabad","city":"Hyderabad","color":"#ff8739","mark":"sun"},
+ {"id":"DC","name":"Delhi Capitals","city":"Delhi","color":"#647eff","mark":"tower"},
+ {"id":"LSG","name":"Lucknow Super Giants","city":"Lucknow","color":"#58d5d5","mark":"wing"},
+ {"id":"RR","name":"Rajasthan Royals","city":"Rajasthan","color":"#f478bb","mark":"crown"},
+ {"id":"GT","name":"Gujarat Titans","city":"Gujarat","color":"#8daee3","mark":"shield"},
+ {"id":"PBKS","name":"Punjab Kings","city":"Punjab","color":"#ee6664","mark":"lion"}
+]

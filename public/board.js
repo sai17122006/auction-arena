@@ -1,0 +1,62 @@
+let catalogSets=[], boardTab='sets', boardSetId=null, boardTeam='all', boardStatus='all';
+function boardSets(){return room?.sets||catalogSets}
+function saleMap(){return new Map((room?.sales||[]).map(s=>[s.player,s]))}
+function setForPlayer(id){return boardSets().find(s=>s.players.includes(id))}
+function playerStatus(id,sales){
+ const sale=sales.get(id);
+ if(sale)return sale.status;
+ if(room?.current===id&&room.phase==='auction')return 'live';
+ if(room&&['selection','finished'].includes(room.phase))return 'unreached';
+ return 'upcoming';
+}
+function statusLabel(status){
+ return {sold:'Sold',retained:'Retained',unsold:'Unsold',live:'On the block',upcoming:'Upcoming',unreached:'Not reached'}[status]||status;
+}
+function statusTag(status){return '<span class="board-status '+status+'">'+statusLabel(status)+'</span>'}
+function boardRow(id,sales,showSet=false){
+ const p=P(id);if(!p)return '';
+ const sale=sales.get(id),status=playerStatus(id,sales),set=setForPlayer(id);
+ const price=sale?.amount!=null?'₹'+fmt(sale.amount)+' Cr':sale&&sale.amount==null?'Price unavailable':status==='live'&&room?.bid?'₹'+fmt(room.bid.amount)+' Cr':'Base ₹'+fmt(p.base)+' Cr';
+ const team=sale?.team||(status==='live'?room?.bid?.team:null);
+ return '<div class="board-row"><button class="board-player" data-player="'+esc(id)+'"><img src="'+esc(p.image)+'" alt=""><span><b>'+esc(p.name)+'</b><small>'+esc(p.role)+' · '+esc(p.country)+(showSet&&set?' · '+esc(set.id):'')+'</small></span></button>'+
+ '<div class="board-owner">'+(team?crest(T(team),27)+'<b>'+esc(team)+'</b>':'<span>—</span>')+'</div><div class="board-price"><b>'+price+'</b></div>'+statusTag(status)+'</div>';
+}
+function boardSetsView(){
+ const sets=boardSets();if(!sets.length)return '<p class="muted">Loading player sets…</p>';
+ const active=sets.find(s=>s.id===boardSetId)||sets.find(s=>s.id===room?.currentSet)||sets[0];
+ const sales=saleMap(),count=active.players.filter(id=>sales.has(id)).length;
+ return '<div class="panel board-panel"><div class="board-toolbar"><label>Player set<select id="board-set-select">'+sets.map(s=>'<option value="'+esc(s.id)+'" '+(s.id===active.id?'selected':'')+'>'+esc(s.id+' · '+s.name)+'</option>').join('')+'</select></label>'+
+ '<button class="btn secondary" data-action="follow-set">'+icon('bolt',16)+'Follow live set</button></div>'+
+ '<div class="board-set-head"><div><span class="eyebrow">'+esc(active.id)+'</span><h3>'+esc(active.name)+'</h3></div><span class="tag">'+(room&&room.phase!=='lobby'?count+' / '+active.players.length+' completed':active.players.length+' players')+'</span></div>'+
+ (room?.currentSet===active.id?'<div class="board-live-note"><i class="pulse"></i> Live set · '+esc(P(room.current)?.name||'')+' is on the block</div>':'')+
+ '<div class="board-columns"><span>Player</span><span>Team</span><span>Price</span><span>Status</span></div>'+
+ '<p class="board-order-note">Players are called in random order within each set.</p>'+
+ [...active.players].sort((a,b)=>(P(a)?.name||'').localeCompare(P(b)?.name||'')).map(id=>boardRow(id,sales)).join('')+'</div>';
+}
+function boardSquadsView(){
+ if(!room)return '<div class="empty-strip">Create or join a room to see franchise squads.</div>';
+ const sales=saleMap();
+ const members=room.members.filter(m=>boardTeam==='all'||m.team===boardTeam);
+ return '<div class="board-toolbar"><label>Franchise<select id="board-team-select"><option value="all">All franchises</option>'+room.members.map(m=>'<option value="'+esc(m.team)+'" '+(boardTeam===m.team?'selected':'')+'>'+esc(T(m.team).name)+'</option>').join('')+'</select></label></div>'+
+ members.map(m=>{
+  const ids=room.squads[m.team]||[],spent=Math.round((room.purse-room.balances[m.team])*100)/100;
+  return '<details class="panel squad-panel" '+(boardTeam===m.team||m.team===room.myTeam?'open':'')+'><summary>'+crest(T(m.team),38)+'<span><b>'+esc(T(m.team).name)+(m.team===room.myTeam?' · You':'')+'</b><small>'+esc(m.name)+' · '+ids.length+' / '+room.squadSize+' players</small></span><span class="squad-totals"><b>₹'+fmt(spent)+' Cr spent</b><small>₹'+fmt(room.balances[m.team])+' Cr left</small></span></summary>'+
+ (ids.length?ids.map(id=>{
+  // In a mini lobby, retained players are charged at their base price.
+  const map=new Map(sales);if(!map.has(id)&&room.phase==='lobby')map.set(id,{player:id,team:m.team,amount:P(id)?.base,status:'retained'});
+  return boardRow(id,map,true);
+ }).join(''):'<p class="muted squad-empty">No players purchased yet.</p>')+'</details>';
+ }).join('');
+}
+function boardResultsView(){
+ if(!room)return '<div class="empty-strip">Create or join a room to see auction results.</div>';
+ const sales=saleMap();
+ const list=(room.sales||[]).slice().reverse().filter(s=>boardStatus==='all'||s.status===boardStatus);
+ return '<div class="board-toolbar"><label>Result filter<select id="board-status-select">'+[['all','All results'],['sold','Sold'],['retained','Retained'],['unsold','Unsold']].map(([v,n])=>'<option value="'+v+'" '+(boardStatus===v?'selected':'')+'>'+n+'</option>').join('')+'</select></label><span class="muted">'+list.length+' results</span></div>'+
+ '<div class="panel board-panel">'+(list.length?'<div class="board-columns"><span>Player</span><span>Team</span><span>Price</span><span>Status</span></div>'+list.map(s=>boardRow(s.player,sales,true)).join(''):'<p class="muted squad-empty">No matching results yet. Completed lots appear here live.</p>')+'</div>';
+}
+function boardPage(){
+ return sectionHead('Auction board','Browse player sets, franchise squads and live purchase results.')+
+ '<div class="board-tabs">'+[['sets','Player sets'],['squads','Team squads'],['results','Sale results']].map(([id,label])=>'<button data-board-tab="'+id+'" class="'+(boardTab===id?'active':'')+'">'+label+'</button>').join('')+'</div>'+
+ (boardTab==='sets'?boardSetsView():boardTab==='squads'?boardSquadsView():boardResultsView());
+}

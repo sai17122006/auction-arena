@@ -1,0 +1,3924 @@
+[
+  {
+    "id": "virat-kohli",
+    "name": "Virat Kohli",
+    "role": "Batter",
+    "country": "India",
+    "team": "RCB",
+    "base": 2,
+    "image": "/assets/virat-kohli.avif",
+    "stats": {
+      "Matches": 252,
+      "Runs": 8004,
+      "Average": 37.57,
+      "Strike rate": 131.6,
+      "Wickets": 4,
+      "Economy": 8.7
+    }
+  },
+  {
+    "id": "sanju-samson",
+    "name": "Sanju Samson",
+    "role": "Wicketkeeper",
+    "country": "India",
+    "team": "CSK",
+    "base": 2,
+    "image": "/assets/sanju-samson.webp",
+    "stats": {
+      "Matches": 174,
+      "Runs": 4473,
+      "Average": 29.29,
+      "Strike rate": 136.8,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "cameron-green",
+    "name": "Cameron Green",
+    "role": "All-rounder",
+    "country": "Australia",
+    "team": "KKR",
+    "base": 2,
+    "image": "/assets/cameron-green.webp",
+    "stats": {
+      "Matches": 11,
+      "Runs": 242,
+      "Average": 26.9,
+      "Strike rate": 143.2,
+      "Wickets": 4,
+      "Economy": 9.8
+    }
+  },
+  {
+    "id": "rohit-sharma",
+    "name": "Rohit Sharma",
+    "role": "Batter",
+    "country": "India",
+    "team": "MI",
+    "base": 2,
+    "image": "/assets/rohit-sharma.png",
+    "stats": {
+      "Matches": 257,
+      "Runs": 6628,
+      "Average": 29.34,
+      "Strike rate": 130.6,
+      "Wickets": 15,
+      "Economy": 8.5
+    }
+  },
+  {
+    "id": "nicholas-pooran",
+    "name": "Nicholas Pooran",
+    "role": "Wicketkeeper",
+    "country": "West Indies",
+    "team": "LSG",
+    "base": 2,
+    "image": "/assets/nicholas-pooran.png",
+    "stats": {
+      "Matches": 78,
+      "Runs": 1920,
+      "Average": 28.66,
+      "Strike rate": 156.5,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "arshdeep-singh",
+    "name": "Arshdeep Singh",
+    "role": "Bowler",
+    "country": "India",
+    "team": "PBKS",
+    "base": 2,
+    "image": "/assets/arshdeep-singh.png",
+    "stats": {
+      "Matches": 65,
+      "Runs": 14,
+      "Average": 3.5,
+      "Strike rate": 77.8,
+      "Wickets": 76,
+      "Economy": 8.9
+    }
+  },
+  {
+    "id": "heinrich-klaasen",
+    "name": "Heinrich Klaasen",
+    "role": "Wicketkeeper",
+    "country": "South Africa",
+    "team": "SRH",
+    "base": 2,
+    "image": "/assets/heinrich-klaasen.png",
+    "stats": {
+      "Matches": 42,
+      "Runs": 1385,
+      "Average": 38.47,
+      "Strike rate": 171,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "venkatesh-iyer",
+    "name": "Venkatesh Iyer",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "RCB",
+    "base": 2,
+    "image": "/assets/venkatesh-iyer.png",
+    "stats": {
+      "Matches": 62,
+      "Runs": 1154,
+      "Average": 26.23,
+      "Strike rate": 131.5,
+      "Wickets": 7,
+      "Economy": 9.5
+    }
+  },
+  {
+    "id": "yashasvi-jaiswal",
+    "name": "Yashasvi Jaiswal",
+    "role": "Batter",
+    "country": "India",
+    "team": "RR",
+    "base": 2,
+    "image": "/assets/yashasvi-jaiswal.png",
+    "stats": {
+      "Matches": 58,
+      "Runs": 2532,
+      "Average": 30.87,
+      "Strike rate": 153.8,
+      "Wickets": 1,
+      "Economy": 9
+    }
+  },
+  {
+    "id": "trent-boult",
+    "name": "Trent Boult",
+    "role": "Bowler",
+    "country": "New Zealand",
+    "team": "MI",
+    "base": 1.5,
+    "image": "/assets/trent-boult.avif",
+    "stats": {
+      "Matches": 93,
+      "Runs": 94,
+      "Average": 7.8,
+      "Strike rate": 104.4,
+      "Wickets": 107,
+      "Economy": 8.1
+    }
+  },
+  {
+    "id": "mayank-yadav",
+    "name": "Mayank Yadav",
+    "role": "Bowler",
+    "country": "India",
+    "team": "LSG",
+    "base": 1.5,
+    "image": "/assets/mayank-yadav.png",
+    "stats": {
+      "Matches": 4,
+      "Runs": 5,
+      "Average": 5,
+      "Strike rate": 100,
+      "Wickets": 7,
+      "Economy": 7.5
+    }
+  },
+  {
+    "id": "rashid-khan",
+    "name": "Rashid Khan",
+    "role": "Bowler",
+    "country": "Afghanistan",
+    "team": "GT",
+    "base": 2,
+    "image": "/assets/rashid-khan.png",
+    "stats": {
+      "Matches": 119,
+      "Runs": 688,
+      "Average": 17.2,
+      "Strike rate": 146.5,
+      "Wickets": 119,
+      "Economy": 6.6
+    }
+  },
+  {
+    "id": "jos-buttler",
+    "name": "Jos Buttler",
+    "role": "Wicketkeeper",
+    "country": "England",
+    "team": "GT",
+    "base": 2,
+    "image": "/assets/jos-buttler.png",
+    "stats": {
+      "Matches": 82,
+      "Runs": 2838,
+      "Average": 38.89,
+      "Strike rate": 150.9,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "ravindra-jadeja",
+    "name": "Ravindra Jadeja",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "RR",
+    "base": 2,
+    "image": "/assets/ravindra-jadeja.png",
+    "stats": {
+      "Matches": 226,
+      "Runs": 2692,
+      "Average": 27.2,
+      "Strike rate": 127.8,
+      "Wickets": 152,
+      "Economy": 7.6
+    }
+  },
+  {
+    "id": "noor-ahmad",
+    "name": "Noor Ahmad",
+    "role": "Bowler",
+    "country": "Afghanistan",
+    "team": "CSK",
+    "base": 1.5,
+    "image": "/assets/noor-ahmad.png",
+    "stats": {
+      "Matches": 12,
+      "Runs": 2,
+      "Average": 2,
+      "Strike rate": 66.7,
+      "Wickets": 15,
+      "Economy": 7.8
+    }
+  },
+  {
+    "id": "yuzvendra-chahal",
+    "name": "Yuzvendra Chahal",
+    "role": "Bowler",
+    "country": "India",
+    "team": "PBKS",
+    "base": 2,
+    "image": "/assets/yuzvendra-chahal.png",
+    "stats": {
+      "Matches": 160,
+      "Runs": 79,
+      "Average": 5.6,
+      "Strike rate": 75.2,
+      "Wickets": 205,
+      "Economy": 7.7
+    }
+  },
+  {
+    "id": "dhruv-jurel",
+    "name": "Dhruv Jurel",
+    "role": "Wicketkeeper",
+    "country": "India",
+    "team": "RR",
+    "base": 1.5,
+    "image": "/assets/dhruv-jurel.png",
+    "stats": {
+      "Matches": 16,
+      "Runs": 252,
+      "Average": 25.2,
+      "Strike rate": 150,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "matheesha-pathirana",
+    "name": "Matheesha Pathirana",
+    "role": "Bowler",
+    "country": "Sri Lanka",
+    "team": "KKR",
+    "base": 1.5,
+    "image": "/assets/matheesha-pathirana.png",
+    "stats": {
+      "Matches": 26,
+      "Runs": 4,
+      "Average": 2,
+      "Strike rate": 66.7,
+      "Wickets": 33,
+      "Economy": 8.3
+    }
+  },
+  {
+    "id": "bhuvneshwar-kumar",
+    "name": "Bhuvneshwar Kumar",
+    "role": "Bowler",
+    "country": "India",
+    "team": "RCB",
+    "base": 1.5,
+    "image": "/assets/bhuvneshwar-kumar.png",
+    "stats": {
+      "Matches": 176,
+      "Runs": 317,
+      "Average": 11.3,
+      "Strike rate": 103.3,
+      "Wickets": 181,
+      "Economy": 7.4
+    }
+  },
+  {
+    "id": "suryakumar-yadav",
+    "name": "Suryakumar Yadav",
+    "role": "Batter",
+    "country": "India",
+    "team": "MI",
+    "base": 2,
+    "image": "/assets/suryakumar-yadav.png",
+    "stats": {
+      "Matches": 145,
+      "Runs": 3228,
+      "Average": 31.34,
+      "Strike rate": 147.1,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "rinku-singh",
+    "name": "Rinku Singh",
+    "role": "Batter",
+    "country": "India",
+    "team": "KKR",
+    "base": 1.5,
+    "image": "/assets/rinku-singh.png",
+    "stats": {
+      "Matches": 52,
+      "Runs": 1197,
+      "Average": 36.27,
+      "Strike rate": 149.4,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "jasprit-bumrah",
+    "name": "Jasprit Bumrah",
+    "role": "Bowler",
+    "country": "India",
+    "team": "MI",
+    "base": 2,
+    "image": "/assets/jasprit-bumrah.png",
+    "stats": {
+      "Matches": 133,
+      "Runs": 56,
+      "Average": 7,
+      "Strike rate": 82.4,
+      "Wickets": 165,
+      "Economy": 7.4
+    }
+  },
+  {
+    "id": "jofra-archer",
+    "name": "Jofra Archer",
+    "role": "Bowler",
+    "country": "England",
+    "team": "RR",
+    "base": 1.5,
+    "image": "/assets/jofra-archer.png",
+    "stats": {
+      "Matches": 35,
+      "Runs": 73,
+      "Average": 12.2,
+      "Strike rate": 141,
+      "Wickets": 46,
+      "Economy": 7.1
+    }
+  },
+  {
+    "id": "sunil-narine",
+    "name": "Sunil Narine",
+    "role": "All-rounder",
+    "country": "West Indies",
+    "team": "KKR",
+    "base": 1.5,
+    "image": "/assets/sunil-narine.png",
+    "stats": {
+      "Matches": 195,
+      "Runs": 4012,
+      "Average": 22.8,
+      "Strike rate": 162.7,
+      "Wickets": 177,
+      "Economy": 6.7
+    }
+  },
+  {
+    "id": "mitchell-starc",
+    "name": "Mitchell Starc",
+    "role": "Bowler",
+    "country": "Australia",
+    "team": "DC",
+    "base": 1.5,
+    "image": "/assets/mitchell-starc.png",
+    "stats": {
+      "Matches": 30,
+      "Runs": 110,
+      "Average": 9.2,
+      "Strike rate": 118.3,
+      "Wickets": 34,
+      "Economy": 8.7
+    }
+  },
+  {
+    "id": "tristan-stubbs",
+    "name": "Tristan Stubbs",
+    "role": "Batter",
+    "country": "South Africa",
+    "team": "DC",
+    "base": 1.5,
+    "image": "/assets/tristan-stubbs.png",
+    "stats": {
+      "Matches": 22,
+      "Runs": 341,
+      "Average": 24.4,
+      "Strike rate": 157.4,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "shimron-hetmyer",
+    "name": "Shimron Hetmyer",
+    "role": "Batter",
+    "country": "West Indies",
+    "team": "RR",
+    "base": 1.5,
+    "image": "/assets/shimron-hetmyer.png",
+    "stats": {
+      "Matches": 72,
+      "Runs": 1414,
+      "Average": 28.85,
+      "Strike rate": 155,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "ravi-bishnoi",
+    "name": "Ravi Bishnoi",
+    "role": "Bowler",
+    "country": "India",
+    "team": "RR",
+    "base": 1.5,
+    "image": "/assets/ravi-bishnoi.webp",
+    "stats": {
+      "Matches": 55,
+      "Runs": 16,
+      "Average": 4,
+      "Strike rate": 72.7,
+      "Wickets": 56,
+      "Economy": 7.8
+    }
+  },
+  {
+    "id": "varun-chakaravarthy",
+    "name": "Varun Chakaravarthy",
+    "role": "Bowler",
+    "country": "India",
+    "team": "KKR",
+    "base": 1.5,
+    "image": "/assets/varun-chakaravarthy.png",
+    "stats": {
+      "Matches": 62,
+      "Runs": 14,
+      "Average": 4.7,
+      "Strike rate": 63.6,
+      "Wickets": 73,
+      "Economy": 7.3
+    }
+  },
+  {
+    "id": "marcus-stoinis",
+    "name": "Marcus Stoinis",
+    "role": "All-rounder",
+    "country": "Australia",
+    "team": "PBKS",
+    "base": 1.5,
+    "image": "/assets/marcus-stoinis.png",
+    "stats": {
+      "Matches": 65,
+      "Runs": 1270,
+      "Average": 26.46,
+      "Strike rate": 139.2,
+      "Wickets": 31,
+      "Economy": 9.1
+    }
+  },
+  {
+    "id": "mohammed-siraj",
+    "name": "Mohammed Siraj",
+    "role": "Bowler",
+    "country": "India",
+    "team": "GT",
+    "base": 1.5,
+    "image": "/assets/mohammed-siraj.png",
+    "stats": {
+      "Matches": 80,
+      "Runs": 32,
+      "Average": 5.3,
+      "Strike rate": 78.1,
+      "Wickets": 72,
+      "Economy": 8.7
+    }
+  },
+  {
+    "id": "abhishek-sharma",
+    "name": "Abhishek Sharma",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "SRH",
+    "base": 1.5,
+    "image": "/assets/abhishek-sharma.png",
+    "stats": {
+      "Matches": 77,
+      "Runs": 1816,
+      "Average": 27.1,
+      "Strike rate": 157.4,
+      "Wickets": 11,
+      "Economy": 8.9
+    }
+  },
+  {
+    "id": "kuldeep-yadav",
+    "name": "Kuldeep Yadav",
+    "role": "Bowler",
+    "country": "India",
+    "team": "DC",
+    "base": 1.5,
+    "image": "/assets/kuldeep-yadav.png",
+    "stats": {
+      "Matches": 75,
+      "Runs": 91,
+      "Average": 7,
+      "Strike rate": 95.8,
+      "Wickets": 82,
+      "Economy": 8.1
+    }
+  },
+  {
+    "id": "sarfaraz-khan",
+    "name": "Sarfaraz Khan",
+    "role": "Batter",
+    "country": "India",
+    "team": "CSK",
+    "base": 1,
+    "image": "/assets/sarfaraz-khan.webp",
+    "stats": {
+      "Matches": 22,
+      "Runs": 311,
+      "Average": 25.9,
+      "Strike rate": 132.5,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "krunal-pandya",
+    "name": "Krunal Pandya",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "RCB",
+    "base": 1,
+    "image": "/assets/krunal-pandya.png",
+    "stats": {
+      "Matches": 122,
+      "Runs": 1327,
+      "Average": 22.5,
+      "Strike rate": 124.5,
+      "Wickets": 67,
+      "Economy": 7.4
+    }
+  },
+  {
+    "id": "rajat-patidar",
+    "name": "Rajat Patidar",
+    "role": "Batter",
+    "country": "India",
+    "team": "RCB",
+    "base": 1.5,
+    "image": "/assets/rajat-patidar.png",
+    "stats": {
+      "Matches": 33,
+      "Runs": 807,
+      "Average": 32.28,
+      "Strike rate": 155.2,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "josh-hazlewood",
+    "name": "Josh Hazlewood",
+    "role": "Bowler",
+    "country": "Australia",
+    "team": "RCB",
+    "base": 1.5,
+    "image": "/assets/josh-hazlewood.png",
+    "stats": {
+      "Matches": 33,
+      "Runs": 24,
+      "Average": 6,
+      "Strike rate": 75,
+      "Wickets": 37,
+      "Economy": 8.2
+    }
+  },
+  {
+    "id": "kartik-sharma",
+    "name": "Kartik Sharma",
+    "role": "Bowler",
+    "country": "India",
+    "team": "CSK",
+    "base": 1,
+    "image": "/assets/kartik-sharma.jpg",
+    "stats": {}
+  },
+  {
+    "id": "jitesh-sharma",
+    "name": "Jitesh Sharma",
+    "role": "Wicketkeeper",
+    "country": "India",
+    "team": "RCB",
+    "base": 1.5,
+    "image": "/assets/jitesh-sharma.png",
+    "stats": {
+      "Matches": 39,
+      "Runs": 553,
+      "Average": 24.04,
+      "Strike rate": 155.2,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "phil-salt",
+    "name": "Phil Salt",
+    "role": "Wicketkeeper",
+    "country": "England",
+    "team": "RCB",
+    "base": 1.5,
+    "image": "/assets/phil-salt.png",
+    "stats": {
+      "Matches": 15,
+      "Runs": 435,
+      "Average": 31.07,
+      "Strike rate": 167.3,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "prashant-veer",
+    "name": "Prashant Veer",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "CSK",
+    "base": 1,
+    "image": "/assets/prashant-veer.webp",
+    "stats": {}
+  },
+  {
+    "id": "shivam-dube",
+    "name": "Shivam Dube",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "CSK",
+    "base": 1.5,
+    "image": "/assets/shivam-dube.png",
+    "stats": {
+      "Matches": 80,
+      "Runs": 1503,
+      "Average": 30.06,
+      "Strike rate": 142.5,
+      "Wickets": 16,
+      "Economy": 9.2
+    }
+  },
+  {
+    "id": "wanindu-hasaranga",
+    "name": "Wanindu Hasaranga",
+    "role": "All-rounder",
+    "country": "Sri Lanka",
+    "team": "LSG",
+    "base": 1,
+    "image": "/assets/wanindu-hasaranga.webp",
+    "stats": {
+      "Matches": 21,
+      "Runs": 122,
+      "Average": 12.2,
+      "Strike rate": 138.6,
+      "Wickets": 26,
+      "Economy": 7.6
+    }
+  },
+  {
+    "id": "yash-dayal",
+    "name": "Yash Dayal",
+    "role": "Bowler",
+    "country": "India",
+    "team": "RCB",
+    "base": 1,
+    "image": "/assets/yash-dayal.png",
+    "stats": {
+      "Matches": 27,
+      "Runs": 18,
+      "Average": 6,
+      "Strike rate": 90,
+      "Wickets": 32,
+      "Economy": 9.2
+    }
+  },
+  {
+    "id": "avesh-khan",
+    "name": "Avesh Khan",
+    "role": "Bowler",
+    "country": "India",
+    "team": "LSG",
+    "base": 1,
+    "image": "/assets/avesh-khan.png",
+    "stats": {
+      "Matches": 58,
+      "Runs": 22,
+      "Average": 4.4,
+      "Strike rate": 81.5,
+      "Wickets": 60,
+      "Economy": 9.4
+    }
+  },
+  {
+    "id": "shashank-singh",
+    "name": "Shashank Singh",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "PBKS",
+    "base": 1,
+    "image": "/assets/shashank-singh.png",
+    "stats": {
+      "Matches": 31,
+      "Runs": 455,
+      "Average": 32.5,
+      "Strike rate": 163.3,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "harshal-patel",
+    "name": "Harshal Patel",
+    "role": "Bowler",
+    "country": "India",
+    "team": "SRH",
+    "base": 1,
+    "image": "/assets/harshal-patel.png",
+    "stats": {
+      "Matches": 114,
+      "Runs": 482,
+      "Average": 13.39,
+      "Strike rate": 119.8,
+      "Wickets": 136,
+      "Economy": 8.5
+    }
+  },
+  {
+    "id": "prasidh-krishna",
+    "name": "Prasidh Krishna",
+    "role": "Bowler",
+    "country": "India",
+    "team": "GT",
+    "base": 1,
+    "image": "/assets/prasidh-krishna.png",
+    "stats": {
+      "Matches": 30,
+      "Runs": 18,
+      "Average": 4.5,
+      "Strike rate": 81.8,
+      "Wickets": 33,
+      "Economy": 9.2
+    }
+  },
+  {
+    "id": "will-jacks",
+    "name": "Will Jacks",
+    "role": "All-rounder",
+    "country": "England",
+    "team": "MI",
+    "base": 1,
+    "image": "/assets/will-jacks.webp",
+    "stats": {
+      "Matches": 8,
+      "Runs": 162,
+      "Average": 27,
+      "Strike rate": 168.8,
+      "Wickets": 3,
+      "Economy": 8.7
+    }
+  },
+  {
+    "id": "sai-sudharsan",
+    "name": "Sai Sudharsan",
+    "role": "Batter",
+    "country": "India",
+    "team": "GT",
+    "base": 1,
+    "image": "/assets/sai-sudharsan.png",
+    "stats": {
+      "Matches": 32,
+      "Runs": 920,
+      "Average": 36.8,
+      "Strike rate": 132.2,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "david-miller",
+    "name": "David Miller",
+    "role": "Batter",
+    "country": "South Africa",
+    "team": "DC",
+    "base": 1,
+    "image": "/assets/david-miller.png",
+    "stats": {
+      "Matches": 130,
+      "Runs": 3020,
+      "Average": 35.93,
+      "Strike rate": 139.3,
+      "Wickets": 1,
+      "Economy": 12
+    }
+  },
+  {
+    "id": "naman-dhir",
+    "name": "Naman Dhir",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "MI",
+    "base": 1,
+    "image": "/assets/naman-dhir.png",
+    "stats": {
+      "Matches": 4,
+      "Runs": 42,
+      "Average": 21,
+      "Strike rate": 140,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "akash-deep",
+    "name": "Akash Deep",
+    "role": "Bowler",
+    "country": "India",
+    "team": "KKR",
+    "base": 1,
+    "image": "/assets/akash-deep.png",
+    "stats": {
+      "Matches": 14,
+      "Runs": 22,
+      "Average": 5.5,
+      "Strike rate": 91.7,
+      "Wickets": 10,
+      "Economy": 9.5
+    }
+  },
+  {
+    "id": "tushar-deshpande",
+    "name": "Tushar Deshpande",
+    "role": "Bowler",
+    "country": "India",
+    "team": "RR",
+    "base": 1,
+    "image": "/assets/tushar-deshpande.png",
+    "stats": {
+      "Matches": 37,
+      "Runs": 20,
+      "Average": 5,
+      "Strike rate": 105.3,
+      "Wickets": 37,
+      "Economy": 9.7
+    }
+  },
+  {
+    "id": "deepak-chahar",
+    "name": "Deepak Chahar",
+    "role": "Bowler",
+    "country": "India",
+    "team": "MI",
+    "base": 1,
+    "image": "/assets/deepak-chahar.png",
+    "stats": {
+      "Matches": 92,
+      "Runs": 203,
+      "Average": 13.5,
+      "Strike rate": 120.2,
+      "Wickets": 83,
+      "Economy": 7.8
+    }
+  },
+  {
+    "id": "nitish-kumar-reddy",
+    "name": "Nitish Kumar Reddy",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "SRH",
+    "base": 1,
+    "image": "/assets/nitish-kumar-reddy.png",
+    "stats": {
+      "Matches": 16,
+      "Runs": 380,
+      "Average": 27.1,
+      "Strike rate": 143.4,
+      "Wickets": 3,
+      "Economy": 9.5
+    }
+  },
+  {
+    "id": "anrich-nortje",
+    "name": "Anrich Nortje",
+    "role": "Bowler",
+    "country": "South Africa",
+    "team": "LSG",
+    "base": 1,
+    "image": "/assets/anrich-nortje.png",
+    "stats": {
+      "Matches": 44,
+      "Runs": 22,
+      "Average": 5.5,
+      "Strike rate": 110,
+      "Wickets": 47,
+      "Economy": 8.4
+    }
+  },
+  {
+    "id": "josh-inglis",
+    "name": "Josh Inglis",
+    "role": "Wicketkeeper",
+    "country": "Australia",
+    "team": "LSG",
+    "base": 0.5,
+    "image": "/assets/josh-inglis.webp",
+    "stats": {
+      "Matches": 3,
+      "Runs": 28,
+      "Average": 14,
+      "Strike rate": 140,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "mukesh-kumar",
+    "name": "Mukesh Kumar",
+    "role": "Bowler",
+    "country": "India",
+    "team": "DC",
+    "base": 1,
+    "image": "/assets/mukesh-kumar.png",
+    "stats": {
+      "Matches": 24,
+      "Runs": 8,
+      "Average": 4,
+      "Strike rate": 80,
+      "Wickets": 21,
+      "Economy": 9.3
+    }
+  },
+  {
+    "id": "marco-jansen",
+    "name": "Marco Jansen",
+    "role": "All-rounder",
+    "country": "South Africa",
+    "team": "PBKS",
+    "base": 1,
+    "image": "/assets/marco-jansen.png",
+    "stats": {
+      "Matches": 19,
+      "Runs": 210,
+      "Average": 17.5,
+      "Strike rate": 141.9,
+      "Wickets": 20,
+      "Economy": 9.2
+    }
+  },
+  {
+    "id": "anshul-kamboj",
+    "name": "Anshul Kamboj",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "CSK",
+    "base": 0.5,
+    "image": "/assets/anshul-kamboj.png",
+    "stats": {
+      "Matches": 11,
+      "Runs": 45,
+      "Average": 15,
+      "Strike rate": 128.6,
+      "Wickets": 10,
+      "Economy": 8.9
+    }
+  },
+  {
+    "id": "ashutosh-sharma",
+    "name": "Ashutosh Sharma",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "DC",
+    "base": 0.5,
+    "image": "/assets/ashutosh-sharma.png",
+    "stats": {
+      "Matches": 8,
+      "Runs": 122,
+      "Average": 24.4,
+      "Strike rate": 170,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "rachin-ravindra",
+    "name": "Rachin Ravindra",
+    "role": "All-rounder",
+    "country": "New Zealand",
+    "team": "KKR",
+    "base": 0.5,
+    "image": "/assets/rachin-ravindra.webp",
+    "stats": {
+      "Matches": 6,
+      "Runs": 111,
+      "Average": 22.2,
+      "Strike rate": 125.8,
+      "Wickets": 2,
+      "Economy": 8.1
+    }
+  },
+  {
+    "id": "rahul-tewatia",
+    "name": "Rahul Tewatia",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "GT",
+    "base": 0.5,
+    "image": "/assets/rahul-tewatia.png",
+    "stats": {
+      "Matches": 90,
+      "Runs": 1264,
+      "Average": 24.31,
+      "Strike rate": 138.9,
+      "Wickets": 21,
+      "Economy": 8.4
+    }
+  },
+  {
+    "id": "ayush-badoni",
+    "name": "Ayush Badoni",
+    "role": "Batter",
+    "country": "India",
+    "team": "LSG",
+    "base": 0.5,
+    "image": "/assets/ayush-badoni.png",
+    "stats": {
+      "Matches": 40,
+      "Runs": 824,
+      "Average": 25.75,
+      "Strike rate": 140.5,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "auqib-dar",
+    "name": "Auqib Dar",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "DC",
+    "base": 0.5,
+    "image": "/assets/auqib-dar.jpg",
+    "stats": {}
+  },
+  {
+    "id": "ramandeep-singh",
+    "name": "Ramandeep Singh",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "KKR",
+    "base": 0.5,
+    "image": "/assets/ramandeep-singh.png",
+    "stats": {
+      "Matches": 24,
+      "Runs": 225,
+      "Average": 18.8,
+      "Strike rate": 149,
+      "Wickets": 2,
+      "Economy": 12
+    }
+  },
+  {
+    "id": "devdutt-padikkal",
+    "name": "Devdutt Padikkal",
+    "role": "Batter",
+    "country": "India",
+    "team": "RCB",
+    "base": 0.5,
+    "image": "/assets/devdutt-padikkal.png",
+    "stats": {
+      "Matches": 58,
+      "Runs": 1354,
+      "Average": 28.21,
+      "Strike rate": 127.4,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "sherfane-rutherford",
+    "name": "Sherfane Rutherford",
+    "role": "Batter",
+    "country": "West Indies",
+    "team": "MI",
+    "base": 0.5,
+    "image": "/assets/sherfane-rutherford.png",
+    "stats": {
+      "Matches": 24,
+      "Runs": 318,
+      "Average": 22.7,
+      "Strike rate": 153.6,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "quinton-de-kock",
+    "name": "Quinton de Kock",
+    "role": "Wicketkeeper",
+    "country": "South Africa",
+    "team": "MI",
+    "base": 0.5,
+    "image": "/assets/quinton-de-kock.webp",
+    "stats": {
+      "Matches": 107,
+      "Runs": 3157,
+      "Average": 30.35,
+      "Strike rate": 137.2,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "harshit-rana",
+    "name": "Harshit Rana",
+    "role": "Bowler",
+    "country": "India",
+    "team": "KKR",
+    "base": 0.5,
+    "image": "/assets/harshit-rana.png",
+    "stats": {
+      "Matches": 17,
+      "Runs": 28,
+      "Average": 9.3,
+      "Strike rate": 127.3,
+      "Wickets": 19,
+      "Economy": 9.7
+    }
+  },
+  {
+    "id": "jordan-cox",
+    "name": "Jordan Cox",
+    "role": "Wicketkeeper",
+    "country": "England",
+    "team": "RCB",
+    "base": 0.5,
+    "image": "/assets/jordan-cox.png",
+    "stats": {}
+  },
+  {
+    "id": "prabhsimran-singh",
+    "name": "Prabhsimran Singh",
+    "role": "Wicketkeeper",
+    "country": "India",
+    "team": "PBKS",
+    "base": 0.5,
+    "image": "/assets/prabhsimran-singh.png",
+    "stats": {
+      "Matches": 21,
+      "Runs": 348,
+      "Average": 23.2,
+      "Strike rate": 158.9,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "khaleel-ahmed",
+    "name": "Khaleel Ahmed",
+    "role": "Bowler",
+    "country": "India",
+    "team": "CSK",
+    "base": 0.5,
+    "image": "/assets/khaleel-ahmed.png",
+    "stats": {
+      "Matches": 71,
+      "Runs": 32,
+      "Average": 5.3,
+      "Strike rate": 88.9,
+      "Wickets": 89,
+      "Economy": 8.8
+    }
+  },
+  {
+    "id": "washington-sundar",
+    "name": "Washington Sundar",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "GT",
+    "base": 0.5,
+    "image": "/assets/washington-sundar.png",
+    "stats": {
+      "Matches": 60,
+      "Runs": 486,
+      "Average": 18,
+      "Strike rate": 116.8,
+      "Wickets": 35,
+      "Economy": 7.2
+    }
+  },
+  {
+    "id": "mitchell-santner",
+    "name": "Mitchell Santner",
+    "role": "All-rounder",
+    "country": "New Zealand",
+    "team": "MI",
+    "base": 0.5,
+    "image": "/assets/mitchell-santner.png",
+    "stats": {
+      "Matches": 36,
+      "Runs": 236,
+      "Average": 19.7,
+      "Strike rate": 114.1,
+      "Wickets": 26,
+      "Economy": 7.3
+    }
+  },
+  {
+    "id": "dewald-brevis",
+    "name": "Dewald Brevis",
+    "role": "Batter",
+    "country": "South Africa",
+    "team": "CSK",
+    "base": 0.5,
+    "image": "/assets/dewald-brevis.png",
+    "stats": {
+      "Matches": 14,
+      "Runs": 199,
+      "Average": 22.1,
+      "Strike rate": 155.5,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "azmatullah-omarzai",
+    "name": "Azmatullah Omarzai",
+    "role": "All-rounder",
+    "country": "Afghanistan",
+    "team": "PBKS",
+    "base": 0.5,
+    "image": "/assets/azmatullah-omarzai.png",
+    "stats": {
+      "Matches": 7,
+      "Runs": 84,
+      "Average": 16.8,
+      "Strike rate": 152.7,
+      "Wickets": 4,
+      "Economy": 10
+    }
+  },
+  {
+    "id": "priyansh-arya",
+    "name": "Priyansh Arya",
+    "role": "Batter",
+    "country": "India",
+    "team": "PBKS",
+    "base": 0.5,
+    "image": "/assets/priyansh-arya.png",
+    "stats": {
+      "Matches": 5,
+      "Runs": 35,
+      "Average": 11.7,
+      "Strike rate": 145.8,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "jason-holder",
+    "name": "Jason Holder",
+    "role": "All-rounder",
+    "country": "West Indies",
+    "team": "GT",
+    "base": 0.5,
+    "image": "/assets/jason-holder.webp",
+    "stats": {
+      "Matches": 46,
+      "Runs": 547,
+      "Average": 22,
+      "Strike rate": 137.6,
+      "Wickets": 40,
+      "Economy": 9.2
+    }
+  },
+  {
+    "id": "corbin-bosch",
+    "name": "Corbin Bosch",
+    "role": "All-rounder",
+    "country": "South Africa",
+    "team": "MI",
+    "base": 0.5,
+    "image": "/assets/corbin-bosch.webp",
+    "stats": {
+      "Matches": 3,
+      "Runs": 30,
+      "Average": 15,
+      "Strike rate": 150,
+      "Wickets": 3,
+      "Economy": 9.5
+    }
+  },
+  {
+    "id": "nehal-wadhera",
+    "name": "Nehal Wadhera",
+    "role": "Batter",
+    "country": "India",
+    "team": "PBKS",
+    "base": 0.5,
+    "image": "/assets/nehal-wadhera.png",
+    "stats": {
+      "Matches": 12,
+      "Runs": 172,
+      "Average": 21.5,
+      "Strike rate": 137.6,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "ayush-mhatre",
+    "name": "Ayush Mhatre",
+    "role": "Batter",
+    "country": "India",
+    "team": "CSK",
+    "base": 0.5,
+    "image": "/assets/ayush-mhatre.png",
+    "stats": {}
+  },
+  {
+    "id": "ms-dhoni",
+    "name": "MS Dhoni",
+    "role": "Wicketkeeper",
+    "country": "India",
+    "team": "CSK",
+    "base": 0.5,
+    "image": "/assets/ms-dhoni.png",
+    "stats": {
+      "Matches": 264,
+      "Runs": 5243,
+      "Average": 38.54,
+      "Strike rate": 135.9,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "finn-allen",
+    "name": "Finn Allen",
+    "role": "Batter",
+    "country": "New Zealand",
+    "team": "KKR",
+    "base": 0.5,
+    "image": "/assets/finn-allen.webp",
+    "stats": {
+      "Matches": 18,
+      "Runs": 336,
+      "Average": 22.4,
+      "Strike rate": 161.5,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "matt-henry",
+    "name": "Matt Henry",
+    "role": "Bowler",
+    "country": "New Zealand",
+    "team": "CSK",
+    "base": 0.5,
+    "image": "/assets/matt-henry.webp",
+    "stats": {
+      "Matches": 8,
+      "Runs": 10,
+      "Average": 5,
+      "Strike rate": 83.3,
+      "Wickets": 10,
+      "Economy": 8.5
+    }
+  },
+  {
+    "id": "tilak-varma",
+    "name": "Tilak Varma",
+    "role": "Batter",
+    "country": "India",
+    "team": "MI",
+    "base": 1,
+    "image": "/assets/tilak-varma.png",
+    "stats": {
+      "Matches": 41,
+      "Runs": 994,
+      "Average": 31.06,
+      "Strike rate": 142.3,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "lockie-ferguson",
+    "name": "Lockie Ferguson",
+    "role": "Bowler",
+    "country": "New Zealand",
+    "team": "PBKS",
+    "base": 0.5,
+    "image": "/assets/lockie-ferguson.webp",
+    "stats": {
+      "Matches": 37,
+      "Runs": 18,
+      "Average": 6,
+      "Strike rate": 112.5,
+      "Wickets": 42,
+      "Economy": 8.4
+    }
+  },
+  {
+    "id": "shahrukh-khan",
+    "name": "Shahrukh Khan",
+    "role": "Batter",
+    "country": "India",
+    "team": "GT",
+    "base": 0.5,
+    "image": "/assets/shahrukh-khan.png",
+    "stats": {
+      "Matches": 40,
+      "Runs": 426,
+      "Average": 19.4,
+      "Strike rate": 139.2,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "abdul-samad",
+    "name": "Abdul Samad",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "LSG",
+    "base": 0.5,
+    "image": "/assets/abdul-samad.png",
+    "stats": {
+      "Matches": 63,
+      "Runs": 741,
+      "Average": 19.5,
+      "Strike rate": 142.8,
+      "Wickets": 2,
+      "Economy": 10.5
+    }
+  },
+  {
+    "id": "shardul-thakur",
+    "name": "Shardul Thakur",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "MI",
+    "base": 0.5,
+    "image": "/assets/shardul-thakur.png",
+    "stats": {
+      "Matches": 102,
+      "Runs": 584,
+      "Average": 16.2,
+      "Strike rate": 134.9,
+      "Wickets": 89,
+      "Economy": 8.9
+    }
+  },
+  {
+    "id": "pathum-nissanka",
+    "name": "Pathum Nissanka",
+    "role": "Batter",
+    "country": "Sri Lanka",
+    "team": "DC",
+    "base": 0.5,
+    "image": "/assets/pathum-nissanka.webp",
+    "stats": {
+      "Matches": 4,
+      "Runs": 45,
+      "Average": 15,
+      "Strike rate": 128.6,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "sam-curran",
+    "name": "Sam Curran",
+    "role": "All-rounder",
+    "country": "England",
+    "team": "RR",
+    "base": 0.5,
+    "image": "/assets/sam-curran.webp",
+    "stats": {
+      "Matches": 58,
+      "Runs": 893,
+      "Average": 22.33,
+      "Strike rate": 143.4,
+      "Wickets": 47,
+      "Economy": 8.8
+    }
+  },
+  {
+    "id": "nitish-rana",
+    "name": "Nitish Rana",
+    "role": "Batter",
+    "country": "India",
+    "team": "DC",
+    "base": 0.5,
+    "image": "/assets/nitish-rana.png",
+    "stats": {
+      "Matches": 109,
+      "Runs": 2443,
+      "Average": 24.67,
+      "Strike rate": 133.4,
+      "Wickets": 13,
+      "Economy": 8.1
+    }
+  },
+  {
+    "id": "nathan-ellis",
+    "name": "Nathan Ellis",
+    "role": "Bowler",
+    "country": "Australia",
+    "team": "CSK",
+    "base": 0.5,
+    "image": "/assets/nathan-ellis.png",
+    "stats": {
+      "Matches": 21,
+      "Runs": 28,
+      "Average": 9.3,
+      "Strike rate": 121.7,
+      "Wickets": 22,
+      "Economy": 9.2
+    }
+  },
+  {
+    "id": "matthew-short",
+    "name": "Matthew Short",
+    "role": "All-rounder",
+    "country": "Australia",
+    "team": "CSK",
+    "base": 0.5,
+    "image": "/assets/matthew-short.webp",
+    "stats": {
+      "Matches": 5,
+      "Runs": 82,
+      "Average": 20.5,
+      "Strike rate": 148.2,
+      "Wickets": 1,
+      "Economy": 9
+    }
+  },
+  {
+    "id": "abhishek-porel",
+    "name": "Abhishek Porel",
+    "role": "Wicketkeeper",
+    "country": "India",
+    "team": "DC",
+    "base": 0.5,
+    "image": "/assets/abhishek-porel.png",
+    "stats": {
+      "Matches": 8,
+      "Runs": 80,
+      "Average": 16,
+      "Strike rate": 118,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "mohsin-khan",
+    "name": "Mohsin Khan",
+    "role": "Bowler",
+    "country": "India",
+    "team": "LSG",
+    "base": 0.5,
+    "image": "/assets/mohsin-khan.png",
+    "stats": {
+      "Matches": 11,
+      "Runs": 2,
+      "Average": 1,
+      "Strike rate": 50,
+      "Wickets": 14,
+      "Economy": 7.2
+    }
+  },
+  {
+    "id": "allah-ghazanfar",
+    "name": "Allah Ghazanfar",
+    "role": "Bowler",
+    "country": "Afghanistan",
+    "team": "MI",
+    "base": 0.5,
+    "image": "/assets/allah-ghazanfar.png",
+    "stats": {
+      "Matches": 6,
+      "Runs": 5,
+      "Average": 5,
+      "Strike rate": 100,
+      "Wickets": 8,
+      "Economy": 8.2
+    }
+  },
+  {
+    "id": "aiden-markram",
+    "name": "Aiden Markram",
+    "role": "Batter",
+    "country": "South Africa",
+    "team": "LSG",
+    "base": 0.5,
+    "image": "/assets/aiden-markram.png",
+    "stats": {
+      "Matches": 28,
+      "Runs": 582,
+      "Average": 25.3,
+      "Strike rate": 132.3,
+      "Wickets": 5,
+      "Economy": 8.8
+    }
+  },
+  {
+    "id": "jacob-bethell",
+    "name": "Jacob Bethell",
+    "role": "All-rounder",
+    "country": "England",
+    "team": "RCB",
+    "base": 0.5,
+    "image": "/assets/jacob-bethell.png",
+    "stats": {
+      "Matches": 3,
+      "Runs": 30,
+      "Average": 15,
+      "Strike rate": 150,
+      "Wickets": 1,
+      "Economy": 8.5
+    }
+  },
+  {
+    "id": "tim-david",
+    "name": "Tim David",
+    "role": "Batter",
+    "country": "Australia",
+    "team": "RCB",
+    "base": 0.5,
+    "image": "/assets/tim-david.png",
+    "stats": {
+      "Matches": 36,
+      "Runs": 595,
+      "Average": 23.8,
+      "Strike rate": 158.7,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "rahul-tripathi",
+    "name": "Rahul Tripathi",
+    "role": "Batter",
+    "country": "India",
+    "team": "KKR",
+    "base": 0.5,
+    "image": "/assets/rahul-tripathi.jpg",
+    "stats": {
+      "Matches": 93,
+      "Runs": 2313,
+      "Average": 27.5,
+      "Strike rate": 140.3,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "aniket-verma",
+    "name": "Aniket Verma",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "SRH",
+    "base": 0.5,
+    "image": "/assets/aniket-verma.png",
+    "stats": {
+      "Matches": 4,
+      "Runs": 18,
+      "Average": 9,
+      "Strike rate": 120,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "angkrish-raghuvanshi",
+    "name": "Angkrish Raghuvanshi",
+    "role": "Batter",
+    "country": "India",
+    "team": "KKR",
+    "base": 0.5,
+    "image": "/assets/angkrish-raghuvanshi.png",
+    "stats": {
+      "Matches": 7,
+      "Runs": 88,
+      "Average": 17.6,
+      "Strike rate": 129.4,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "vyshak-vijaykumar",
+    "name": "Vyshak Vijaykumar",
+    "role": "Bowler",
+    "country": "India",
+    "team": "PBKS",
+    "base": 0.5,
+    "image": "/assets/vyshak-vijaykumar.png",
+    "stats": {
+      "Matches": 14,
+      "Runs": 4,
+      "Average": 2,
+      "Strike rate": 66.7,
+      "Wickets": 14,
+      "Economy": 9.3
+    }
+  },
+  {
+    "id": "ryan-rickelton",
+    "name": "Ryan Rickelton",
+    "role": "Batter",
+    "country": "South Africa",
+    "team": "MI",
+    "base": 0.5,
+    "image": "/assets/ryan-rickelton.png",
+    "stats": {
+      "Matches": 6,
+      "Runs": 90,
+      "Average": 18,
+      "Strike rate": 130,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "shivam-mavi",
+    "name": "Shivam Mavi",
+    "role": "Bowler",
+    "country": "India",
+    "team": "SRH",
+    "base": 0.5,
+    "image": "/assets/shivam-mavi.webp",
+    "stats": {}
+  },
+  {
+    "id": "brydon-carse",
+    "name": "Brydon Carse",
+    "role": "All-rounder",
+    "country": "England",
+    "team": "SRH",
+    "base": 0.5,
+    "image": "/assets/brydon-carse.webp",
+    "stats": {
+      "Matches": 4,
+      "Runs": 25,
+      "Average": 12.5,
+      "Strike rate": 138.9,
+      "Wickets": 4,
+      "Economy": 9.5
+    }
+  },
+  {
+    "id": "vaibhav-arora",
+    "name": "Vaibhav Arora",
+    "role": "Bowler",
+    "country": "India",
+    "team": "KKR",
+    "base": 0.5,
+    "image": "/assets/vaibhav-arora.png",
+    "stats": {
+      "Matches": 15,
+      "Runs": 10,
+      "Average": 5,
+      "Strike rate": 90.9,
+      "Wickets": 14,
+      "Economy": 9
+    }
+  },
+  {
+    "id": "prithvi-shaw",
+    "name": "Prithvi Shaw",
+    "role": "Batter",
+    "country": "India",
+    "team": "DC",
+    "base": 0.5,
+    "image": "/assets/prithvi-shaw.png",
+    "stats": {
+      "Matches": 67,
+      "Runs": 1588,
+      "Average": 24.43,
+      "Strike rate": 149.4,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "glenn-phillips",
+    "name": "Glenn Phillips",
+    "role": "Wicketkeeper",
+    "country": "New Zealand",
+    "team": "GT",
+    "base": 0.5,
+    "image": "/assets/glenn-phillips.png",
+    "stats": {
+      "Matches": 18,
+      "Runs": 283,
+      "Average": 20.2,
+      "Strike rate": 154.6,
+      "Wickets": 4,
+      "Economy": 8
+    }
+  },
+  {
+    "id": "tom-banton",
+    "name": "Tom Banton",
+    "role": "Batter",
+    "country": "England",
+    "team": "GT",
+    "base": 0.5,
+    "image": "/assets/tom-banton.webp",
+    "stats": {}
+  },
+  {
+    "id": "aman-khan",
+    "name": "Aman Khan",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "CSK",
+    "base": 0.5,
+    "image": "/assets/aman-khan.jpg",
+    "stats": {}
+  },
+  {
+    "id": "manish-pandey",
+    "name": "Manish Pandey",
+    "role": "Batter",
+    "country": "India",
+    "team": "KKR",
+    "base": 0.5,
+    "image": "/assets/manish-pandey.png",
+    "stats": {
+      "Matches": 173,
+      "Runs": 3563,
+      "Average": 29.69,
+      "Strike rate": 121.7,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "romario-shepherd",
+    "name": "Romario Shepherd",
+    "role": "All-rounder",
+    "country": "West Indies",
+    "team": "RCB",
+    "base": 0.5,
+    "image": "/assets/romario-shepherd.png",
+    "stats": {
+      "Matches": 21,
+      "Runs": 210,
+      "Average": 17.5,
+      "Strike rate": 147.9,
+      "Wickets": 15,
+      "Economy": 10.1
+    }
+  },
+  {
+    "id": "urvil-patel",
+    "name": "Urvil Patel",
+    "role": "Wicketkeeper",
+    "country": "India",
+    "team": "CSK",
+    "base": 0.5,
+    "image": "/assets/urvil-patel.png",
+    "stats": {}
+  },
+  {
+    "id": "sameer-rizvi",
+    "name": "Sameer Rizvi",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "DC",
+    "base": 0.5,
+    "image": "/assets/sameer-rizvi.png",
+    "stats": {
+      "Matches": 7,
+      "Runs": 71,
+      "Average": 14.2,
+      "Strike rate": 132.1,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "zak-foulkes",
+    "name": "Zak Foulkes",
+    "role": "Bowler",
+    "country": "Australia",
+    "team": "CSK",
+    "base": 0.5,
+    "image": "/assets/zak-foulkes.webp",
+    "stats": {}
+  },
+  {
+    "id": "umran-malik",
+    "name": "Umran Malik",
+    "role": "Bowler",
+    "country": "India",
+    "team": "KKR",
+    "base": 0.5,
+    "image": "/assets/umran-malik.jpg",
+    "stats": {
+      "Matches": 28,
+      "Runs": 18,
+      "Average": 6,
+      "Strike rate": 100,
+      "Wickets": 27,
+      "Economy": 10.1
+    }
+  },
+  {
+    "id": "rovman-powell",
+    "name": "Rovman Powell",
+    "role": "Batter",
+    "country": "West Indies",
+    "team": "KKR",
+    "base": 0.5,
+    "image": "/assets/rovman-powell.png",
+    "stats": {
+      "Matches": 36,
+      "Runs": 443,
+      "Average": 20.1,
+      "Strike rate": 148.5,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "m-siddharth",
+    "name": "M Siddharth",
+    "role": "Bowler",
+    "country": "India",
+    "team": "LSG",
+    "base": 0.5,
+    "image": "/assets/m-siddharth.png",
+    "stats": {
+      "Matches": 12,
+      "Runs": 10,
+      "Average": 5,
+      "Strike rate": 83.3,
+      "Wickets": 15,
+      "Economy": 7.5
+    }
+  },
+  {
+    "id": "kamindu-mendis",
+    "name": "Kamindu Mendis",
+    "role": "All-rounder",
+    "country": "Sri Lanka",
+    "team": "SRH",
+    "base": 0.5,
+    "image": "/assets/kamindu-mendis.png",
+    "stats": {
+      "Matches": 5,
+      "Runs": 42,
+      "Average": 14,
+      "Strike rate": 127.3,
+      "Wickets": 2,
+      "Economy": 7.5
+    }
+  },
+  {
+    "id": "matthew-breetzke",
+    "name": "Matthew Breetzke",
+    "role": "Batter",
+    "country": "South Africa",
+    "team": "LSG",
+    "base": 0.5,
+    "image": "/assets/matthew-breetzke.png",
+    "stats": {
+      "Matches": 3,
+      "Runs": 20,
+      "Average": 10,
+      "Strike rate": 111.1,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "donovan-ferreira",
+    "name": "Donovan Ferreira",
+    "role": "Wicketkeeper",
+    "country": "South Africa",
+    "team": "RR",
+    "base": 0.5,
+    "image": "/assets/donovan-ferreira.webp",
+    "stats": {
+      "Matches": 10,
+      "Runs": 127,
+      "Average": 21.2,
+      "Strike rate": 142.7,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "shahbaz-ahmed",
+    "name": "Shahbaz Ahmed",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "LSG",
+    "base": 0.5,
+    "image": "/assets/shahbaz-ahmed.png",
+    "stats": {
+      "Matches": 45,
+      "Runs": 497,
+      "Average": 19.12,
+      "Strike rate": 125.3,
+      "Wickets": 20,
+      "Economy": 8.2
+    }
+  },
+  {
+    "id": "vaibhav-suryavanshi",
+    "name": "Vaibhav Suryavanshi",
+    "role": "Batter",
+    "country": "India",
+    "team": "RR",
+    "base": 0.5,
+    "image": "/assets/vaibhav-suryavanshi.png",
+    "stats": {
+      "Matches": 5,
+      "Runs": 68,
+      "Average": 17,
+      "Strike rate": 158.1,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "dushmantha-chameera",
+    "name": "Dushmantha Chameera",
+    "role": "Bowler",
+    "country": "Sri Lanka",
+    "team": "DC",
+    "base": 0.5,
+    "image": "/assets/dushmantha-chameera.png",
+    "stats": {
+      "Matches": 10,
+      "Runs": 10,
+      "Average": 5,
+      "Strike rate": 83.3,
+      "Wickets": 12,
+      "Economy": 8.9
+    }
+  },
+  {
+    "id": "eshan-malinga",
+    "name": "Eshan Malinga",
+    "role": "Bowler",
+    "country": "Sri Lanka",
+    "team": "SRH",
+    "base": 0.5,
+    "image": "/assets/eshan-malinga.png",
+    "stats": {
+      "Matches": 2,
+      "Runs": 0,
+      "Average": 0,
+      "Strike rate": 0,
+      "Wickets": 1,
+      "Economy": 10
+    }
+  },
+  {
+    "id": "jaydev-unadkat",
+    "name": "Jaydev Unadkat",
+    "role": "Bowler",
+    "country": "India",
+    "team": "SRH",
+    "base": 0.5,
+    "image": "/assets/jaydev-unadkat.png",
+    "stats": {
+      "Matches": 103,
+      "Runs": 130,
+      "Average": 8.67,
+      "Strike rate": 108.3,
+      "Wickets": 93,
+      "Economy": 8.6
+    }
+  },
+  {
+    "id": "lungi-ngidi",
+    "name": "Lungi Ngidi",
+    "role": "Bowler",
+    "country": "South Africa",
+    "team": "DC",
+    "base": 0.5,
+    "image": "/assets/lungi-ngidi.png",
+    "stats": {
+      "Matches": 22,
+      "Runs": 22,
+      "Average": 7.3,
+      "Strike rate": 88,
+      "Wickets": 25,
+      "Economy": 8.8
+    }
+  },
+  {
+    "id": "jayant-yadav",
+    "name": "Jayant Yadav",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "GT",
+    "base": 0.5,
+    "image": "/assets/jayant-yadav.png",
+    "stats": {
+      "Matches": 35,
+      "Runs": 136,
+      "Average": 12.4,
+      "Strike rate": 99.3,
+      "Wickets": 16,
+      "Economy": 7.9
+    }
+  },
+  {
+    "id": "arshad-khan",
+    "name": "Arshad Khan",
+    "role": "Bowler",
+    "country": "India",
+    "team": "GT",
+    "base": 0.5,
+    "image": "/assets/arshad-khan.png",
+    "stats": {
+      "Matches": 5,
+      "Runs": 5,
+      "Average": 5,
+      "Strike rate": 100,
+      "Wickets": 4,
+      "Economy": 9
+    }
+  },
+  {
+    "id": "harpreet-brar",
+    "name": "Harpreet Brar",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "PBKS",
+    "base": 0.5,
+    "image": "/assets/harpreet-brar.png",
+    "stats": {
+      "Matches": 35,
+      "Runs": 153,
+      "Average": 17,
+      "Strike rate": 128.6,
+      "Wickets": 25,
+      "Economy": 7.8
+    }
+  },
+  {
+    "id": "jamie-overton",
+    "name": "Jamie Overton",
+    "role": "All-rounder",
+    "country": "England",
+    "team": "CSK",
+    "base": 0.5,
+    "image": "/assets/jamie-overton.png",
+    "stats": {
+      "Matches": 5,
+      "Runs": 51,
+      "Average": 17,
+      "Strike rate": 170,
+      "Wickets": 4,
+      "Economy": 10.5
+    }
+  },
+  {
+    "id": "kuldeep-sen",
+    "name": "Kuldeep Sen",
+    "role": "Bowler",
+    "country": "India",
+    "team": "RR",
+    "base": 0.5,
+    "image": "/assets/kuldeep-sen.png",
+    "stats": {
+      "Matches": 7,
+      "Runs": 8,
+      "Average": 4,
+      "Strike rate": 88.9,
+      "Wickets": 6,
+      "Economy": 10.5
+    }
+  },
+  {
+    "id": "ben-dwarshuis",
+    "name": "Ben Dwarshuis",
+    "role": "Bowler",
+    "country": "Australia",
+    "team": "PBKS",
+    "base": 0.5,
+    "image": "/assets/ben-dwarshuis.png",
+    "stats": {}
+  },
+  {
+    "id": "kwena-maphaka",
+    "name": "Kwena Maphaka",
+    "role": "Bowler",
+    "country": "South Africa",
+    "team": "RR",
+    "base": 0.5,
+    "image": "/assets/kwena-maphaka.png",
+    "stats": {
+      "Matches": 3,
+      "Runs": 0,
+      "Average": 0,
+      "Strike rate": 0,
+      "Wickets": 4,
+      "Economy": 11.2
+    }
+  },
+  {
+    "id": "shubham-dubey",
+    "name": "Shubham Dubey",
+    "role": "Batter",
+    "country": "India",
+    "team": "RR",
+    "base": 0.5,
+    "image": "/assets/shubham-dubey.png",
+    "stats": {
+      "Matches": 5,
+      "Runs": 35,
+      "Average": 11.7,
+      "Strike rate": 134.6,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "vipraj-nigam",
+    "name": "Vipraj Nigam",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "DC",
+    "base": 0.5,
+    "image": "/assets/vipraj-nigam.png",
+    "stats": {
+      "Matches": 3,
+      "Runs": 15,
+      "Average": 7.5,
+      "Strike rate": 107,
+      "Wickets": 1,
+      "Economy": 9
+    }
+  },
+  {
+    "id": "gurnoor-brar",
+    "name": "Gurnoor Brar",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "GT",
+    "base": 0.5,
+    "image": "/assets/gurnoor-brar.png",
+    "stats": {
+      "Matches": 8,
+      "Runs": 12,
+      "Average": 6,
+      "Strike rate": 92.3,
+      "Wickets": 5,
+      "Economy": 8.8
+    }
+  },
+  {
+    "id": "anukul-roy",
+    "name": "Anukul Roy",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "KKR",
+    "base": 0.5,
+    "image": "/assets/anukul-roy.png",
+    "stats": {
+      "Matches": 12,
+      "Runs": 50,
+      "Average": 12.5,
+      "Strike rate": 102,
+      "Wickets": 5,
+      "Economy": 8.4
+    }
+  },
+  {
+    "id": "xavier-bartlett",
+    "name": "Xavier Bartlett",
+    "role": "Bowler",
+    "country": "Australia",
+    "team": "PBKS",
+    "base": 0.5,
+    "image": "/assets/xavier-bartlett.png",
+    "stats": {
+      "Matches": 5,
+      "Runs": 5,
+      "Average": 5,
+      "Strike rate": 100,
+      "Wickets": 5,
+      "Economy": 8.8
+    }
+  },
+  {
+    "id": "ishant-sharma",
+    "name": "Ishant Sharma",
+    "role": "Bowler",
+    "country": "India",
+    "team": "GT",
+    "base": 0.5,
+    "image": "/assets/ishant-sharma.png",
+    "stats": {
+      "Matches": 93,
+      "Runs": 81,
+      "Average": 7.4,
+      "Strike rate": 100,
+      "Wickets": 73,
+      "Economy": 8.3
+    }
+  },
+  {
+    "id": "shreyas-gopal",
+    "name": "Shreyas Gopal",
+    "role": "Bowler",
+    "country": "India",
+    "team": "CSK",
+    "base": 0.5,
+    "image": "/assets/shreyas-gopal.png",
+    "stats": {
+      "Matches": 56,
+      "Runs": 180,
+      "Average": 13.8,
+      "Strike rate": 115.4,
+      "Wickets": 44,
+      "Economy": 8
+    }
+  },
+  {
+    "id": "sakib-hussain",
+    "name": "Sakib Hussain",
+    "role": "Bowler",
+    "country": "India",
+    "team": "SRH",
+    "base": 0.5,
+    "image": "/assets/sakib-hussain.jpg",
+    "stats": {}
+  },
+  {
+    "id": "yash-thakur",
+    "name": "Yash Thakur",
+    "role": "Bowler",
+    "country": "India",
+    "team": "PBKS",
+    "base": 0.5,
+    "image": "/assets/yash-thakur.png",
+    "stats": {
+      "Matches": 13,
+      "Runs": 20,
+      "Average": 5,
+      "Strike rate": 105.3,
+      "Wickets": 10,
+      "Economy": 10.3
+    }
+  },
+  {
+    "id": "nandre-burger",
+    "name": "Nandre Burger",
+    "role": "Bowler",
+    "country": "South Africa",
+    "team": "RR",
+    "base": 0.5,
+    "image": "/assets/nandre-burger.png",
+    "stats": {}
+  },
+  {
+    "id": "mukesh-choudhary",
+    "name": "Mukesh Choudhary",
+    "role": "Bowler",
+    "country": "India",
+    "team": "CSK",
+    "base": 0.5,
+    "image": "/assets/mukesh-choudhary.png",
+    "stats": {
+      "Matches": 20,
+      "Runs": 18,
+      "Average": 6,
+      "Strike rate": 100,
+      "Wickets": 23,
+      "Economy": 9.5
+    }
+  },
+  {
+    "id": "arjun-tendulkar",
+    "name": "Arjun Tendulkar",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "LSG",
+    "base": 0.5,
+    "image": "/assets/arjun-tendulkar.png",
+    "stats": {
+      "Matches": 5,
+      "Runs": 8,
+      "Average": 4,
+      "Strike rate": 80,
+      "Wickets": 2,
+      "Economy": 11
+    }
+  },
+  {
+    "id": "vishnu-vinod",
+    "name": "Vishnu Vinod",
+    "role": "Wicketkeeper",
+    "country": "India",
+    "team": "PBKS",
+    "base": 0.5,
+    "image": "/assets/vishnu-vinod.png",
+    "stats": {
+      "Matches": 11,
+      "Runs": 108,
+      "Average": 15.4,
+      "Strike rate": 157.4,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "abhinandan-singh",
+    "name": "Abhinandan Singh",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "RCB",
+    "base": 0.5,
+    "image": "/assets/abhinandan-singh.png",
+    "stats": {
+      "Matches": 1,
+      "Runs": 5,
+      "Average": 5,
+      "Strike rate": 100,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "ashok-sharma",
+    "name": "Ashok Sharma",
+    "role": "Bowler",
+    "country": "India",
+    "team": "GT",
+    "base": 0.5,
+    "image": "/assets/ashok-sharma.webp",
+    "stats": {
+      "Matches": 2,
+      "Runs": 0,
+      "Average": 0,
+      "Strike rate": 0,
+      "Wickets": 1,
+      "Economy": 9.5
+    }
+  },
+  {
+    "id": "ashwani-kumar",
+    "name": "Ashwani Kumar",
+    "role": "Bowler",
+    "country": "India",
+    "team": "MI",
+    "base": 0.5,
+    "image": "/assets/ashwani-kumar.png",
+    "stats": {
+      "Matches": 2,
+      "Runs": 0,
+      "Average": 0,
+      "Strike rate": 0,
+      "Wickets": 1,
+      "Economy": 10.5
+    }
+  },
+  {
+    "id": "manav-suthar",
+    "name": "Manav Suthar",
+    "role": "Bowler",
+    "country": "India",
+    "team": "GT",
+    "base": 0.5,
+    "image": "/assets/manav-suthar.png",
+    "stats": {
+      "Matches": 5,
+      "Runs": 5,
+      "Average": 5,
+      "Strike rate": 71.4,
+      "Wickets": 4,
+      "Economy": 7.8
+    }
+  },
+  {
+    "id": "swapnil-singh",
+    "name": "Swapnil Singh",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "RCB",
+    "base": 0.5,
+    "image": "/assets/swapnil-singh.png",
+    "stats": {
+      "Matches": 17,
+      "Runs": 47,
+      "Average": 9.4,
+      "Strike rate": 109.3,
+      "Wickets": 13,
+      "Economy": 7.9
+    }
+  },
+  {
+    "id": "suryansh-shedge",
+    "name": "Suryansh Shedge",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "PBKS",
+    "base": 0.5,
+    "image": "/assets/suryansh-shedge.png",
+    "stats": {
+      "Matches": 4,
+      "Runs": 25,
+      "Average": 12.5,
+      "Strike rate": 138.9,
+      "Wickets": 1,
+      "Economy": 9
+    }
+  },
+  {
+    "id": "mayank-markande",
+    "name": "Mayank Markande",
+    "role": "Bowler",
+    "country": "India",
+    "team": "MI",
+    "base": 0.5,
+    "image": "/assets/mayank-markande.webp",
+    "stats": {
+      "Matches": 24,
+      "Runs": 15,
+      "Average": 5,
+      "Strike rate": 93.8,
+      "Wickets": 17,
+      "Economy": 8.2
+    }
+  },
+  {
+    "id": "ajay-mandal",
+    "name": "Ajay Mandal",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "DC",
+    "base": 0.5,
+    "image": "/assets/ajay-mandal.png",
+    "stats": {
+      "Matches": 2,
+      "Runs": 8,
+      "Average": 4,
+      "Strike rate": 100,
+      "Wickets": 1,
+      "Economy": 10
+    }
+  },
+  {
+    "id": "karun-nair",
+    "name": "Karun Nair",
+    "role": "Batter",
+    "country": "India",
+    "team": "DC",
+    "base": 0.5,
+    "image": "/assets/karun-nair.png",
+    "stats": {
+      "Matches": 52,
+      "Runs": 496,
+      "Average": 22.55,
+      "Strike rate": 126.5,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "tripurana-vijay",
+    "name": "Tripurana Vijay",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "DC",
+    "base": 0.5,
+    "image": "/assets/tripurana-vijay.png",
+    "stats": {
+      "Matches": 1,
+      "Runs": 5,
+      "Average": 5,
+      "Strike rate": 100,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "digvesh-rathi",
+    "name": "Digvesh Rathi",
+    "role": "Bowler",
+    "country": "India",
+    "team": "LSG",
+    "base": 0.5,
+    "image": "/assets/digvesh-rathi.png",
+    "stats": {
+      "Matches": 8,
+      "Runs": 5,
+      "Average": 5,
+      "Strike rate": 100,
+      "Wickets": 6,
+      "Economy": 8
+    }
+  },
+  {
+    "id": "prince-yadav",
+    "name": "Prince Yadav",
+    "role": "Bowler",
+    "country": "India",
+    "team": "LSG",
+    "base": 0.5,
+    "image": "/assets/prince-yadav.png",
+    "stats": {
+      "Matches": 3,
+      "Runs": 5,
+      "Average": 5,
+      "Strike rate": 83.3,
+      "Wickets": 2,
+      "Economy": 9
+    }
+  },
+  {
+    "id": "zeeshan-ansari",
+    "name": "Zeeshan Ansari",
+    "role": "Bowler",
+    "country": "India",
+    "team": "SRH",
+    "base": 0.5,
+    "image": "/assets/zeeshan-ansari.png",
+    "stats": {
+      "Matches": 4,
+      "Runs": 5,
+      "Average": 5,
+      "Strike rate": 83.3,
+      "Wickets": 3,
+      "Economy": 7.8
+    }
+  },
+  {
+    "id": "anuj-rawat",
+    "name": "Anuj Rawat",
+    "role": "Wicketkeeper",
+    "country": "India",
+    "team": "GT",
+    "base": 0.5,
+    "image": "/assets/anuj-rawat.png",
+    "stats": {
+      "Matches": 26,
+      "Runs": 315,
+      "Average": 19.7,
+      "Strike rate": 132.4,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "kumar-kushagra",
+    "name": "Kumar Kushagra",
+    "role": "Wicketkeeper",
+    "country": "India",
+    "team": "GT",
+    "base": 0.5,
+    "image": "/assets/kumar-kushagra.png",
+    "stats": {
+      "Matches": 5,
+      "Runs": 42,
+      "Average": 14,
+      "Strike rate": 127.3,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "nishant-sindhu",
+    "name": "Nishant Sindhu",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "GT",
+    "base": 0.5,
+    "image": "/assets/nishant-sindhu.png",
+    "stats": {
+      "Matches": 9,
+      "Runs": 51,
+      "Average": 10.2,
+      "Strike rate": 104.1,
+      "Wickets": 4,
+      "Economy": 8.6
+    }
+  },
+  {
+    "id": "vignesh-puthur",
+    "name": "Vignesh Puthur",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "RR",
+    "base": 0.5,
+    "image": "/assets/vignesh-puthur.png",
+    "stats": {
+      "Matches": 1,
+      "Runs": 5,
+      "Average": 5,
+      "Strike rate": 100,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "robin-minz",
+    "name": "Robin Minz",
+    "role": "Wicketkeeper",
+    "country": "India",
+    "team": "MI",
+    "base": 0.5,
+    "image": "/assets/robin-minz.png",
+    "stats": {
+      "Matches": 4,
+      "Runs": 32,
+      "Average": 16,
+      "Strike rate": 145.5,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "madhav-tiwari",
+    "name": "Madhav Tiwari",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "DC",
+    "base": 0.5,
+    "image": "/assets/madhav-tiwari.png",
+    "stats": {
+      "Matches": 2,
+      "Runs": 10,
+      "Average": 5,
+      "Strike rate": 100,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "raj-bawa",
+    "name": "Raj Bawa",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "MI",
+    "base": 0.5,
+    "image": "/assets/raj-bawa.png",
+    "stats": {
+      "Matches": 8,
+      "Runs": 45,
+      "Average": 11.3,
+      "Strike rate": 106,
+      "Wickets": 3,
+      "Economy": 10.2
+    }
+  },
+  {
+    "id": "pyla-avinash",
+    "name": "Pyla Avinash",
+    "role": "Batter",
+    "country": "India",
+    "team": "PBKS",
+    "base": 0.5,
+    "image": "/assets/pyla-avinash.png",
+    "stats": {
+      "Matches": 2,
+      "Runs": 10,
+      "Average": 5,
+      "Strike rate": 100,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "musheer-khan",
+    "name": "Musheer Khan",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "PBKS",
+    "base": 0.5,
+    "image": "/assets/musheer-khan.png",
+    "stats": {
+      "Matches": 3,
+      "Runs": 15,
+      "Average": 7.5,
+      "Strike rate": 115.4,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "akash-singh",
+    "name": "Akash Singh",
+    "role": "Bowler",
+    "country": "India",
+    "team": "LSG",
+    "base": 0.5,
+    "image": "/assets/akash-singh.png",
+    "stats": {
+      "Matches": 10,
+      "Runs": 10,
+      "Average": 3.3,
+      "Strike rate": 76.9,
+      "Wickets": 9,
+      "Economy": 10
+    }
+  },
+  {
+    "id": "arshin-kulkarni",
+    "name": "Arshin Kulkarni",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "LSG",
+    "base": 0.5,
+    "image": "/assets/arshin-kulkarni.png",
+    "stats": {
+      "Matches": 5,
+      "Runs": 35,
+      "Average": 11.7,
+      "Strike rate": 125,
+      "Wickets": 2,
+      "Economy": 8.5
+    }
+  },
+  {
+    "id": "pravin-dubey",
+    "name": "Pravin Dubey",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "PBKS",
+    "base": 0.5,
+    "image": "/assets/pravin-dubey.png",
+    "stats": {
+      "Matches": 12,
+      "Runs": 22,
+      "Average": 7.3,
+      "Strike rate": 100,
+      "Wickets": 6,
+      "Economy": 8.5
+    }
+  },
+  {
+    "id": "shreyas-iyer",
+    "name": "Shreyas Iyer",
+    "role": "Batter",
+    "country": "India",
+    "team": "PBKS",
+    "base": 2,
+    "image": "/assets/shreyas-iyer.png",
+    "stats": {
+      "Matches": 115,
+      "Runs": 3127,
+      "Average": 32.24,
+      "Strike rate": 127.7,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "pat-cummins",
+    "name": "Pat Cummins",
+    "role": "Bowler",
+    "country": "Australia",
+    "team": "SRH",
+    "base": 2,
+    "image": "/assets/pat-cummins.png",
+    "stats": {
+      "Matches": 38,
+      "Runs": 491,
+      "Average": 20.46,
+      "Strike rate": 145.1,
+      "Wickets": 42,
+      "Economy": 8.9
+    }
+  },
+  {
+    "id": "rishabh-pant",
+    "name": "Rishabh Pant",
+    "role": "Wicketkeeper",
+    "country": "India",
+    "team": "LSG",
+    "base": 2,
+    "image": "/assets/rishabh-pant.png",
+    "stats": {
+      "Matches": 111,
+      "Runs": 3284,
+      "Average": 34.57,
+      "Strike rate": 148.7,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "hardik-pandya",
+    "name": "Hardik Pandya",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "MI",
+    "base": 2,
+    "image": "/assets/hardik-pandya.png",
+    "stats": {
+      "Matches": 131,
+      "Runs": 2525,
+      "Average": 28.06,
+      "Strike rate": 146.3,
+      "Wickets": 86,
+      "Economy": 8.9
+    }
+  },
+  {
+    "id": "kagiso-rabada",
+    "name": "Kagiso Rabada",
+    "role": "Bowler",
+    "country": "South Africa",
+    "team": "GT",
+    "base": 1.5,
+    "image": "/assets/kagiso-rabada.png",
+    "stats": {
+      "Matches": 67,
+      "Runs": 102,
+      "Average": 8.5,
+      "Strike rate": 111,
+      "Wickets": 81,
+      "Economy": 8.3
+    }
+  },
+  {
+    "id": "axar-patel",
+    "name": "Axar Patel",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "DC",
+    "base": 2,
+    "image": "/assets/axar-patel.png",
+    "stats": {
+      "Matches": 132,
+      "Runs": 1542,
+      "Average": 24.87,
+      "Strike rate": 138,
+      "Wickets": 89,
+      "Economy": 7.3
+    }
+  },
+  {
+    "id": "ben-duckett",
+    "name": "Ben Duckett",
+    "role": "Batter",
+    "country": "England",
+    "team": "DC",
+    "base": 0.5,
+    "image": "/assets/ben-duckett.png",
+    "stats": {
+      "Matches": 5,
+      "Runs": 55,
+      "Average": 13.8,
+      "Strike rate": 131,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "ruturaj-gaikwad",
+    "name": "Ruturaj Gaikwad",
+    "role": "Batter",
+    "country": "India",
+    "team": "CSK",
+    "base": 2,
+    "image": "/assets/ruturaj-gaikwad.png",
+    "stats": {
+      "Matches": 82,
+      "Runs": 2635,
+      "Average": 37.64,
+      "Strike rate": 136.2,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "liam-livingstone",
+    "name": "Liam Livingstone",
+    "role": "All-rounder",
+    "country": "England",
+    "team": "SRH",
+    "base": 1,
+    "image": "/assets/liam-livingstone.png",
+    "stats": {
+      "Matches": 26,
+      "Runs": 437,
+      "Average": 20.8,
+      "Strike rate": 156.8,
+      "Wickets": 7,
+      "Economy": 8.8
+    }
+  },
+  {
+    "id": "mustafizur-rahman",
+    "name": "Mustafizur Rahman",
+    "role": "Bowler",
+    "country": "Bangladesh",
+    "team": "KKR",
+    "base": 0.5,
+    "image": "/assets/mustafizur-rahman.png",
+    "stats": {
+      "Matches": 40,
+      "Runs": 35,
+      "Average": 5.8,
+      "Strike rate": 89.7,
+      "Wickets": 35,
+      "Economy": 8.5
+    }
+  },
+  {
+    "id": "rahul-chahar",
+    "name": "Rahul Chahar",
+    "role": "Bowler",
+    "country": "India",
+    "team": "CSK",
+    "base": 0.5,
+    "image": "/assets/rahul-chahar.png",
+    "stats": {
+      "Matches": 68,
+      "Runs": 42,
+      "Average": 7,
+      "Strike rate": 110.5,
+      "Wickets": 72,
+      "Economy": 8.1
+    }
+  },
+  {
+    "id": "ishan-kishan",
+    "name": "Ishan Kishan",
+    "role": "Wicketkeeper",
+    "country": "India",
+    "team": "SRH",
+    "base": 1.5,
+    "image": "/assets/ishan-kishan.png",
+    "stats": {
+      "Matches": 105,
+      "Runs": 2644,
+      "Average": 28.73,
+      "Strike rate": 135.9,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "sandeep-sharma",
+    "name": "Sandeep Sharma",
+    "role": "Bowler",
+    "country": "India",
+    "team": "RR",
+    "base": 0.5,
+    "image": "/assets/sandeep-sharma.png",
+    "stats": {
+      "Matches": 104,
+      "Runs": 38,
+      "Average": 5.4,
+      "Strike rate": 79.2,
+      "Wickets": 113,
+      "Economy": 7.7
+    }
+  },
+  {
+    "id": "shubman-gill",
+    "name": "Shubman Gill",
+    "role": "Batter",
+    "country": "India",
+    "team": "GT",
+    "base": 2,
+    "image": "/assets/shubman-gill.png",
+    "stats": {
+      "Matches": 82,
+      "Runs": 2753,
+      "Average": 35.3,
+      "Strike rate": 136.2,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "suyash-sharma",
+    "name": "Suyash Sharma",
+    "role": "Bowler",
+    "country": "India",
+    "team": "RCB",
+    "base": 0.5,
+    "image": "/assets/suyash-sharma.png",
+    "stats": {
+      "Matches": 6,
+      "Runs": 2,
+      "Average": 2,
+      "Strike rate": 66.7,
+      "Wickets": 5,
+      "Economy": 8
+    }
+  },
+  {
+    "id": "tim-seifert",
+    "name": "Tim Seifert",
+    "role": "Wicketkeeper",
+    "country": "New Zealand",
+    "team": "KKR",
+    "base": 0.5,
+    "image": "/assets/tim-seifert.png",
+    "stats": {
+      "Matches": 8,
+      "Runs": 67,
+      "Average": 13.4,
+      "Strike rate": 121.8,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "kyle-jamieson",
+    "name": "Kyle Jamieson",
+    "role": "All-rounder",
+    "country": "New Zealand",
+    "team": "DC",
+    "base": 0.5,
+    "image": "/assets/kyle-jamieson.png",
+    "stats": {
+      "Matches": 14,
+      "Runs": 92,
+      "Average": 15.3,
+      "Strike rate": 131.4,
+      "Wickets": 12,
+      "Economy": 9.8
+    }
+  },
+  {
+    "id": "ajinkya-rahane",
+    "name": "Ajinkya Rahane",
+    "role": "Batter",
+    "country": "India",
+    "team": "KKR",
+    "base": 0.5,
+    "image": "/assets/ajinkya-rahane.png",
+    "stats": {
+      "Matches": 170,
+      "Runs": 3920,
+      "Average": 31.36,
+      "Strike rate": 122.4,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "adam-milne",
+    "name": "Adam Milne",
+    "role": "Bowler",
+    "country": "New Zealand",
+    "team": "RR",
+    "base": 0.5,
+    "image": "/assets/adam-milne.png",
+    "stats": {
+      "Matches": 12,
+      "Runs": 12,
+      "Average": 6,
+      "Strike rate": 120,
+      "Wickets": 10,
+      "Economy": 8.5
+    }
+  },
+  {
+    "id": "rasikh-dar",
+    "name": "Rasikh Dar",
+    "role": "Bowler",
+    "country": "India",
+    "team": "RCB",
+    "base": 1,
+    "image": "/assets/rasikh-dar.png",
+    "stats": {
+      "Matches": 7,
+      "Runs": 2,
+      "Average": 2,
+      "Strike rate": 66.7,
+      "Wickets": 8,
+      "Economy": 9
+    }
+  },
+  {
+    "id": "himmat-singh",
+    "name": "Himmat Singh",
+    "role": "Batter",
+    "country": "India",
+    "team": "LSG",
+    "base": 0.5,
+    "image": "/assets/himmat-singh.png",
+    "stats": {
+      "Matches": 6,
+      "Runs": 42,
+      "Average": 10.5,
+      "Strike rate": 117,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "riyan-parag",
+    "name": "Riyan Parag",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "RR",
+    "base": 1.5,
+    "image": "/assets/riyan-parag.png",
+    "stats": {
+      "Matches": 60,
+      "Runs": 1185,
+      "Average": 28.17,
+      "Strike rate": 148.7,
+      "Wickets": 14,
+      "Economy": 8.9
+    }
+  },
+  {
+    "id": "lhuan-dre-pretorius",
+    "name": "Lhuan-dre Pretorius",
+    "role": "All-rounder",
+    "country": "South Africa",
+    "team": "RR",
+    "base": 0.5,
+    "image": "/assets/lhuan-dre-pretorius.svg",
+    "stats": {}
+  },
+  {
+    "id": "akeal-hosein",
+    "name": "Akeal Hosein",
+    "role": "All-rounder",
+    "country": "West Indies",
+    "team": "CSK",
+    "base": 0.5,
+    "image": "/assets/akeal-hosein.svg",
+    "stats": {}
+  },
+  {
+    "id": "mohammed-shami",
+    "name": "Mohammed Shami",
+    "role": "Bowler",
+    "country": "India",
+    "team": "LSG",
+    "base": 1.5,
+    "image": "/assets/mohammed-shami.svg",
+    "stats": {
+      "Matches": 101,
+      "Runs": 44,
+      "Average": 5.5,
+      "Strike rate": 97.8,
+      "Wickets": 120,
+      "Economy": 8.1
+    }
+  },
+  {
+    "id": "jack-edwards",
+    "name": "Jack Edwards",
+    "role": "All-rounder",
+    "country": "Australia",
+    "team": "SRH",
+    "base": 0.5,
+    "image": "/assets/jack-edwards.svg",
+    "stats": {}
+  },
+  {
+    "id": "travis-head",
+    "name": "Travis Head",
+    "role": "Batter",
+    "country": "Australia",
+    "team": "SRH",
+    "base": 1.5,
+    "image": "/assets/travis-head.png",
+    "stats": {
+      "Matches": 15,
+      "Runs": 567,
+      "Average": 40.5,
+      "Strike rate": 191.6,
+      "Wickets": 1,
+      "Economy": 8
+    }
+  },
+  {
+    "id": "gurjapneet-singh",
+    "name": "Gurjapneet Singh",
+    "role": "Bowler",
+    "country": "India",
+    "team": "CSK",
+    "base": 0.5,
+    "image": "/assets/gurjapneet-singh.svg",
+    "stats": {
+      "Matches": 6,
+      "Runs": 2,
+      "Average": 2,
+      "Strike rate": 66.7,
+      "Wickets": 4,
+      "Economy": 9.1
+    }
+  },
+  {
+    "id": "mitchell-marsh",
+    "name": "Mitchell Marsh",
+    "role": "All-rounder",
+    "country": "Australia",
+    "team": "LSG",
+    "base": 0.5,
+    "image": "/assets/mitchell-marsh.png",
+    "stats": {
+      "Matches": 22,
+      "Runs": 422,
+      "Average": 26.38,
+      "Strike rate": 142.2,
+      "Wickets": 7,
+      "Economy": 9
+    }
+  },
+  {
+    "id": "luke-wood",
+    "name": "Luke Wood",
+    "role": "Bowler",
+    "country": "England",
+    "team": "GT",
+    "base": 0.5,
+    "image": "/assets/luke-wood.png",
+    "stats": {}
+  },
+  {
+    "id": "kl-rahul",
+    "name": "KL Rahul",
+    "role": "Wicketkeeper",
+    "country": "India",
+    "team": "DC",
+    "base": 1.5,
+    "image": "/assets/kl-rahul.png",
+    "stats": {
+      "Matches": 132,
+      "Runs": 4683,
+      "Average": 45.47,
+      "Strike rate": 134.6,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "ravi-singh",
+    "name": "Ravi Singh",
+    "role": "Batter",
+    "country": "India",
+    "team": "RR",
+    "base": 0.5,
+    "image": "/assets/ravi-singh.svg",
+    "stats": {}
+  },
+  {
+    "id": "brijesh-sharma",
+    "name": "Brijesh Sharma",
+    "role": "Wicketkeeper",
+    "country": "India",
+    "team": "RR",
+    "base": 0.5,
+    "image": "/assets/brijesh-sharma.svg",
+    "stats": {}
+  },
+  {
+    "id": "mitch-owen",
+    "name": "Mitch Owen",
+    "role": "All-rounder",
+    "country": "Australia",
+    "team": "PBKS",
+    "base": 0.5,
+    "image": "/assets/mitch-owen.svg",
+    "stats": {}
+  },
+  {
+    "id": "sushant-mishra",
+    "name": "Sushant Mishra",
+    "role": "Bowler",
+    "country": "India",
+    "team": "RR",
+    "base": 0.5,
+    "image": "/assets/sushant-mishra.png",
+    "stats": {}
+  },
+  {
+    "id": "tejasvi-singh",
+    "name": "Tejasvi Singh",
+    "role": "Batter",
+    "country": "India",
+    "team": "KKR",
+    "base": 0.5,
+    "image": "/assets/tejasvi-singh.svg",
+    "stats": {}
+  },
+  {
+    "id": "yash-raj-punia",
+    "name": "Yash Raj Punia",
+    "role": "Batter",
+    "country": "India",
+    "team": "RR",
+    "base": 0.5,
+    "image": "/assets/yash-raj-punia.svg",
+    "stats": {}
+  },
+  {
+    "id": "naman-tiwari",
+    "name": "Naman Tiwari",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "LSG",
+    "base": 0.5,
+    "image": "/assets/naman-tiwari.svg",
+    "stats": {}
+  },
+  {
+    "id": "r-sai-kishore",
+    "name": "R Sai Kishore",
+    "role": "Bowler",
+    "country": "India",
+    "team": "GT",
+    "base": 0.5,
+    "image": "/assets/r-sai-kishore.svg",
+    "stats": {
+      "Matches": 22,
+      "Runs": 22,
+      "Average": 5.5,
+      "Strike rate": 84.6,
+      "Wickets": 17,
+      "Economy": 7.3
+    }
+  },
+  {
+    "id": "t-natarajan",
+    "name": "T Natarajan",
+    "role": "Bowler",
+    "country": "India",
+    "team": "DC",
+    "base": 1.5,
+    "image": "/assets/t-natarajan.png",
+    "stats": {
+      "Matches": 52,
+      "Runs": 37,
+      "Average": 6.2,
+      "Strike rate": 97.4,
+      "Wickets": 56,
+      "Economy": 8.7
+    }
+  },
+  {
+    "id": "cooper-connolly",
+    "name": "Cooper Connolly",
+    "role": "All-rounder",
+    "country": "Australia",
+    "team": "PBKS",
+    "base": 0.5,
+    "image": "/assets/cooper-connolly.svg",
+    "stats": {}
+  },
+  {
+    "id": "mukul-choudhary",
+    "name": "Mukul Choudhary",
+    "role": "Bowler",
+    "country": "India",
+    "team": "LSG",
+    "base": 0.5,
+    "image": "/assets/mukul-choudhary.svg",
+    "stats": {}
+  },
+  {
+    "id": "vihaan-malhotra",
+    "name": "Vihaan Malhotra",
+    "role": "Batter",
+    "country": "India",
+    "team": "RCB",
+    "base": 0.5,
+    "image": "/assets/vihaan-malhotra.svg",
+    "stats": {}
+  },
+  {
+    "id": "aman-rao-perala",
+    "name": "Aman Rao Perala",
+    "role": "Batter",
+    "country": "India",
+    "team": "RR",
+    "base": 0.5,
+    "image": "/assets/aman-rao-perala.svg",
+    "stats": {}
+  },
+  {
+    "id": "akshat-raghuwanshi",
+    "name": "Akshat Raghuwanshi",
+    "role": "Batter",
+    "country": "India",
+    "team": "LSG",
+    "base": 0.5,
+    "image": "/assets/akshat-raghuwanshi.svg",
+    "stats": {}
+  },
+  {
+    "id": "nuwan-thushara",
+    "name": "Nuwan Thushara",
+    "role": "Bowler",
+    "country": "Sri Lanka",
+    "team": "RCB",
+    "base": 0.5,
+    "image": "/assets/nuwan-thushara.png",
+    "stats": {
+      "Matches": 10,
+      "Runs": 0,
+      "Average": 0,
+      "Strike rate": 0,
+      "Wickets": 12,
+      "Economy": 9.4
+    }
+  },
+  {
+    "id": "sahil-parakh",
+    "name": "Sahil Parakh",
+    "role": "Batter",
+    "country": "India",
+    "team": "DC",
+    "base": 0.5,
+    "image": "/assets/sahil-parakh.svg",
+    "stats": {}
+  },
+  {
+    "id": "mangesh-yadav",
+    "name": "Mangesh Yadav",
+    "role": "Bowler",
+    "country": "India",
+    "team": "RCB",
+    "base": 0.5,
+    "image": "/assets/mangesh-yadav.svg",
+    "stats": {}
+  },
+  {
+    "id": "prashant-solanki",
+    "name": "Prashant Solanki",
+    "role": "Bowler",
+    "country": "India",
+    "team": "KKR",
+    "base": 0.5,
+    "image": "/assets/prashant-solanki.png",
+    "stats": {}
+  },
+  {
+    "id": "prithvi-raj-yarra",
+    "name": "Prithvi Raj Yarra",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "GT",
+    "base": 0.5,
+    "image": "/assets/prithvi-raj-yarra.svg",
+    "stats": {}
+  },
+  {
+    "id": "amit-kumar",
+    "name": "Amit Kumar",
+    "role": "Batter",
+    "country": "India",
+    "team": "SRH",
+    "base": 0.5,
+    "image": "/assets/amit-kumar.svg",
+    "stats": {}
+  },
+  {
+    "id": "shivang-kumar",
+    "name": "Shivang Kumar",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "SRH",
+    "base": 0.5,
+    "image": "/assets/shivang-kumar.svg",
+    "stats": {}
+  },
+  {
+    "id": "daksh-kamra",
+    "name": "Daksh Kamra",
+    "role": "Wicketkeeper",
+    "country": "India",
+    "team": "KKR",
+    "base": 0.5,
+    "image": "/assets/daksh-kamra.svg",
+    "stats": {}
+  },
+  {
+    "id": "mayank-rawat",
+    "name": "Mayank Rawat",
+    "role": "Wicketkeeper",
+    "country": "India",
+    "team": "MI",
+    "base": 0.5,
+    "image": "/assets/mayank-rawat.svg",
+    "stats": {}
+  },
+  {
+    "id": "danish-malewar",
+    "name": "Danish Malewar",
+    "role": "Batter",
+    "country": "India",
+    "team": "MI",
+    "base": 0.5,
+    "image": "/assets/danish-malewar.svg",
+    "stats": {}
+  },
+  {
+    "id": "onkar-tarmale",
+    "name": "Onkar Tarmale",
+    "role": "Bowler",
+    "country": "India",
+    "team": "SRH",
+    "base": 0.5,
+    "image": "/assets/onkar-tarmale.svg",
+    "stats": {}
+  },
+  {
+    "id": "ramakrishna-ghosh",
+    "name": "Ramakrishna Ghosh",
+    "role": "Wicketkeeper",
+    "country": "India",
+    "team": "CSK",
+    "base": 0.5,
+    "image": "/assets/ramakrishna-ghosh.svg",
+    "stats": {
+      "Matches": 2,
+      "Runs": 8,
+      "Average": 8,
+      "Strike rate": 100,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "harnoor-singh",
+    "name": "Harnoor Singh",
+    "role": "Batter",
+    "country": "India",
+    "team": "PBKS",
+    "base": 0.5,
+    "image": "/assets/harnoor-singh.svg",
+    "stats": {
+      "Matches": 3,
+      "Runs": 15,
+      "Average": 7.5,
+      "Strike rate": 110,
+      "Wickets": 0,
+      "Economy": 0
+    }
+  },
+  {
+    "id": "praful-hinge",
+    "name": "Praful Hinge",
+    "role": "Wicketkeeper",
+    "country": "India",
+    "team": "SRH",
+    "base": 0.5,
+    "image": "/assets/praful-hinge.svg",
+    "stats": {}
+  },
+  {
+    "id": "salil-arora",
+    "name": "Salil Arora",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "SRH",
+    "base": 0.5,
+    "image": "/assets/salil-arora.svg",
+    "stats": {}
+  },
+  {
+    "id": "krains-fuletra",
+    "name": "Krains Fuletra",
+    "role": "Bowler",
+    "country": "India",
+    "team": "SRH",
+    "base": 0.5,
+    "image": "/assets/krains-fuletra.svg",
+    "stats": {}
+  },
+  {
+    "id": "smaran-ravichandran",
+    "name": "Smaran Ravichandran",
+    "role": "Batter",
+    "country": "India",
+    "team": "SRH",
+    "base": 0.5,
+    "image": "/assets/smaran-ravichandran.svg",
+    "stats": {}
+  },
+  {
+    "id": "satvik-deswal",
+    "name": "Satvik Deswal",
+    "role": "Wicketkeeper",
+    "country": "India",
+    "team": "RCB",
+    "base": 0.5,
+    "image": "/assets/satvik-deswal.svg",
+    "stats": {}
+  },
+  {
+    "id": "vicky-ostwal",
+    "name": "Vicky Ostwal",
+    "role": "Bowler",
+    "country": "India",
+    "team": "RCB",
+    "base": 0.5,
+    "image": "/assets/vicky-ostwal.png",
+    "stats": {}
+  },
+  {
+    "id": "raghu-sharma",
+    "name": "Raghu Sharma",
+    "role": "Bowler",
+    "country": "India",
+    "team": "MI",
+    "base": 0.5,
+    "image": "/assets/raghu-sharma.svg",
+    "stats": {}
+  },
+  {
+    "id": "kartik-tyagi",
+    "name": "Kartik Tyagi",
+    "role": "Bowler",
+    "country": "India",
+    "team": "KKR",
+    "base": 0.5,
+    "image": "/assets/kartik-tyagi.png",
+    "stats": {}
+  },
+  {
+    "id": "atharva-ankolekar",
+    "name": "Atharva Ankolekar",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "MI",
+    "base": 0.5,
+    "image": "/assets/atharva-ankolekar.svg",
+    "stats": {}
+  },
+  {
+    "id": "sarthak-ranjan",
+    "name": "Sarthak Ranjan",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "KKR",
+    "base": 0.5,
+    "image": "/assets/sarthak-ranjan.svg",
+    "stats": {}
+  },
+  {
+    "id": "vishal-nishad",
+    "name": "Vishal Nishad",
+    "role": "Wicketkeeper",
+    "country": "India",
+    "team": "PBKS",
+    "base": 0.5,
+    "image": "/assets/vishal-nishad.svg",
+    "stats": {}
+  },
+  {
+    "id": "kanishk-chouhan",
+    "name": "Kanishk Chouhan",
+    "role": "Bowler",
+    "country": "India",
+    "team": "RCB",
+    "base": 0.5,
+    "image": "/assets/kanishk-chouhan.svg",
+    "stats": {}
+  },
+  {
+    "id": "harsh-dubey",
+    "name": "Harsh Dubey",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "SRH",
+    "base": 0.5,
+    "image": "/assets/harsh-dubey.svg",
+    "stats": {}
+  },
+  {
+    "id": "mohammad-izhar",
+    "name": "Mohammad Izhar",
+    "role": "Bowler",
+    "country": "India",
+    "team": "MI",
+    "base": 0.5,
+    "image": "/assets/mohammad-izhar.svg",
+    "stats": {}
+  },
+  {
+    "id": "yudhvir-singh-charak",
+    "name": "Yudhvir Singh Charak",
+    "role": "All-rounder",
+    "country": "India",
+    "team": "RR",
+    "base": 0.5,
+    "image": "/assets/yudhvir-singh-charak.png",
+    "stats": {
+      "Matches": 3,
+      "Runs": 15,
+      "Average": 7.5,
+      "Strike rate": 115,
+      "Wickets": 1,
+      "Economy": 9
+    }
+  },
+  {
+    "id": "david-warner",
+    "name": "David Warner",
+    "role": "Batter",
+    "country": "Australia",
+    "team": "DC",
+    "base": 1.5,
+    "image": "/assets/david-warner.png",
+    "stats": {}
+  },
+  {
+    "id": "glenn-maxwell",
+    "name": "Glenn Maxwell",
+    "role": "All-rounder",
+    "country": "Australia",
+    "team": "PBKS",
+    "base": 1.5,
+    "image": "/assets/glenn-maxwell.png",
+    "stats": {}
+  },
+  {
+    "id": "faf-du-plessis",
+    "name": "Faf Du Plessis",
+    "role": "Batter",
+    "country": "South Africa",
+    "team": "DC",
+    "base": 1.5,
+    "image": "/assets/faf-du-plessis.png",
+    "stats": {}
+  },
+  {
+    "id": "andre-russell",
+    "name": "Andre Russell",
+    "role": "All-rounder",
+    "country": "West Indies",
+    "team": "KKR",
+    "base": 1.5,
+    "image": "/assets/andre-russell.png",
+    "stats": {}
+  },
+  {
+    "id": "kane-williamson",
+    "name": "Kane Williamson",
+    "role": "Batter",
+    "country": "New Zealand",
+    "team": "GT",
+    "base": 1.5,
+    "image": "/assets/kane-williamson.png",
+    "stats": {}
+  },
+  {
+    "id": "devon-conway",
+    "name": "Devon Conway",
+    "role": "Wicketkeeper",
+    "country": "New Zealand",
+    "team": "CSK",
+    "base": 1.5,
+    "image": "/assets/devon-conway.png",
+    "stats": {}
+  }
+]

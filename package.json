@@ -1,0 +1,8 @@
+{
+  "name": "auction-arena",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multiplayer cricket auction simulator",
+  "scripts": { "start": "node server.js", "test": "node --test test.js" },
+  "engines": { "node": ">=18" }
+}

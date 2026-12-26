@@ -1,0 +1,124 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const os=require('node:os');
+const dir=fs.mkdtempSync(path.join(os.tmpdir(),'auction-arena-test-'));
+process.env.ARENA_DATA_FILE=path.join(dir,'rooms.json');
+const {server}=require('./server');
+let base;
+test('catalog has unique players and local portraits',()=>{
+  const players=require('./players.json');
+  assert.ok(players.length>=250);
+  assert.equal(new Set(players.map(p=>p.id)).size,players.length);
+  for(const p of players) {
+    assert.ok(['Batter','Bowler','All-rounder','Wicketkeeper'].includes(p.role),p.name+' role');
+    assert.ok(fs.existsSync(path.join(__dirname,'public',p.image)),p.name+' portrait');
+  }
+});
+async function call(route,body={},token) {
+  const res=await fetch(base+'/api/'+route,{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body)});
+  return {status:res.status,data:await res.json()};
+}
+test('multiplayer auction lifecycle',async()=>{
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  base='http://127.0.0.1:'+server.address().port;
+  try {
+    const host=await call('create',{name:'Test arena',playerName:'Host',team:'RCB',mode:'mega',squadSize:15,visibility:'public',bots:false});
+    assert.equal(host.status,200);
+    const {token,room}=host.data, code=room.code;
+    assert.equal(room.purse,120);
+    assert.equal((await call('network',{code})).status,403);
+    const network=await call('network',{code},token);
+    assert.equal(network.status,200);
+    assert.ok(Array.isArray(network.data.lanUrls));
+    assert.equal((await call('rooms')).data.length,1);
+    const events=await fetch(base+'/api/events?code='+code+'&token='+token);
+    const reader=events.body.getReader();
+    const decode=chunk=>new TextDecoder().decode(chunk.value);
+    assert.match(decode(await reader.read()),/Test arena/);
+    const guest=await call('join',{code,playerName:'Friend',team:'MI'});
+    assert.match(decode(await reader.read()),/Friend/);
+    await reader.cancel();
+    const friend=guest.data.token;
+    assert.equal(guest.data.room.members.length,2);
+    assert.equal((await call('start',{code},friend)).status,403);
+    let started=await call('start',{code},token);
+    assert.equal(started.data.phase,'auction');
+    assert.equal(started.data.members.length,2);
+    assert.equal(started.data.currentSet,'M1');
+    assert.ok(started.data.sets.length>4);
+    assert.equal(new Set(started.data.sets.flatMap(s=>s.players)).size,require('./players.json').length);
+    assert.equal((await call('pause',{code},friend)).status,403);
+    assert.equal((await call('pause',{code},token)).data.paused,true);
+    assert.equal((await call('bid',{code,amount:2},friend)).status,400);
+    assert.equal((await call('resume',{code},token)).data.paused,false);
+    assert.equal((await call('bid',{code,amount:999},friend)).status,400);
+    const catalog=(await call('catalog')).data;
+    const player=catalog.players.find(p=>p.id===started.data.current);
+    let bid=await call('bid',{code,amount:player.base},friend);
+    assert.equal(bid.data.bid.team,'MI');
+    let next=await call('next',{code},token);
+    assert.equal(next.data.squads.MI.length,1);
+    assert.equal(next.data.balances.MI,120-player.base);
+    assert.equal(next.data.sales[0].team,'MI');
+    assert.equal(next.data.sales[0].amount,player.base);
+    assert.equal(next.data.sales[0].status,'sold');
+    let ended=await call('end',{code},token);
+    assert.equal(ended.data.phase,'selection');
+    assert.equal((await call('xi',{code,ids:[]},token)).status,200);
+    let final=await call('xi',{code,ids:ended.data.squads.MI},friend);
+    assert.equal(final.data.phase,'finished');
+    assert.equal(final.data.standings.length,2);
+    assert.equal(final.data.standings[0].team,'MI');
+    assert.equal((await fetch(base+'/')).status,200);
+    assert.equal((await fetch(base+'/style.css')).status,200);
+    const mini=await call('create',{name:'Mini',playerName:'Host',team:'CSK',mode:'mini',purse:60,squadSize:20,visibility:'private',bots:true});
+    assert.equal((await call('rooms')).data.length,0);
+    const c=mini.data.room.code, t=mini.data.token;
+    const retained=catalog.players.find(p=>p.team==='CSK');
+    const retention=await call('retain',{code:c,ids:[retained.id]},t);
+    assert.equal(retention.data.balances.CSK,60-retained.base);
+    const bots=await call('start',{code:c},t);
+    assert.equal(bots.data.members.length,10);
+    assert.equal(bots.data.mode,'mini');
+    const chat=await call('chat',{code:c,text:'Ready to bid!'},t);
+    assert.equal(chat.data.chat[0].text,'Ready to bid!');
+    const rtmRoom=await call('create',{name:'RTM test',team:'RCB',mode:'mega',squadSize:15,rtm:true,rtmCards:2,unsold:true,overseas:true});
+    const rc=rtmRoom.data.room.code, rt=rtmRoom.data.token;
+    assert.equal(rtmRoom.data.room.rtmRemaining.RCB,2);
+    const reaction=await call('reaction',{code:rc,reaction:'🔥'},rt);
+    assert.equal(reaction.data.chat[0].text,'🔥');
+    const opponent=await call('join',{code:rc,team:'MI'});
+    const ot=opponent.data.token;
+    let state=(await call('start',{code:rc},rt)).data;
+    const pool=require('./players.json');
+    for(let i=0;i<16&&!['RCB','MI'].includes(pool.find(p=>p.id===state.current)?.team);i++)
+      state=(await call('next',{code:rc},rt)).data;
+    const current=pool.find(p=>p.id===state.current);
+    assert.ok(['RCB','MI'].includes(current.team));
+    const ownerToken=current.team==='RCB'?rt:ot, bidderToken=current.team==='RCB'?ot:rt;
+    await call('bid',{code:rc,amount:current.base},bidderToken);
+    state=(await call('next',{code:rc},rt)).data;
+    assert.equal(state.rtm.team,current.team);
+    state=(await call('rtm',{code:rc,take:true},ownerToken)).data;
+    assert.equal(state.sales.find(s=>s.player===current.id).team,current.team);
+    assert.equal(state.rtmRemaining[current.team],1);
+    const increments=await call('create',{name:'Bid steps',team:'RCB',mode:'mega',squadSize:15});
+    const ic=increments.data.room.code,it=increments.data.token;
+    const other=await call('join',{code:ic,team:'MI'});
+    const tokens=[it,other.data.token];
+    const initial=(await call('start',{code:ic},it)).data;
+    let amount=pool.find(p=>p.id===initial.current).base;
+    for(let i=0;amount<21;i++){
+      if(i)amount=Math.round((amount+(amount<=10?.2:amount<=20?.25:.5))*100)/100;
+      const result=await call('bid',{code:ic,amount},tokens[i%2]);
+      assert.equal(result.status,200);
+      assert.ok(result.data.deadline-Date.now()<=10000);
+    }
+  } finally {
+    await new Promise(resolve=>server.close(resolve));
+    if(fs.existsSync(process.env.ARENA_DATA_FILE))fs.unlinkSync(process.env.ARENA_DATA_FILE);
+    fs.rmdirSync(dir);
+  }
+});
