@@ -98,7 +98,7 @@ nav{display:flex;flex-direction:column;gap:4px}
 .team-card:before{content:"";position:absolute;right:-32px;top:-34px;width:100px;height:100px;transform:rotate(35deg);border:1px solid color-mix(in srgb,var(--team) 18%,transparent);box-shadow:0 0 0 9px color-mix(in srgb,var(--team) 3%,transparent),0 0 0 10px color-mix(in srgb,var(--team) 10%,transparent);pointer-events:none}
 .team-card:hover,.team-card.chosen{border-color:var(--team);transform:translateY(-2px)}
 .team-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
-.crest{flex:none;filter:drop-shadow(0 2px 5px #0003)}
+.crest{flex:none;object-fit:contain;filter:drop-shadow(0 2px 5px #0003)}
 .team-code{font-size:10px;color:var(--team);border:1px solid color-mix(in srgb,var(--team) 28%,transparent);background:color-mix(in srgb,var(--team) 8%,transparent);border-radius:5px;padding:2px 6px;letter-spacing:.07em}
 .team-card strong,.team-card small{display:block}
 .team-card strong{font-size:13px;line-height:1.25;font-weight:700}

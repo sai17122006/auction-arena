@@ -59,7 +59,7 @@ For internet hosting, use your provider's HTTPS and persistent-volume configurat
 
 ## Data and attribution
 
-The player pool includes reference data from https://www.iplauction.fun/ and additional historical IPL players. Portraits are sourced from IPL, ICC and CricketAddictor public image sources. Players without available portraits use initials. Player prices and ratings are for simulation purposes. Franchise crests are original decorative marks.
+The player pool includes reference data from https://www.iplauction.fun/ and additional historical IPL players. Portraits are sourced from IPL, ICC and CricketAddictor public image sources. Players without available portraits use initials. Player prices and ratings are for simulation purposes. Official franchise icons are sourced from the [IPL teams page](https://www.iplt20.com/teams) and stored locally in `public/logos`.
 
 This is an independent fan project. It is not affiliated with the BCCI, IPL or any franchise. Names, photographs and trademarks belong to their respective owners. Confirm usage rights before public or commercial distribution.
 

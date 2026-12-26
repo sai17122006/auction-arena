@@ -1381,7 +1381,7 @@
     "role": "Wicketkeeper",
     "country": "India",
     "team": "CSK",
-    "base": 0.5,
+    "base": 2,
     "image": "/assets/ms-dhoni.webp",
     "stats": {
       "Matches": 264,

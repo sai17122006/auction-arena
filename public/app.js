@@ -59,18 +59,7 @@ function toggleWish(id){
 const P=id=>players.find(p=>p.id===id);
 const T=id=>teams.find(t=>t.id===id)||{id:id||'—',name:id||'Unknown',color:'#ec7941',city:''};
 function crest(t,sz=54){
- const c=t.color;
- const marks={
- lion:'<path d="m15 20 5-6 9-3 9 4 5 8-5 9-12 3-7-5 6-2-4-5 7 1 4-5-8 1-5 4z"/><path d="m24 17 7-1 4 3-4 3-6-1z"/>',
- wave:'<path d="M13 25c7-13 15-13 24-7-8-2-13 1-17 6 8-5 15-4 23 1-10-3-17 1-23 7z"/>',
- crown:'<path d="m14 18 8 7 6-12 6 12 9-7-5 15H19z"/><path d="M19 36h19"/>',
- helm:'<path d="m18 19 11-7 12 7-3 13-10 5-11-6z"/><path d="m18 23 11 3 12-5-8 8-8 2z"/>',
- sun:'<circle cx="28" cy="25" r="8"/><path d="M28 11v4m0 20v4m-14-14h4m20 0h4m-24-10 3 4m14 14 3 4m0-22-4 4M18 35l4-4"/>',
- tower:'<path d="M18 34h21l-4-13-7-8-7 8z"/><path d="M23 23h10m-8 11v-7h6v7"/>',
- wing:'<path d="m12 18 16 7 16-7-8 10-8 7-8-7z"/><path d="m15 23 13 6 13-6"/>',
- shield:'<path d="m28 12 13 5v10c0 6-7 10-13 13-6-3-13-7-13-13V17z"/><path d="m22 24 5 5 8-10"/>'
- };
- return '<svg class="crest" width="'+sz+'" height="'+sz+'" viewBox="0 0 56 60" aria-hidden="true"><path d="M28 2 51 9v24c0 11-12 19-23 25C17 52 5 44 5 33V9z" fill="'+c+'" fill-opacity=".12" stroke="'+c+'" stroke-width="1.6"/><path d="M28 6 47 12v20c0 9-10 16-19 21C19 48 9 41 9 32V12z" fill="none" stroke="'+c+'" stroke-opacity=".5"/><g fill="'+c+'" stroke="'+c+'" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">'+(marks[t.mark]||marks.shield)+'</g><path d="M21 43h14" stroke="'+c+'" stroke-width="2"/></svg>';
+ return '<img class="crest" src="/logos/'+esc(t.id)+'.svg" width="'+sz+'" height="'+sz+'" alt="'+esc(t.name)+' logo" decoding="async">';
 }
 async function api(route,body={}){
  const sent=Date.now();

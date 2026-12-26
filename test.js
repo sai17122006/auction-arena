@@ -16,6 +16,14 @@ test('catalog has unique players and local portraits',()=>{
     assert.ok(fs.existsSync(path.join(__dirname,'public',p.image)),p.name+' portrait');
   }
 });
+
+test('Dhoni base price and official franchise logos',()=>{
+  assert.equal(require('./players.json').find(p=>p.id==='ms-dhoni').base,2);
+  for(const team of require('./teams.json')){
+    const svg=fs.readFileSync(path.join(__dirname,'public','logos',team.id+'.svg'),'utf8');
+    assert.match(svg,/<svg\b/);
+  }
+});
 async function call(route,body={},token) {
   const res=await fetch(base+'/api/'+route,{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body)});
   return {status:res.status,data:await res.json()};
