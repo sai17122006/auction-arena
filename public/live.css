@@ -82,11 +82,11 @@
 .quick-reactions{display:flex;gap:4px;flex-wrap:wrap;padding:5px 8px}
 .quick-reactions button{font-size:19px;padding:3px 7px;border:1px solid #34303a;border-radius:7px;background:#181a20}
 .quick-reactions button:hover{background:#30333c}
-.brand small:after{content:" · v2.9";color:#ff995f}
+.brand small:after{content:" · v2.10";color:#ff995f}
 .version-notice{display:flex;gap:12px;align-items:center;padding:12px 16px;margin-bottom:14px;border-color:#805037}
 .version-notice b,.live-room-id:after{color:#ff995f}
 .version-notice span{color:var(--muted);font-size:12px}
-.live-room-id:after{content:"v2.9";font-size:11px}
+.live-room-id:after{content:"v2.10";font-size:11px}
 .wish-card{position:relative;min-width:0}.wish-card .player-card{width:100%;height:100%}
 .wish-btn{color:#8793a3;border:1px solid #414957;background:#171d27;border-radius:8px;padding:4px 9px;font-size:19px;line-height:1.3}
 .wish-btn.wished{color:#ffd35d;border-color:#b48c32;background:#352c18}

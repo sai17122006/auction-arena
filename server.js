@@ -17,7 +17,7 @@ const persist = () => {
   fs.renameSync(saveFile+'.tmp',saveFile);
 };
 const money = n => Math.round(n*100)/100;
-const nextBid = n => money(n+(n<10?0.20:n<=20?0.25:0.50));
+const nextBid = n => money(n<10?Math.min(10,n+0.20):n+(n<=20?0.25:0.50));
 const overseasLimit = r => r.squadSize===15?6:8;
 const token = () => crypto.randomBytes(24).toString('hex');
 const code = () => crypto.randomBytes(4).toString('hex').slice(0,6).toUpperCase();
@@ -36,12 +36,12 @@ function buildAuctionSets() {
   });
   const used=new Set(marquee);
   const roles=['Batter','Wicketkeeper','All-rounder','Bowler'],labels=['BAT','WK','AR','BOWL'];
-  for(const status of ['Capped','Unverified','Uncapped']){
+  for(const status of ['Capped','Uncapped']){
     const groups=roles.map(role=>players.filter(p=>p.role===role&&!used.has(p.id)&&p.status===status)
       .sort((a,b)=>b.base-a.base||(b.stats?.Matches||0)-(a.stats?.Matches||0)||a.name.localeCompare(b.name)));
     for(let round=0;groups.some(g=>g.length);round++)groups.forEach((group,i)=>{
       if(!group.length)return;
-      const n=round+1,prefix=status==='Capped'?'C':status==='Uncapped'?'U':'V';
+      const n=round+1,prefix=status==='Capped'?'C':'U';
       sets.push({id:prefix+labels[i]+n,name:status+' '+roles[i]+' set '+n,role:roles[i],status,players:group.splice(0,12).map(p=>p.id)});
     });
   }
@@ -89,10 +89,11 @@ function publicState(r,t) {
     serverNow:Date.now(), ephemeralHost:!!process.env.RENDER&&!process.env.ARENA_DATA_FILE,
     code:r.code, name:r.name, visibility:r.visibility, mode:r.mode, squadSize:r.squadSize,
     purse:r.purse, overseasLimit:overseasLimit(r), bots:r.bots, phase:r.phase, host:me?.host||false, myTeam:me?.team||null,
-    members:r.members.map(({name,team,host,bot})=>({name,team,host,bot:!!bot})),
+    members:r.members.map(({name,team,host,bot,retentionConfirmed})=>({name,team,host,bot:!!bot,retentionConfirmed:!!retentionConfirmed})),
     squads:r.squads, balances:r.balances, current:r.current, bid:r.bid, deadline:r.deadline, paused:!!r.pausedRemaining, remaining:r.pausedRemaining||null,
     index:r.index, total:r.order?.length||0, log:r.log, standings:r.standings||[],
     selections:r.selections||{}, retained:me?r.squads[me.team]||[]:[],
+    retentionConfirmed:!!me?.retentionConfirmed,retentionPrices:me?r.retentionPrices?.[me.team]||{}:{},
     sets:r.sets||auctionSets, sales:r.sales||[], round:r.round||1,
     rtm:r.rtm||null, rules:{rtm:!!r.rules?.rtm,rtmCards:r.rules?.rtmCards||1,unsold:!!r.rules?.unsold,overseas:!!r.rules?.overseas},
     rtmRemaining:Object.fromEntries(r.members.map(m=>[m.team,Math.max(0,(r.rules?.rtmCards||1)-Number(r.rtmUsed?.[m.team]||0))])),
@@ -111,6 +112,42 @@ function addMember(r,name,team,host=false,bot=false) {
   if(r.members.some(m=>m.team===team)) fail('That franchise is already taken.');
   const m={name:String(name||'Guest').trim().slice(0,24)||'Guest',team,host,bot,token:token()};
   r.members.push(m); r.squads[team]=[]; r.balances[team]=r.purse; return m;
+}
+const cappedRetentionPrices=[18,14,11,18,14];
+function retentionQuote(ids){
+  let capped=0,uncapped=0,total=0;const prices={};
+  for(const id of ids){
+    const p=playerMap.get(id);
+    if(!p||!['Capped','Uncapped'].includes(p.status))fail('Invalid retention player.');
+    const price=p.status==='Capped'?cappedRetentionPrices[capped++]:4;
+    if(p.status==='Uncapped')uncapped++;
+    if(capped>5||uncapped>2)fail('Maximum five capped and two uncapped retentions.');
+    prices[id]=price;total+=price;
+  }
+  return {prices,total};
+}
+function setRetention(r,m,ids){
+  if(!Array.isArray(ids)||new Set(ids).size!==ids.length||ids.length>6||ids.length>r.squadSize)
+    fail('Select up to six unique players within squad size.');
+  if(ids.some(id=>playerMap.get(id)?.team!==m.team))fail('Only last season’s players for your team can be retained.');
+  if(ids.filter(overseas).length>overseasLimit(r))fail('Retention exceeds the overseas limit.');
+  const {prices,total}=retentionQuote(ids);
+  if(total>r.purse)fail('Retention exceeds your purse.');
+  r.retentionPrices ||= {};r.retentionPrices[m.team]=prices;
+  r.squads[m.team]=ids;r.balances[m.team]=money(r.purse-total);m.retentionConfirmed=true;
+}
+function botRetention(r,m){
+  const candidates=players.filter(p=>p.team===m.team).sort((a,b)=>
+    b.base-a.base||(b.stats?.Matches||0)-(a.stats?.Matches||0)||a.name.localeCompare(b.name));
+  const ids=[];let capped=0,uncapped=0,foreign=0;
+  for(const p of candidates){
+    if(ids.length>=6||ids.length>=r.squadSize)break;
+    if(p.status==='Capped'&&capped>=5||p.status==='Uncapped'&&uncapped>=2||
+       overseas(p.id)&&foreign>=overseasLimit(r))continue;
+    if(!['Capped','Uncapped'].includes(p.status))continue;
+    ids.push(p.id);if(p.status==='Capped')capped++;else uncapped++;if(overseas(p.id))foreign++;
+  }
+  setRetention(r,m,ids);
 }
 function log(r,text) {r.log.push({text,time:Date.now()});}
 function startPlayer(r) {
@@ -191,6 +228,11 @@ function canBid(r,team,amount) {
   if(overseas(r.current)&&r.squads[team].filter(overseas).length>=overseasLimit(r))return false;
   return slots>0 && amount<=money(r.balances[team]-Math.max(0,slots-1)*0.3);
 }
+function botRtmAction(r,q,bot,random=Math.random){
+  if(q.stage==='owner')return bot&&random()<.5?'use':'pass';
+  if(q.stage==='buyer')return bot&&random()<.4&&canBid(r,q.buyer,nextBid(q.amount))?'raise':'keep';
+  return bot&&canBid(r,q.team,q.final)&&random()<.65?'accept':'decline';
+}
 function bid(r,team,amount) {
   if(r.rtm) fail('Waiting for the RTM decision.');
   if(r.pausedRemaining) fail('The host has paused the auction.');
@@ -238,16 +280,15 @@ function finish(r) {
   r.standings=r.members.map(m=>({team:m.team,name:m.name,score:score(r,m.team)})).sort((a,b)=>b.score-a.score);
   r.phase='finished'; log(r,'Final standings published.');
 }
-setInterval(()=>{
-  for(const r of rooms.values()) {
+function tickRooms(activeRooms=rooms.values(),notify=publish){
+  for(const r of activeRooms) {
+   try {
     if(r.phase==='auction'&&r.rtm) {
       const q=r.rtm,actor=r.members.find(m=>m.team===(q.stage==='buyer'?q.buyer:q.team));
       if(Date.now()>=q.deadline||(actor?.bot&&Date.now()-q.opened>3000)) {
         const bot=!!actor?.bot&&Date.now()<q.deadline,raised=nextBid(q.amount);
-        const action=q.stage==='owner'?(bot&&Math.random()<.5?'use':'pass'):
-          q.stage==='buyer'?(bot&&Math.random()<.4&&canBid(r,q.buyer,raised)?'raise':'keep'):
-          (bot&&Math.random()<.65?'accept':'decline');
-        decideRtm(r,action,raised);publish(r);
+        const action=botRtmAction(r,q,bot);
+        decideRtm(r,action,raised);notify(r);
       }
       continue;
     }
@@ -263,9 +304,13 @@ setInterval(()=>{
         try{bid(r,candidates[Math.floor(Math.random()*candidates.length)].team,min);changed=true;}catch{}
       }
     }
-    if(changed) publish(r);
+    if(changed) notify(r);
+   } catch(err) {
+    console.error('Auction update failed for room '+r.code+':',err.message);
+   }
   }
-},1000).unref();
+}
+setInterval(tickRooms,1000).unref();
 function api(route,b,t,remoteAddress) {
   if(route==='/api/catalog') return {players,teams,sets:auctionSets};
   if(route==='/api/health') return {online:true,serverNow:Date.now()};
@@ -314,7 +359,7 @@ function api(route,b,t,remoteAddress) {
   if(route==='/api/team') {
     if(r.phase!=='lobby') fail('Team selection is closed.');
     if(!teamMap.has(b.team)||r.members.some(x=>x.team===b.team&&x!==m)) fail('Team unavailable.');
-    if(b.team!==m.team) {delete r.squads[m.team];delete r.balances[m.team];m.team=b.team;r.squads[m.team]=[];r.balances[m.team]=r.purse;}
+    if(b.team!==m.team) {delete r.squads[m.team];delete r.balances[m.team];if(r.retentionPrices)delete r.retentionPrices[m.team];m.team=b.team;m.retentionConfirmed=false;r.squads[m.team]=[];r.balances[m.team]=r.purse;}
   } else if(route==='/api/settings') {
     if(!m.host||r.phase!=='lobby')fail('Bot settings are available in the lobby only.',403);
     r.bots=!!b.bots;
@@ -327,26 +372,21 @@ function api(route,b,t,remoteAddress) {
     r.deadline=Date.now()+r.pausedRemaining;r.pausedRemaining=null;log(r,'Host resumed the auction.');
   } else if(route==='/api/retain') {
     if(r.phase!=='lobby'||r.mode!=='mini') fail('Retention is available in mini auction lobbies.');
-    const ids=Array.isArray(b.ids)?[...new Set(b.ids)]:[];
-    if(ids.length>r.squadSize||ids.some(id=>{
-      const p=playerMap.get(id);return !p||!(p.team===m.team||p.previousTeams?.includes(m.team))||
-        Object.entries(r.squads).some(([team,squad])=>team!==m.team&&squad.includes(id));
-    }))fail('Select available former franchise players within your squad size.');
-    const cost=money(ids.reduce((s,id)=>s+playerMap.get(id).base,0));
-    if(ids.filter(overseas).length>overseasLimit(r))fail('Retention exceeds the overseas limit.');
-    if(cost>r.purse)fail('Retention exceeds your purse.');
-    r.squads[m.team]=ids;r.balances[m.team]=money(r.purse-cost);
+    setRetention(r,m,b.ids);
   } else if(route==='/api/start') {
     if(!m.host||r.phase!=='lobby') fail('Host only.',403);
+    if(r.mode==='mini'&&r.members.some(x=>!x.bot&&!x.retentionConfirmed))
+      fail('Every manager must confirm retention or choose no retention.');
     if(r.bots) for(const team of teams) if(!r.members.some(x=>x.team===team.id)) addMember(r,team.id+' Bot',team.id,false,true);
+    if(r.mode==='mini')for(const bot of r.members.filter(x=>x.bot&&!x.retentionConfirmed))botRetention(r,bot);
     if(r.members.length<2) fail('Invite another member or enable bots.');
     r.phase='auction';r.index=0;
     const retainedIds=new Set(Object.values(r.squads).flat());
     r.sales=Object.entries(r.squads).flatMap(([team,ids])=>ids.map(id=>({
-      player:id,team,amount:playerMap.get(id)?.base??null,status:'retained'
+      player:id,team,amount:r.retentionPrices?.[team]?.[id]??playerMap.get(id)?.base??null,status:'retained'
     })));
-    r.sets=auctionSets;
-    r.order=r.sets.flatMap(s=>shuffle(s.players.filter(id=>!retainedIds.has(id))));
+    r.sets=auctionSets.map(s=>({...s,players:s.players.filter(id=>!retainedIds.has(id))})).filter(s=>s.players.length);
+    r.order=r.sets.flatMap(s=>shuffle(s.players));
     log(r,'Auction started');startPlayer(r);
   } else if(route==='/api/bid') {
     bid(r,m.team,Number(b.amount));
@@ -425,4 +465,4 @@ if(require.main===module) {
     }
   });
 }
-module.exports={server,rules:{nextBid,overseasLimit,canBid,auctionSets}};
+module.exports={server,rules:{nextBid,overseasLimit,canBid,auctionSets,retentionQuote,botRetention,setRetention,botRtmAction,tickRooms}};

@@ -46,10 +46,10 @@ For internet hosting, use your provider's HTTPS and persistent-volume configurat
 
 ## Auction rules
 
-- Mini auctions give each franchise ₹120 Cr. Managers can retain current or former franchise players up to the squad and overseas limits. The sum of their base prices is deducted from the purse. Mega auctions give ₹120 Cr, with a ₹150 Cr option for 25-player squads.
+- Mini auctions give each franchise ₹120 Cr. Managers may retain up to six players whose team field matches their franchise, with at most five capped and two uncapped. Capped players cost ₹18, ₹14, ₹11, ₹18 and ₹14 Cr in selection order. Uncapped players cost ₹4 Cr each. Every human must confirm a selection or no retention before the host starts. Bots retain their highest-rated eligible players.
 - The host chooses a squad limit of 15, 20 or 25. With bots disabled, only human-selected franchises participate. With bots enabled, the remaining franchises are filled by bots at the start.
-- Each lot opens at its base price with a 10-second timer. Each bid resets the timer. The next bid adds ₹0.20 Cr below ₹10 Cr, ₹0.25 Cr from ₹10 Cr through ₹20 Cr, and ₹0.50 Cr above ₹20 Cr. The server checks purse, squad capacity and a minimum reserve for remaining slots.
-- Capped sets run before unverified-status sets and uncapped sets. The server randomly calls players within each set. The three-dot button beside Bid opens current and upcoming sets.
+- Each lot opens at its base price with a 10-second timer. Each bid resets the timer. Below ₹10 Cr the next bid adds ₹0.20 Cr, capped at ₹10 Cr. From ₹10 through ₹20 Cr it adds ₹0.25 Cr, and above ₹20 Cr it adds ₹0.50 Cr. The server checks purse, squad capacity and a minimum reserve for remaining slots.
+- Capped sets run before uncapped sets. The server randomly calls players within each set. The three-dot button beside Bid opens current and upcoming sets.
 - The host can pause or resume bidding, close lots and end the auction. Bot settings are chosen in the lobby. The activity log records bids, sales and host actions.
 - Rooms can enable Right to Match and an unsold second round. The host chooses one or two RTM cards per franchise. The old team may request RTM, the buyer may keep or raise its offer, and the old team accepts or declines. Each stage lasts ten seconds. Only acceptance consumes a card.
 - The unsold round repeats unsold lots in random order. Overseas limits allow six players in a 15-player squad, eight in a 20- or 25-player squad, and four in the Playing XI.

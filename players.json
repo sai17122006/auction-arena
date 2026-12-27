@@ -446,7 +446,7 @@
       "Wickets": 0,
       "Economy": 0
     },
-    "status": "Unverified",
+    "status": "Capped",
     "previousTeams": [
       "KKR"
     ]
@@ -982,7 +982,7 @@
     "role": "All-rounder",
     "country": "India",
     "team": "PBKS",
-    "base": 1,
+    "base": 0.3,
     "image": "/assets/shashank-singh.webp",
     "stats": {
       "Matches": 31,
@@ -992,7 +992,7 @@
       "Wickets": 0,
       "Economy": 0
     },
-    "status": "Unverified",
+    "status": "Uncapped",
     "previousTeams": [
       "PBKS"
     ]
@@ -1400,7 +1400,7 @@
     "role": "Batter",
     "country": "India",
     "team": "LSG",
-    "base": 0.5,
+    "base": 0.3,
     "image": "/assets/ayush-badoni.webp",
     "stats": {
       "Matches": 40,
@@ -1410,7 +1410,7 @@
       "Wickets": 0,
       "Economy": 0
     },
-    "status": "Unverified",
+    "status": "Uncapped",
     "previousTeams": [
       "LSG"
     ]
@@ -1442,7 +1442,7 @@
     "role": "All-rounder",
     "country": "India",
     "team": "KKR",
-    "base": 0.5,
+    "base": 1,
     "image": "/assets/ramandeep-singh.webp",
     "stats": {
       "Matches": 24,
@@ -1452,7 +1452,7 @@
       "Wickets": 2,
       "Economy": 12
     },
-    "status": "Unverified",
+    "status": "Capped",
     "previousTeams": [
       "KKR"
     ]
@@ -1578,7 +1578,7 @@
     "role": "Wicketkeeper",
     "country": "India",
     "team": "PBKS",
-    "base": 0.5,
+    "base": 0.3,
     "image": "/assets/prabhsimran-singh.webp",
     "stats": {
       "Matches": 21,
@@ -1588,7 +1588,7 @@
       "Wickets": 0,
       "Economy": 0
     },
-    "status": "Unverified",
+    "status": "Uncapped",
     "previousTeams": [
       "PBKS"
     ]
@@ -1932,7 +1932,7 @@
     "role": "Batter",
     "country": "India",
     "team": "GT",
-    "base": 0.5,
+    "base": 0.3,
     "image": "/assets/shahrukh-khan.webp",
     "stats": {
       "Matches": 40,
@@ -1942,7 +1942,7 @@
       "Wickets": 0,
       "Economy": 0
     },
-    "status": "Unverified",
+    "status": "Uncapped",
     "previousTeams": [
       "GT"
     ]
@@ -2132,7 +2132,7 @@
     "role": "Bowler",
     "country": "India",
     "team": "LSG",
-    "base": 0.5,
+    "base": 0.3,
     "image": "/assets/mohsin-khan.webp",
     "stats": {
       "Matches": 11,
@@ -2142,7 +2142,7 @@
       "Wickets": 14,
       "Economy": 7.2
     },
-    "status": "Unverified",
+    "status": "Uncapped",
     "previousTeams": [
       "LSG"
     ]
@@ -2901,7 +2901,7 @@
     "role": "Bowler",
     "country": "India",
     "team": "GT",
-    "base": 0.5,
+    "base": 0.3,
     "image": "/assets/arshad-khan.webp",
     "stats": {
       "Matches": 5,
@@ -2911,7 +2911,7 @@
       "Wickets": 4,
       "Economy": 9
     },
-    "status": "Unverified",
+    "status": "Uncapped",
     "previousTeams": [
       "GT"
     ]
@@ -3071,7 +3071,7 @@
     "role": "All-rounder",
     "country": "India",
     "team": "GT",
-    "base": 0.5,
+    "base": 0.75,
     "image": "/assets/gurnoor-brar.webp",
     "stats": {
       "Matches": 8,
@@ -3081,7 +3081,7 @@
       "Wickets": 5,
       "Economy": 8.8
     },
-    "status": "Unverified",
+    "status": "Capped",
     "previousTeams": [
       "GT"
     ]
@@ -3536,7 +3536,7 @@
     "role": "Bowler",
     "country": "India",
     "team": "LSG",
-    "base": 0.5,
+    "base": 0.3,
     "image": "/assets/digvesh-rathi.webp",
     "stats": {
       "Matches": 8,
@@ -3546,7 +3546,7 @@
       "Wickets": 6,
       "Economy": 8
     },
-    "status": "Unverified",
+    "status": "Uncapped",
     "previousTeams": [
       "LSG"
     ]
@@ -3729,7 +3729,7 @@
     "role": "All-rounder",
     "country": "India",
     "team": "MI",
-    "base": 0.5,
+    "base": 0.3,
     "image": "/assets/raj-bawa.webp",
     "stats": {
       "Matches": 8,
@@ -3739,7 +3739,7 @@
       "Wickets": 3,
       "Economy": 10.2
     },
-    "status": "Unverified",
+    "status": "Uncapped",
     "previousTeams": [
       "MI"
     ]
@@ -4126,7 +4126,7 @@
     "role": "Bowler",
     "country": "India",
     "team": "RR",
-    "base": 0.5,
+    "base": 0.3,
     "image": "/assets/sandeep-sharma.webp",
     "stats": {
       "Matches": 104,
@@ -4136,7 +4136,7 @@
       "Wickets": 113,
       "Economy": 7.7
     },
-    "status": "Unverified",
+    "status": "Uncapped",
     "previousTeams": [
       "RR"
     ]
@@ -4351,7 +4351,7 @@
     "role": "All-rounder",
     "country": "South Africa",
     "team": "RR",
-    "base": 0.5,
+    "base": 1.25,
     "image": "/assets/lhuan-dre-pretorius.svg",
     "stats": {
       "Matches": null,
@@ -4361,7 +4361,7 @@
       "Wickets": null,
       "Economy": null
     },
-    "status": "Unverified",
+    "status": "Capped",
     "previousTeams": [
       "RR"
     ]
@@ -4593,7 +4593,7 @@
     "role": "All-rounder",
     "country": "Australia",
     "team": "PBKS",
-    "base": 0.5,
+    "base": 1.25,
     "image": "/assets/mitch-owen.svg",
     "stats": {
       "Matches": null,
@@ -4603,7 +4603,7 @@
       "Wickets": null,
       "Economy": null
     },
-    "status": "Unverified",
+    "status": "Capped",
     "previousTeams": [
       "PBKS"
     ]
@@ -4657,7 +4657,7 @@
     "role": "Batter",
     "country": "India",
     "team": "RR",
-    "base": 0.5,
+    "base": 0.3,
     "image": "/assets/yash-raj-punia.svg",
     "stats": {
       "Matches": null,
@@ -4667,7 +4667,7 @@
       "Wickets": null,
       "Economy": null
     },
-    "status": "Unverified",
+    "status": "Uncapped",
     "previousTeams": [
       "RR"
     ]
@@ -5105,7 +5105,7 @@
     "role": "Batter",
     "country": "India",
     "team": "PBKS",
-    "base": 0.5,
+    "base": 0.3,
     "image": "/assets/harnoor-singh.svg",
     "stats": {
       "Matches": 3,
@@ -5115,7 +5115,7 @@
       "Wickets": 0,
       "Economy": 0
     },
-    "status": "Unverified",
+    "status": "Uncapped",
     "previousTeams": [
       "PBKS"
     ]
@@ -5253,7 +5253,7 @@
     "role": "Bowler",
     "country": "India",
     "team": "MI",
-    "base": 0.5,
+    "base": 0.3,
     "image": "/assets/raghu-sharma.svg",
     "stats": {
       "Matches": null,
@@ -5263,7 +5263,7 @@
       "Wickets": null,
       "Economy": null
     },
-    "status": "Unverified",
+    "status": "Uncapped",
     "previousTeams": [
       "MI"
     ]
@@ -5424,7 +5424,7 @@
     "role": "All-rounder",
     "country": "India",
     "team": "RR",
-    "base": 0.5,
+    "base": 0.3,
     "image": "/assets/yudhvir-singh-charak.webp",
     "stats": {
       "Matches": 3,
@@ -5434,7 +5434,7 @@
       "Wickets": 1,
       "Economy": 9
     },
-    "status": "Unverified",
+    "status": "Uncapped",
     "previousTeams": [
       "RR"
     ]
@@ -10343,9 +10343,9 @@
     "name": "Unmukt Chand",
     "role": "Wicketkeeper",
     "country": "USA",
-    "status": "Unverified",
+    "status": "Uncapped",
     "team": "—",
-    "base": 0.5,
+    "base": 0.3,
     "image": "/assets/player-placeholder.svg",
     "stats": {
       "Matches": 21,
@@ -10484,9 +10484,9 @@
     "name": "Ali Khan",
     "role": "Bowler",
     "country": "USA",
-    "status": "Unverified",
+    "status": "Capped",
     "team": "—",
-    "base": 0.5,
+    "base": 0.75,
     "image": "/assets/player-placeholder.svg",
     "stats": {
       "Matches": 0,
@@ -11531,9 +11531,9 @@
     "name": "Brandon McMullen",
     "role": "All-rounder",
     "country": "Scotland",
-    "status": "Unverified",
+    "status": "Capped",
     "team": "—",
-    "base": 0.5,
+    "base": 1,
     "image": "/assets/player-placeholder.svg",
     "stats": {
       "Matches": 0,
@@ -13599,9 +13599,9 @@
     "name": "Saurabh Netravalkar",
     "role": "Bowler",
     "country": "USA",
-    "status": "Unverified",
+    "status": "Capped",
     "team": "—",
-    "base": 0.5,
+    "base": 0.75,
     "image": "/assets/player-placeholder.svg",
     "stats": {
       "Matches": 0,

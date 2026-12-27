@@ -1,8 +1,8 @@
 @echo off
 cd /d "%~dp0"
-title Auction Arena v2.9
+title Auction Arena v2.10
 if not defined PORT set "PORT=4173"
-echo Auction Arena v2.9 - RTM cards and quick reactions
+echo Auction Arena v2.10 - RTM cards and quick reactions
 if exist "%~dp0runtime\node.exe" (
   "%~dp0runtime\node.exe" server.js --open
   goto finished

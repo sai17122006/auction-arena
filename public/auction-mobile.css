@@ -9,8 +9,10 @@
 .rtm-panel label{display:grid;gap:4px;text-align:left;font-size:14px}
 .rtm-panel input{width:110px;min-height:44px}
 .rtm-panel button{min-height:44px;padding:8px 12px;border:1px solid #a86c39;border-radius:8px;background:#48301f;color:#fff}
+.live-log .log-event{display:grid;gap:4px;margin:8px;padding:10px 12px;border:1px solid #343c47;border-radius:9px;background:#151a21}
+.log-event time,.overseas-mark{color:#aebdd0;font-size:14px}
 @media(max-width:700px){
- .live-room{width:100%;max-width:100%;overflow-x:clip;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+ .live-room{width:100%;max-width:100%;overflow-x:clip;padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
  .live-header{display:flex;flex-wrap:nowrap;gap:6px;padding:8px 10px;min-height:58px}
  .live-room-id{display:grid;gap:1px;min-width:0;flex:1}
  .live-room-id:after,.live-online{display:none}
@@ -41,6 +43,17 @@
  .sets-trigger{width:44px;min-height:52px}
  .mobile-auction-tabs{display:flex;gap:6px;margin:8px 0 12px}
  .mobile-auction-tabs button{flex:1;min-width:0;min-height:44px;font-size:15px;padding:6px}
+ .live-room[data-mobile-tab=log] .live-squad,
+ .live-room[data-mobile-tab=log] .live-team-section,
+ .live-room[data-mobile-tab=log] .live-chat-section{display:none}
+ .live-room[data-mobile-tab=log] .live-right{display:flex}
+ .live-room[data-mobile-tab=log] .live-activity-section{display:block}
+ .live-log,.live-chat-log,.live-franchises{max-height:none;overflow:visible}
+ .live-log .log-event,.log-event time,.squad-warnings,.live-empty,.live-sound,
+ .live-role h3,.live-role h3 small,.live-squad-select,.live-stats small,
+ .live-squad-head small,.live-chat-log>div,.live-franchise small,
+ .live-purchased small,.live-right-title,.bid-feedback,.rtm-panel small{font-size:14px;letter-spacing:0}
+ .live-room[data-mobile-tab=log] .live-sound,.live-room[data-mobile-tab=teams] .live-sound{display:none}
  .live-squad,.live-right{min-width:0;border-radius:12px}
  .live-squad-head{padding:10px;gap:8px}
  .live-stats{display:flex;gap:5px;width:100%}

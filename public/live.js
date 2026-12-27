@@ -104,17 +104,17 @@ function checkLotEffects(previous,next){
 function liveSquadPanel(){
  const team=room.members.some(m=>m.team===liveSquadTeam)?liveSquadTeam:room.myTeam;
  const ids=room.squads[team]||[],sales=saleMap(),spent=room.purse-room.balances[team];
- const groups=['Wicketkeeper','Batter','All-rounder','Bowler'];
+ const groups=['Batter','Wicketkeeper','All-rounder','Bowler'];
  const overseas=ids.filter(id=>P(id)?.country!=='India').length;
  return '<section class="live-squad"><div class="live-squad-head"><div><small>FRANCHISE SQUAD</small><h2 style="color:'+T(team).color+'">'+esc(team)+' SQUAD</h2></div>'+
- '<div class="live-stats"><div><small>PLAYERS</small><b>'+ids.length+'/'+room.squadSize+'</b></div><div><small>OVERSEAS</small><b>'+overseas+'</b></div><div><small>SPENT</small><b>₹'+fmt(spent)+' Cr</b></div></div></div>'+
+ '<div class="live-stats"><div><small>PLAYERS</small><b>'+ids.length+'/'+room.squadSize+'</b></div><div><small>OVERSEAS</small><b>'+overseas+'/'+room.overseasLimit+'</b></div><div><small>PURSE LEFT</small><b>₹'+fmt(room.balances[team])+' Cr</b></div></div></div>'+
  '<label class="live-squad-select">View franchise <select id="live-squad-select">'+room.members.map(m=>'<option value="'+esc(m.team)+'" '+(m.team===team?'selected':'')+'>'+esc(m.team)+(m.team===room.myTeam?' · You':'')+'</option>').join('')+'</select></label>'+
  squadWarnings()+
  (ids.length?'<div class="live-role-grid">'+groups.map(role=>{
   const list=ids.filter(id=>P(id)?.role===role);if(!list.length)return '';
   return '<div class="live-role"><h3>'+esc(role)+' <small>'+list.length+'</small></h3>'+list.map(id=>{
    const p=P(id),s=sales.get(id),set=setForPlayer(id);
-   return '<button class="live-purchased" data-player="'+esc(id)+'"><img src="'+esc(p.image)+'" alt=""><span><b>'+esc(p.name)+'</b><small>'+esc(set?.id||'')+'</small></span><strong>'+(s?.amount!=null?'₹'+fmt(s.amount)+' Cr':'—')+'</strong></button>';
+   return '<button class="live-purchased" data-player="'+esc(id)+'"><img src="'+esc(p.image)+'" alt=""><span><b>'+esc(p.name)+'</b>'+(p.country!=='India'?'<small class="overseas-mark">Overseas · '+esc(p.country)+'</small>':'')+'</span><strong>'+(s?.amount!=null?'₹'+fmt(s.amount)+' Cr':'—')+'</strong></button>';
   }).join('')+'</div>';
  }).join('')+'</div>':'<p class="live-empty">No players purchased yet.</p>')+'</section>';
 }
@@ -139,9 +139,9 @@ function liveAuctionPage(){
  '<form id="bid-form" class="live-bid-form"><div class="live-purse"><small>'+esc(room.myTeam)+' purse</small><b>₹'+Number(myBalance).toFixed(2)+' Cr</b>'+(room.rules?.rtm?'<small>RTM cards left · '+(room.rtmRemaining?.[room.myTeam]||0)+'</small>':'')+'</div>'+
  '<div class="live-bid-controls"><button class="live-bid-button" '+(bidPending||room.paused||room.rtm||room.bid?.team===room.myTeam?'disabled':'')+'>'+ (bidPending?'Sending…':room.rtm?'RTM in progress':room.paused?'Paused':room.bid?.team===room.myTeam?'You lead':'Bid ₹'+Number(min).toFixed(2)+' Cr')+'</button><button type="button" class="sets-trigger" data-modal="sets-popup" aria-label="View player sets">⋮</button>'+
  '<input name="amount" type="hidden" value="'+min+'"></div></form>'+(bidFeedback?'<p class="bid-feedback" role="alert">'+esc(bidFeedback)+'</p>':'')+'</div>'+
- '<div class="mobile-auction-tabs">'+[['squad','Squad'],['teams','Teams'],['chat','Chat']].map(([id,label])=>'<button data-mobile-tab="'+id+'" class="'+(mobileAuctionTab===id?'active':'')+'">'+label+'</button>').join('')+'</div>'+liveSquadPanel()+'</main>'+
+ '<div class="mobile-auction-tabs">'+[['squad','Squad'],['teams','Teams'],['chat','Chat'],['log','Log']].map(([id,label])=>'<button data-mobile-tab="'+id+'" class="'+(mobileAuctionTab===id?'active':'')+'" aria-pressed="'+(mobileAuctionTab===id)+'">'+label+'</button>').join('')+'</div>'+liveSquadPanel()+'</main>'+
  '<aside class="live-right"><div class="live-team-section"><div class="live-right-title">FRANCHISES</div><div class="live-franchises">'+room.members.map(m=>'<button class="live-franchise" data-live-team="'+esc(m.team)+'">'+crest(T(m.team),28)+'<span><b>'+esc(m.team)+' '+esc(m.name)+'</b><small>'+((room.squads[m.team]||[]).length)+' players'+(m.team===room.myTeam?' · You':'')+'</small></span><strong>₹'+Number(room.balances[m.team]).toFixed(2)+' Cr</strong></button>').join('')+'</div></div>'+
- '<div class="live-activity-section"><div class="live-right-title">ACTIVITY LOG</div><div class="live-log">'+room.log.slice().reverse().map(l=>'<div data-key="'+esc(l.time+':'+l.text)+'"><span>'+esc(l.text)+'</span><small>'+new Date(l.time).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'</small></div>').join('')+'</div></div>'+
+ '<div class="live-activity-section"><div class="live-right-title">ACTIVITY LOG</div><div class="live-log">'+room.log.slice().reverse().map(l=>'<div class="log-event" data-key="'+esc(l.time+':'+l.text)+'"><span>'+esc(l.text)+'</span><time datetime="'+new Date(l.time).toISOString()+'">'+new Date(l.time).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'</time></div>').join('')+'</div></div>'+
  '<div class="live-chat-section"><div class="live-right-title">ROOM CHAT</div><div class="live-chat-log">'+(room.chat||[]).slice(-30).map(c=>'<div data-key="'+esc(c.time+':'+c.team)+'"><b>'+esc(c.team)+' · '+esc(c.name)+'</b><span>'+esc(c.text)+'</span></div>').join('')+'</div>'+
  '<div class="quick-reactions" aria-label="Quick reactions">'+['🔥','👏','😂','😮','💸','🏏'].map(r=>'<button type="button" data-reaction="'+r+'" aria-label="React '+r+'">'+r+'</button>').join('')+'</div>'+
  '<form id="chat-form" class="live-chat-form"><input name="text" maxlength="240" placeholder="Message friends…" required><button class="btn secondary">Send</button></form></div>'+

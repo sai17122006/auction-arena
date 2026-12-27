@@ -10,6 +10,8 @@ let base;
 
 test('bid increment boundaries and squad purse limits',()=>{
   assert.equal(rules.nextBid(9.8),10);
+  assert.equal(rules.nextBid(9.9),10);
+  assert.equal(rules.nextBid(9.95),10);
   assert.equal(rules.nextBid(10),10.25);
   assert.equal(rules.nextBid(10.25),10.5);
   assert.equal(rules.nextBid(20),20.25);
@@ -26,6 +28,36 @@ test('bid increment boundaries and squad purse limits',()=>{
   }
 });
 
+test('bot declines RTM when the final offer cannot be afforded',()=>{
+  const p=require('./players.json').find(p=>p.country==='India');
+  const r={squadSize:15,current:p.id,squads:{MI:[]},balances:{MI:10}};
+  const q={stage:'final',team:'MI',final:9};
+  assert.equal(rules.botRtmAction(r,q,true,()=>0),'decline');
+  r.balances.MI=120;
+  assert.equal(rules.botRtmAction(r,q,true,()=>0),'accept');
+  r.squads.MI=Array(15).fill(p.id);
+  assert.equal(rules.botRtmAction(r,q,true,()=>0),'decline');
+});
+
+test('an error in one room does not stop other auction ticks',t=>{
+  const errors=t.mock.method(console,'error',()=>{});
+  let visited=false;
+  rules.tickRooms([{code:'bad',get phase(){throw Error('bad room')}},
+    {get phase(){visited=true;return 'lobby'}}],()=>{});
+  assert.equal(errors.mock.callCount(),1);
+  assert.equal(visited,true);
+});
+
+test('retention prices follow capped selection order',()=>{
+  const p=require('./players.json'),c=p.filter(x=>x.team==='CSK'&&x.status==='Capped'),
+    u=p.filter(x=>x.team==='CSK'&&x.status==='Uncapped');
+  const quote=rules.retentionQuote([c[0].id,u[0].id,...c.slice(1,5).map(x=>x.id)]);
+  assert.deepEqual([c[0],u[0],...c.slice(1,5)].map(x=>quote.prices[x.id]),[18,4,14,11,18,14]);
+  assert.equal(quote.total,79);
+  assert.throws(()=>rules.retentionQuote(c.slice(0,6).map(x=>x.id)));
+  assert.throws(()=>rules.retentionQuote(u.slice(0,3).map(x=>x.id)));
+});
+
 test('pool has unique players and capped sets precede uncapped sets',()=>{
   const players=require('./players.json'),map=new Map(players.map(p=>[p.id,p]));
   assert.ok(players.length>=450);
@@ -33,6 +65,7 @@ test('pool has unique players and capped sets precede uncapped sets',()=>{
   assert.equal(new Set(players.map(p=>p.name.toLowerCase())).size,players.length);
   const ids=rules.auctionSets.flatMap(s=>s.players);
   assert.equal(new Set(ids).size,players.length);
+  assert.ok(players.every(p=>['Capped','Uncapped'].includes(p.status)));
   let uncapped=false;
   for(const id of ids){
     const p=map.get(id);if(p.status==='Uncapped')uncapped=true;
@@ -116,18 +149,42 @@ test('multiplayer auction lifecycle',async(ctx)=>{
     const mini=await call('create',{name:'Mini',playerName:'Host',team:'CSK',mode:'mini',purse:60,squadSize:20,visibility:'private',bots:true});
     assert.equal((await call('rooms')).data.length,0);
     const c=mini.data.room.code, t=mini.data.token;
-    const retained=catalog.players.find(p=>p.team==='CSK');
-    const retention=await call('retain',{code:c,ids:[retained.id]},t);
-    assert.equal(retention.data.balances.CSK,120-retained.base);
-    const former=catalog.players.filter(p=>p.team==='CSK'||p.previousTeams?.includes('CSK')).slice(0,5);
-    assert.equal(former.length,5);
-    const fullRetention=await call('retain',{code:c,ids:former.map(p=>p.id)},t);
+    assert.equal(mini.data.room.purse,120);
+    assert.equal((await call('start',{code:c},t)).status,400);
+    const capped=catalog.players.filter(p=>p.team==='CSK'&&p.status==='Capped'),
+      uncapped=catalog.players.filter(p=>p.team==='CSK'&&p.status==='Uncapped');
+    const foreignTeam=catalog.players.find(p=>p.team!=='CSK'&&p.previousTeams?.includes('CSK'));
+    assert.ok(foreignTeam);
+    assert.equal((await call('retain',{code:c,ids:[foreignTeam.id]},t)).status,400);
+    assert.equal((await call('retain',{code:c,ids:capped.slice(0,6).map(p=>p.id)},t)).status,400);
+    assert.equal((await call('retain',{code:c,ids:uncapped.slice(0,3).map(p=>p.id)},t)).status,400);
+    const selected=[...capped.slice(0,5),uncapped[0]];
+    const fullRetention=await call('retain',{code:c,ids:selected.map(p=>p.id)},t);
     assert.equal(fullRetention.status,200);
-    assert.equal(fullRetention.data.balances.CSK,Math.round((120-former.reduce((s,p)=>s+p.base,0))*100)/100);
-    assert.equal(fullRetention.data.squads.CSK.length,5);
+    assert.equal(fullRetention.data.balances.CSK,41);
+    assert.equal(fullRetention.data.squads.CSK.length,6);
+    assert.equal(fullRetention.data.retentionConfirmed,true);
     const bots=await call('start',{code:c},t);
     assert.equal(bots.data.members.length,10);
     assert.equal(bots.data.mode,'mini');
+    assert.equal(bots.data.total,catalog.players.length-bots.data.sales.filter(s=>s.status==='retained').length);
+    assert.ok(selected.every(p=>!bots.data.sets.some(s=>s.players.includes(p.id))));
+    assert.deepEqual(selected.map(p=>bots.data.sales.find(s=>s.player===p.id).amount),[18,14,11,18,14,4]);
+    assert.ok(!selected.some(p=>bots.data.current===p.id));
+    for(const m of bots.data.members.filter(m=>m.bot)){
+      assert.equal(m.retentionConfirmed,true);
+      const ids=bots.data.squads[m.team],sales=bots.data.sales.filter(s=>s.team===m.team&&s.status==='retained');
+      assert.equal(ids.length,sales.length);assert.ok(ids.length<=6);
+      assert.equal(bots.data.balances[m.team],120-sales.reduce((sum,s)=>sum+s.amount,0));
+      assert.ok(ids.every(id=>catalog.players.find(p=>p.id===id).team===m.team));
+    }
+    const waiting=await call('create',{mode:'mini',squadSize:15,team:'RCB'});
+    const wc=waiting.data.room.code,wt=waiting.data.token;
+    const joiner=await call('join',{code:wc,team:'MI'});
+    await call('retain',{code:wc,ids:[]},wt);
+    assert.equal((await call('start',{code:wc},wt)).status,400);
+    assert.equal((await call('retain',{code:wc,ids:[]},joiner.data.token)).status,200);
+    assert.equal((await call('start',{code:wc},wt)).data.phase,'auction');
     assert.equal((await call('settings',{code:c,bots:false},t)).status,403);
     const mega25=await call('create',{mode:'mega',squadSize:25,megaPurse:150});
     assert.equal(mega25.data.room.purse,150);

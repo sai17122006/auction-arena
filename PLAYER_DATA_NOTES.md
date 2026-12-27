@@ -1,28 +1,9 @@
 # Player data notes
 
-New records are from the [official 2025 IPL auction list](https://www.iplt20.com/cms/files/jot2qw8s50z1/6E2lO7kLr5D84oVOWK5ObY/528abc7f4c308e5454e22988a2081107/IPL_2025_Auction_List_Nov_19.pdf). Existing status was checked against that list and the [2026 list](https://www.iplt20.com/cms/files/jot2qw8s50z1/6I7aEzrceYYpeUVi2qZm3/ce1814c9d6d5b2a8e112f45202804884/TATA-IPL-2026-Auction-List-8.12.25.pdf). Capped status for established internationals includes retired players. Prices are simulation values. New records without photos use a placeholder. Only IPL appearances are available for new records; other statistics are unavailable.
+The player pool is based on the [IPL 2025 auction list](https://www.iplt20.com/cms/files/jot2qw8s50z1/6E2lO7kLr5D84oVOWK5ObY/528abc7f4c308e5454e22988a2081107/IPL_2025_Auction_List_Nov_19.pdf) and the [2026 auction list](https://www.iplt20.com/cms/files/jot2qw8s50z1/6I7aEzrceYYpeUVi2qZm3/ce1814c9d6d5b2a8e112f45202804884/TATA-IPL-2026-Auction-List-8.12.25.pdf).
 
-## Status or other details needing verification
+The previously unverified statuses have been assigned Capped or Uncapped using IPL lists and senior international records. IPL's [2025–27 regulations](https://www.iplt20.com/news/article/ipl-governing-council-announces-tata-ipl-player-regulations-2025-27) allow some previously capped Indian players to be classified as uncapped. Sandeep Sharma is treated as uncapped using the [2025 retained-player list](https://www.iplt20.com/cms/files/jot2qw8s50z1/7a6GEXbjtPPPsKin7AJNcm/8aa5d3365eb6f019ab8226f42713095e/IPL-2025-Retained-Players.pdf).
 
-- Rinku Singh
-- Shashank Singh
-- Ayush Badoni
-- Ramandeep Singh
-- Prabhsimran Singh
-- Shahrukh Khan
-- Mohsin Khan
-- Arshad Khan
-- Gurnoor Brar
-- Digvesh Rathi
-- Raj Bawa
-- Sandeep Sharma
-- Lhuan-dre Pretorius
-- Mitch Owen
-- Yash Raj Punia
-- Harnoor Singh
-- Raghu Sharma
-- Yudhvir Singh Charak
-- Unmukt Chand
-- Ali Khan
-- Brandon McMullen
-- Saurabh Netravalkar
+Capped classifications for newly resolved players include [Rinku Singh](https://www.icc-cricket.com/rankings/64727/rinku-singh), [Ramandeep Singh](https://www.icc-cricket.com/rankings/66953/ramandeep-singh), [Gurnoor Brar](https://www.iplt20.com/news/article/pbks-gt-complete-player-trade-involving-suryansh-shedge-and-gurnoor-brar), [Lhuan-dre Pretorius](https://www.icc-cricket.com/rankings/109249/lhuan-dre-pretorius), [Mitchell Owen](https://www.icc-cricket.com/rankings/81813/mitchell-owen), Ali Khan, Brandon McMullen and Saurabh Netravalkar. The latter three have played senior international cricket, as shown in [ICC match reports](https://www.icc-cricket.com/news/de-leede-inspires-netherlands-to-world-cup-qualification).
+
+Prices are simulation values. New records without photos use a placeholder. Only IPL appearances are available for some records; unavailable statistics are left blank.
