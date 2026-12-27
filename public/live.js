@@ -82,9 +82,6 @@ function checkLotEffects(previous,next){
  if(previous.current===next.current&&next.bid&&
   (previous.bid?.team!==next.bid.team||previous.bid?.amount!==next.bid.amount)){
   shortSound('bid');
-  if(previous.bid?.team===next.myTeam&&next.bid.team!==next.myTeam){
-   shortSound('outbid');if(navigator.vibrate)navigator.vibrate(100);toast('You were outbid.');
-  }
  }
  const old=new Set((previous.sales||[]).map(s=>s.player));
  const oldStatus=new Map((previous.sales||[]).map(s=>[s.player,s.status]));
@@ -127,19 +124,20 @@ function liveAuctionPage(){
  const sales=(room.sales||[]).filter(s=>s.status==='sold'||s.status==='retained').slice().reverse();
  const stats=p.stats||{},myBalance=room.balances[room.myTeam];
  const lotIndex=room.index+1;
- const rtm=room.rtm?'<div class="rtm-panel"><b>RTM · '+esc(room.rtm.team)+'</b><p>Match ₹'+fmt(room.rtm.amount)+' Cr to take this player.</p>'+
- (room.rtm.team===room.myTeam?'<div class="inline-actions"><button class="btn primary" data-rtm="yes">Use RTM</button><button class="btn secondary" data-rtm="no">Decline</button></div>':'<small>Waiting for franchise decision.</small>')+'</div>':'';
+ const q=room.rtm,actor=q&&(q.stage==='buyer'?q.buyer:q.team);
+ const rtm=q?'<div class="rtm-panel"><b>RTM · '+esc(q.team)+'</b><p>'+esc(q.stage==='owner'?'Deciding whether to use RTM':q.stage==='buyer'?'Buyer setting final offer':'Old team reviewing ₹'+fmt(q.final)+' Cr')+'</p>'+
+ (actor===room.myTeam?'<div class="inline-actions">'+(q.stage==='owner'?'<button data-rtm="use">Use RTM</button><button data-rtm="pass">Pass</button>':q.stage==='buyer'?'<button data-rtm="keep">Keep bid</button><label>Final offer (Cr)<input id="rtm-offer" type="number" min="'+q.amount+'" step=".01" value="'+nextBid(q.amount)+'"></label><button data-rtm="raise">Raise</button>':'<button data-rtm="accept">Accept</button><button data-rtm="decline">Decline</button>')+'</div>':'<small>Waiting for '+esc(actor)+'.</small>')+'</div>':'';
  return '<div class="live-room" data-mobile-tab="'+mobileAuctionTab+'"><div class="live-time-line"><div id="live-time-fill"></div></div>'+
  '<header class="live-header"><div class="live-room-id"><b>'+esc(room.code)+'</b><span>'+esc(set?.name||'Player set')+' · '+lotIndex+'/'+room.total+(room.round===2?' · Round 2':'')+'</span></div>'+
- '<div class="live-header-actions"><span class="live-online">'+room.members.filter(m=>!m.bot).length+' manager(s)</span><button class="text-btn" data-open-board="sets">Market</button><button class="live-menu-btn" data-modal="live-menu">Menu</button><span class="live-clock">'+icon('clock',20)+' <b id="timer">--</b></span></div></header>'+
+ '<div class="live-header-actions"><span class="live-online">'+room.members.filter(m=>!m.bot).length+' manager(s)</span><button class="live-menu-btn" data-modal="live-menu">Menu</button><span class="live-clock">'+icon('clock',20)+' <b id="timer">--</b></span></div></header>'+
  '<div class="live-grid"><aside class="live-player-panel"><div class="live-portrait"><img src="'+esc(p.image)+'" alt="'+esc(p.name)+'"></div><h1>'+esc(p.name)+'</h1>'+wishButton(p.id)+'<p class="live-role-label">'+esc(p.role)+' · '+(p.country==='India'?'INDIAN':'OVERSEAS')+'</p>'+
  '<div class="live-stat-box"><small>PLAYER RATING</small><b>HIDDEN</b></div>'+
- '<div class="live-stat-box"><small>IPL STATS</small><div class="live-stat-list">'+Object.entries(stats).map(([k,v])=>'<span>'+esc(k)+'</span><strong>'+fmt(v)+'</strong>').join('')+'</div></div>'+
+ '<div class="live-stat-box"><small>IPL STATS</small><div class="live-stat-list">'+(Object.entries(stats).filter(([,v])=>v!=null).map(([k,v])=>'<span>'+esc(k)+'</span><strong>'+fmt(v)+'</strong>').join('')||'<span>Unavailable</span>')+'</div></div>'+
  '<div class="live-stat-box"><small>BASE PRICE</small><b class="accent">₹'+Number(p.base).toFixed(2)+' Cr</b></div><div class="live-stat-box"><small>CATEGORY</small><b>'+esc(set?.name||p.role)+'</b></div></aside>'+
  '<main class="live-center"><div class="live-bid-area"><small>'+(room.bid?'CURRENT BID':'BASE PRICE')+'</small><div class="live-price">₹'+Number(room.bid?.amount||p.base).toFixed(2)+' Cr</div>'+
  '<p>'+(room.rtm?'RTM decision':room.paused?'Auction paused':room.bid?'Leading · '+esc(room.bid.team):'No bids yet')+'</p>'+rtm+
  '<form id="bid-form" class="live-bid-form"><div class="live-purse"><small>'+esc(room.myTeam)+' purse</small><b>₹'+Number(myBalance).toFixed(2)+' Cr</b>'+(room.rules?.rtm?'<small>RTM cards left · '+(room.rtmRemaining?.[room.myTeam]||0)+'</small>':'')+'</div>'+
- '<div class="live-bid-controls"><button class="live-bid-button" '+(bidPending||room.paused||room.rtm||room.bid?.team===room.myTeam?'disabled':'')+'>'+ (bidPending?'Sending…':room.rtm?'RTM in progress':room.paused?'Paused':room.bid?.team===room.myTeam?'You lead':'Bid ₹'+Number(min).toFixed(2)+' Cr')+'</button>'+
+ '<div class="live-bid-controls"><button class="live-bid-button" '+(bidPending||room.paused||room.rtm||room.bid?.team===room.myTeam?'disabled':'')+'>'+ (bidPending?'Sending…':room.rtm?'RTM in progress':room.paused?'Paused':room.bid?.team===room.myTeam?'You lead':'Bid ₹'+Number(min).toFixed(2)+' Cr')+'</button><button type="button" class="sets-trigger" data-modal="sets-popup" aria-label="View player sets">⋮</button>'+
  '<input name="amount" type="hidden" value="'+min+'"></div></form>'+(bidFeedback?'<p class="bid-feedback" role="alert">'+esc(bidFeedback)+'</p>':'')+'</div>'+
  '<div class="mobile-auction-tabs">'+[['squad','Squad'],['teams','Teams'],['chat','Chat']].map(([id,label])=>'<button data-mobile-tab="'+id+'" class="'+(mobileAuctionTab===id?'active':'')+'">'+label+'</button>').join('')+'</div>'+liveSquadPanel()+'</main>'+
  '<aside class="live-right"><div class="live-team-section"><div class="live-right-title">FRANCHISES</div><div class="live-franchises">'+room.members.map(m=>'<button class="live-franchise" data-live-team="'+esc(m.team)+'">'+crest(T(m.team),28)+'<span><b>'+esc(m.team)+' '+esc(m.name)+'</b><small>'+((room.squads[m.team]||[]).length)+' players'+(m.team===room.myTeam?' · You':'')+'</small></span><strong>₹'+Number(room.balances[m.team]).toFixed(2)+' Cr</strong></button>').join('')+'</div></div>'+
@@ -156,7 +154,7 @@ document.addEventListener('change',e=>{
 document.addEventListener('click',e=>{
  const tab=e.target.closest('button[data-mobile-tab]');if(tab){mobileAuctionTab=tab.dataset.mobileTab;render()}
  const b=e.target.closest('[data-live-team]');if(b){liveSquadTeam=b.dataset.liveTeam;mobileAuctionTab='squad';render()}
- const r=e.target.closest('[data-rtm]');if(r)roomAction('rtm',{take:r.dataset.rtm==='yes'}).catch(err=>toast(err.message));
+ const r=e.target.closest('[data-rtm]');if(r)roomAction('rtm',{action:r.dataset.rtm,amount:Number($('#rtm-offer')?.value)}).catch(err=>toast(err.message));
  const reaction=e.target.closest('[data-reaction]');
  if(reaction)roomAction('reaction',{reaction:reaction.dataset.reaction}).catch(err=>toast(err.message));
 });

@@ -17,7 +17,8 @@ const persist = () => {
   fs.renameSync(saveFile+'.tmp',saveFile);
 };
 const money = n => Math.round(n*100)/100;
-const nextBid = n => money(n+(n<=10?0.20:n<=20?0.25:0.50));
+const nextBid = n => money(n+(n<10?0.20:n<=20?0.25:0.50));
+const overseasLimit = r => r.squadSize===15?6:8;
 const token = () => crypto.randomBytes(24).toString('hex');
 const code = () => crypto.randomBytes(4).toString('hex').slice(0,6).toUpperCase();
 const playerMap = new Map(players.map(p=>[p.id,p]));
@@ -34,15 +35,14 @@ function buildAuctionSets() {
     id:'M'+(i/8+1),name:'Marquee players '+(i/8+1),role:'Marquee',players:marquee.slice(i,i+8)
   });
   const used=new Set(marquee);
-  const roles=['Batter','Wicketkeeper','All-rounder','Bowler'];
-  const groups=roles.map(role=>players.filter(p=>p.role===role&&!used.has(p.id))
-    .sort((a,b)=>(b.stats?.Matches||0)-(a.stats?.Matches||0)||b.base-a.base||a.name.localeCompare(b.name)));
-  const labels=['BAT','WK','AR','BOWL'];
-  for(let round=0;groups.some(g=>g.length);round++) {
-    groups.forEach((group,i)=>{
+  const roles=['Batter','Wicketkeeper','All-rounder','Bowler'],labels=['BAT','WK','AR','BOWL'];
+  for(const status of ['Capped','Unverified','Uncapped']){
+    const groups=roles.map(role=>players.filter(p=>p.role===role&&!used.has(p.id)&&p.status===status)
+      .sort((a,b)=>b.base-a.base||(b.stats?.Matches||0)-(a.stats?.Matches||0)||a.name.localeCompare(b.name)));
+    for(let round=0;groups.some(g=>g.length);round++)groups.forEach((group,i)=>{
       if(!group.length)return;
-      const n=round+1;
-      sets.push({id:labels[i]+n,name:roles[i]+' set '+n,role:roles[i],players:group.splice(0,12).map(p=>p.id)});
+      const n=round+1,prefix=status==='Capped'?'C':status==='Uncapped'?'U':'V';
+      sets.push({id:prefix+labels[i]+n,name:status+' '+roles[i]+' set '+n,role:roles[i],status,players:group.splice(0,12).map(p=>p.id)});
     });
   }
   return sets;
@@ -88,7 +88,7 @@ function publicState(r,t) {
   return {
     serverNow:Date.now(), ephemeralHost:!!process.env.RENDER&&!process.env.ARENA_DATA_FILE,
     code:r.code, name:r.name, visibility:r.visibility, mode:r.mode, squadSize:r.squadSize,
-    purse:r.purse, bots:r.bots, phase:r.phase, host:me?.host||false, myTeam:me?.team||null,
+    purse:r.purse, overseasLimit:overseasLimit(r), bots:r.bots, phase:r.phase, host:me?.host||false, myTeam:me?.team||null,
     members:r.members.map(({name,team,host,bot})=>({name,team,host,bot:!!bot})),
     squads:r.squads, balances:r.balances, current:r.current, bid:r.bid, deadline:r.deadline, paused:!!r.pausedRemaining, remaining:r.pausedRemaining||null,
     index:r.index, total:r.order?.length||0, log:r.log, standings:r.standings||[],
@@ -154,7 +154,7 @@ function settle(r) {
   const old=playerMap.get(r.current)?.team;
   const owner=r.members.find(m=>m.team===old);
   if(r.rules?.rtm&&r.bid&&owner&&old!==r.bid.team&&Number(r.rtmUsed?.[old]||0)<(r.rules.rtmCards||1)&&canBid(r,old,r.bid.amount)) {
-    r.rtm={team:old,amount:r.bid.amount,deadline:Date.now()+10000,opened:Date.now()};
+    r.rtm={team:old,buyer:r.bid.team,amount:r.bid.amount,stage:'owner',deadline:Date.now()+10000,opened:Date.now()};
     r.deadline=null;log(r,old+' may use RTM for '+playerMap.get(r.current).name+'.');return;
   }
   finalizeLot(r);
@@ -162,20 +162,33 @@ function settle(r) {
 function overseas(id){return playerMap.get(id)?.country!=='India'}
 function xiLimit(r,team) {
   const ids=r.squads[team];
-  return r.rules?.overseas?Math.min(11,ids.filter(id=>!overseas(id)).length+Math.min(4,ids.filter(overseas).length)):Math.min(11,ids.length);
+  return Math.min(11,ids.filter(id=>!overseas(id)).length+Math.min(4,ids.filter(overseas).length));
 }
-function decideRtm(r,take) {
-  if(!r.rtm)return;
-  const {team,amount}=r.rtm;
-  if(take&&canBid(r,team,amount)) {
-    r.rtmUsed ||= {};r.rtmUsed[team]=Number(r.rtmUsed[team]||0)+1;r.bid={team,amount};
-    log(r,team+' used RTM for '+playerMap.get(r.current).name+'.');
-  } else log(r,team+' declined RTM.');
-  finalizeLot(r);
+function decideRtm(r,action,offer) {
+  const q=r.rtm;if(!q)return;
+  const open=stage=>{q.stage=stage;q.opened=Date.now();q.deadline=q.opened+10000;};
+  if(q.stage==='owner'){
+    if(action==='use'){open('buyer');log(r,q.team+' requested RTM. '+q.buyer+' may set the final offer.');return;}
+    log(r,q.team+' passed on RTM.');finalizeLot(r);return;
+  }
+  if(q.stage==='buyer'){
+    const amount=action==='raise'?Number(offer):q.amount;
+    if(!Number.isFinite(amount)||money(amount)!==amount||amount<q.amount||!canBid(r,q.buyer,amount))fail('Final offer exceeds purse or squad limits.');
+    q.final=amount;r.bid={team:q.buyer,amount};open('final');
+    log(r,q.buyer+' set the final offer at ₹'+amount+' Cr.');return;
+  }
+  if(q.stage==='final'){
+    if(action==='accept'){
+      if(!canBid(r,q.team,q.final))fail('RTM exceeds purse or squad limits.');
+      r.rtmUsed ||= {};r.rtmUsed[q.team]=Number(r.rtmUsed[q.team]||0)+1;
+      r.bid={team:q.team,amount:q.final};log(r,q.team+' accepted RTM at ₹'+q.final+' Cr.');
+    }else log(r,q.team+' declined the final RTM offer.');
+    finalizeLot(r);
+  }
 }
 function canBid(r,team,amount) {
   const slots=r.squadSize-r.squads[team].length;
-  if(r.rules?.overseas&&overseas(r.current)&&r.squads[team].filter(overseas).length>=8)return false;
+  if(overseas(r.current)&&r.squads[team].filter(overseas).length>=overseasLimit(r))return false;
   return slots>0 && amount<=money(r.balances[team]-Math.max(0,slots-1)*0.3);
 }
 function bid(r,team,amount) {
@@ -228,9 +241,13 @@ function finish(r) {
 setInterval(()=>{
   for(const r of rooms.values()) {
     if(r.phase==='auction'&&r.rtm) {
-      const owner=r.members.find(m=>m.team===r.rtm.team);
-      if(Date.now()>=r.rtm.deadline||(owner?.bot&&Date.now()-r.rtm.opened>3000)) {
-        decideRtm(r,!!owner?.bot&&Math.random()<.5);publish(r);
+      const q=r.rtm,actor=r.members.find(m=>m.team===(q.stage==='buyer'?q.buyer:q.team));
+      if(Date.now()>=q.deadline||(actor?.bot&&Date.now()-q.opened>3000)) {
+        const bot=!!actor?.bot&&Date.now()<q.deadline,raised=nextBid(q.amount);
+        const action=q.stage==='owner'?(bot&&Math.random()<.5?'use':'pass'):
+          q.stage==='buyer'?(bot&&Math.random()<.4&&canBid(r,q.buyer,raised)?'raise':'keep'):
+          (bot&&Math.random()<.65?'accept':'decline');
+        decideRtm(r,action,raised);publish(r);
       }
       continue;
     }
@@ -256,9 +273,13 @@ function api(route,b,t,remoteAddress) {
   if(route==='/api/create') {
     if(!['mega','mini'].includes(b.mode)||![15,20,25].includes(Number(b.squadSize))) fail('Invalid auction settings.');
     let c; do{c=code()}while(rooms.has(c));
-    const purse=b.mode==='mega'?120:Number(b.purse);
-    if(!Number.isFinite(purse)||purse<20||purse>120) fail('Mini purse must be between 20 and 120 Cr.');
+    const size=Number(b.squadSize);
+    const megaPurse=Number(b.megaPurse??b.purse??120);
+    if(b.mode==='mega'&&size===25&&![120,150].includes(megaPurse))fail('Choose a 120 or 150 Cr mega purse.');
+    const purse=b.mode==='mega'?(size===25?megaPurse:120):120;
+    if(!Number.isFinite(purse)||purse<20||purse>(b.mode==='mega'&&size===25?150:120))fail('Invalid purse.');
     const r={code:c,name:String(b.name||'Auction room').trim().slice(0,40)||'Auction room',visibility:b.visibility==='public'?'public':'private',mode:b.mode,squadSize:Number(b.squadSize),purse,bots:!!b.bots,rules:{rtm:!!b.rtm,rtmCards:Number(b.rtmCards)===2?2:1,unsold:!!b.unsold,overseas:!!b.overseas},phase:'lobby',members:[],squads:{},balances:{},log:[],chat:[],clients:new Set()};
+    r.rules.overseas=true;
     const m=addMember(r,b.playerName,b.team||'RCB',true); rooms.set(c,r); log(r,m.name+' created the room');publish(r);
     return {token:m.token,room:publicState(r,m.token)};
   }
@@ -295,10 +316,7 @@ function api(route,b,t,remoteAddress) {
     if(!teamMap.has(b.team)||r.members.some(x=>x.team===b.team&&x!==m)) fail('Team unavailable.');
     if(b.team!==m.team) {delete r.squads[m.team];delete r.balances[m.team];m.team=b.team;r.squads[m.team]=[];r.balances[m.team]=r.purse;}
   } else if(route==='/api/settings') {
-    if(!m.host||!['lobby','auction'].includes(r.phase)) fail('Host only.',403);
-    if(r.phase==='auction'&&b.bots&&!r.bots) {
-      for(const team of teams) if(!r.members.some(x=>x.team===team.id)) addMember(r,team.id+' Bot',team.id,false,true);
-    }
+    if(!m.host||r.phase!=='lobby')fail('Bot settings are available in the lobby only.',403);
     r.bots=!!b.bots;
     log(r,'Host '+(r.bots?'enabled':'disabled')+' bot bidding.');
   } else if(route==='/api/pause') {
@@ -310,9 +328,13 @@ function api(route,b,t,remoteAddress) {
   } else if(route==='/api/retain') {
     if(r.phase!=='lobby'||r.mode!=='mini') fail('Retention is available in mini auction lobbies.');
     const ids=Array.isArray(b.ids)?[...new Set(b.ids)]:[];
-    if(ids.length>4||ids.some(id=>playerMap.get(id)?.team!==m.team)) fail('Select up to four players from your franchise.');
+    if(ids.length>r.squadSize||ids.some(id=>{
+      const p=playerMap.get(id);return !p||!(p.team===m.team||p.previousTeams?.includes(m.team))||
+        Object.entries(r.squads).some(([team,squad])=>team!==m.team&&squad.includes(id));
+    }))fail('Select available former franchise players within your squad size.');
     const cost=money(ids.reduce((s,id)=>s+playerMap.get(id).base,0));
-    if(cost>r.purse-(r.squadSize-ids.length)*0.3) fail('Retention exceeds your purse.');
+    if(ids.filter(overseas).length>overseasLimit(r))fail('Retention exceeds the overseas limit.');
+    if(cost>r.purse)fail('Retention exceeds your purse.');
     r.squads[m.team]=ids;r.balances[m.team]=money(r.purse-cost);
   } else if(route==='/api/start') {
     if(!m.host||r.phase!=='lobby') fail('Host only.',403);
@@ -329,21 +351,23 @@ function api(route,b,t,remoteAddress) {
   } else if(route==='/api/bid') {
     bid(r,m.team,Number(b.amount));
   } else if(route==='/api/rtm') {
-    if(!r.rtm||r.rtm.team!==m.team||Date.now()>=r.rtm.deadline)fail('RTM is unavailable.',403);
-    decideRtm(r,!!b.take);
+    const q=r.rtm,actions={owner:['use','pass'],buyer:['keep','raise'],final:['accept','decline']};
+    if(!q||Date.now()>=q.deadline||m.team!==(q.stage==='buyer'?q.buyer:q.team)||!actions[q.stage]?.includes(b.action))fail('This RTM decision is unavailable.',403);
+    decideRtm(r,b.action,b.amount);
   } else if(route==='/api/next') {
     if(!m.host||r.phase!=='auction') fail('Host only.',403);
     if(r.pausedRemaining||r.rtm) fail('Resume or resolve RTM first.');
     settle(r);
   } else if(route==='/api/end') {
     if(!m.host||r.phase!=='auction') fail('Host only.',403);
+    if(r.rtm)fail('Resolve the RTM decision first.');
     r.rtm=null;recordLot(r);
     r.phase='selection';r.current=null;r.bid=null;r.deadline=null;r.pausedRemaining=null;autoSelections(r);log(r,'Host closed the auction.');
   } else if(route==='/api/xi') {
     if(r.phase!=='selection') fail('Playing XI selection is closed.');
     const ids=Array.isArray(b.ids)?[...new Set(b.ids)]:[];
     if(ids.length!==xiLimit(r,m.team)||ids.some(id=>!r.squads[m.team].includes(id))) fail('Select the required number of squad players.');
-    if(r.rules?.overseas&&ids.filter(overseas).length>4)fail('Playing XI allows at most four overseas players.');
+    if(ids.filter(overseas).length>4)fail('Playing XI allows at most four overseas players.');
     r.selections[m.team]=ids;
     if(r.members.every(x=>r.selections[x.team])) finish(r);
   } else if(route==='/api/finish') {
@@ -401,4 +425,4 @@ if(require.main===module) {
     }
   });
 }
-module.exports={server};
+module.exports={server,rules:{nextBid,overseasLimit,canBid,auctionSets}};

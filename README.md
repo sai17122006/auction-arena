@@ -46,13 +46,13 @@ For internet hosting, use your provider's HTTPS and persistent-volume configurat
 
 ## Auction rules
 
-- Mega auctions give each franchise ₹120 Cr. Mini auctions use a host-selected purse and allow up to four retained players from the franchise at their base prices.
+- Mini auctions give each franchise ₹120 Cr. Managers can retain current or former franchise players up to the squad and overseas limits. The sum of their base prices is deducted from the purse. Mega auctions give ₹120 Cr, with a ₹150 Cr option for 25-player squads.
 - The host chooses a squad limit of 15, 20 or 25. With bots disabled, only human-selected franchises participate. With bots enabled, the remaining franchises are filled by bots at the start.
-- Each lot opens at its base price with a 10-second timer. Each bid resets the timer to 10 seconds. The next bid adds ₹0.20 Cr up to ₹10 Cr, ₹0.25 Cr above ₹10 Cr through ₹20 Cr, and ₹0.50 Cr above ₹20 Cr. The server checks purse, squad capacity and a minimum reserve for remaining slots.
-- Players are grouped into marquee, batter, wicketkeeper, all-rounder and bowler sets. The server randomly calls players within each set. The Auction board shows set membership alphabetically, team squads and recorded sale prices.
-- The live auction shows a countdown and progress bar. The host can pause or resume bidding, toggle bot bidding, close lots and end the auction. Enabling bots mid-auction fills vacant franchises. The activity log records bids, sales and host actions.
-- New rooms can enable Right to Match, an unsold second round and overseas limits. The host can choose one or two RTM cards per franchise. Each card matches another team's winning bid for a player listed with that franchise in the reference pool. The decision lasts ten seconds.
-- The unsold round repeats unsold lots in random order. Overseas limits allow up to eight overseas players per squad and four in the Playing XI.
+- Each lot opens at its base price with a 10-second timer. Each bid resets the timer. The next bid adds ₹0.20 Cr below ₹10 Cr, ₹0.25 Cr from ₹10 Cr through ₹20 Cr, and ₹0.50 Cr above ₹20 Cr. The server checks purse, squad capacity and a minimum reserve for remaining slots.
+- Capped sets run before unverified-status sets and uncapped sets. The server randomly calls players within each set. The three-dot button beside Bid opens current and upcoming sets.
+- The host can pause or resume bidding, close lots and end the auction. Bot settings are chosen in the lobby. The activity log records bids, sales and host actions.
+- Rooms can enable Right to Match and an unsold second round. The host chooses one or two RTM cards per franchise. The old team may request RTM, the buyer may keep or raise its offer, and the old team accepts or declines. Each stage lasts ten seconds. Only acceptance consumes a card.
+- The unsold round repeats unsold lots in random order. Overseas limits allow six players in a 15-player squad, eight in a 20- or 25-player squad, and four in the Playing XI.
 - Room chat is available in the live auction's right panel. Messages and one-tap reactions are shared with room members.
 - The host can close a lot or end the auction early. Unsold players are skipped. At the end, managers select up to 11 players from their squads. The host can publish standings with automatic selections for managers who have not submitted.
 - Standings combine player quality, based on base price and available batting or bowling statistics, with role-balance bonuses. The maximum score is 100. Equal scores share a rank.

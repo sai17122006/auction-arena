@@ -5,8 +5,40 @@ const path=require('node:path');
 const os=require('node:os');
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'auction-arena-test-'));
 process.env.ARENA_DATA_FILE=path.join(dir,'rooms.json');
-const {server}=require('./server');
+const {server,rules}=require('./server');
 let base;
+
+test('bid increment boundaries and squad purse limits',()=>{
+  assert.equal(rules.nextBid(9.8),10);
+  assert.equal(rules.nextBid(10),10.25);
+  assert.equal(rules.nextBid(10.25),10.5);
+  assert.equal(rules.nextBid(20),20.25);
+  assert.equal(rules.nextBid(20.25),20.75);
+  const players=require('./players.json'),foreign=players.filter(p=>p.country!=='India').map(p=>p.id);
+  for(const [size,limit] of [[15,6],[20,8],[25,8]]){
+    const r={squadSize:size,current:foreign[20],squads:{MI:foreign.slice(0,limit-1)},balances:{MI:150}};
+    assert.equal(rules.overseasLimit(r),limit);
+    assert.equal(rules.canBid(r,'MI',2),true);
+    r.squads.MI.push(foreign[limit-1]);
+    assert.equal(rules.canBid(r,'MI',2),false);
+    r.current=players.find(p=>p.country==='India').id;r.balances.MI=1;
+    assert.equal(rules.canBid(r,'MI',2),false);
+  }
+});
+
+test('pool has unique players and capped sets precede uncapped sets',()=>{
+  const players=require('./players.json'),map=new Map(players.map(p=>[p.id,p]));
+  assert.ok(players.length>=450);
+  assert.equal(map.size,players.length);
+  assert.equal(new Set(players.map(p=>p.name.toLowerCase())).size,players.length);
+  const ids=rules.auctionSets.flatMap(s=>s.players);
+  assert.equal(new Set(ids).size,players.length);
+  let uncapped=false;
+  for(const id of ids){
+    const p=map.get(id);if(p.status==='Uncapped')uncapped=true;
+    if(p.status==='Capped'){assert.equal(uncapped,false);assert.ok([.5,.75,1,1.25,1.5,2].includes(p.base))}
+  }
+});
 test('catalog has unique players and local portraits',()=>{
   const players=require('./players.json');
   assert.ok(players.length>=250);
@@ -86,10 +118,22 @@ test('multiplayer auction lifecycle',async(ctx)=>{
     const c=mini.data.room.code, t=mini.data.token;
     const retained=catalog.players.find(p=>p.team==='CSK');
     const retention=await call('retain',{code:c,ids:[retained.id]},t);
-    assert.equal(retention.data.balances.CSK,60-retained.base);
+    assert.equal(retention.data.balances.CSK,120-retained.base);
+    const former=catalog.players.filter(p=>p.team==='CSK'||p.previousTeams?.includes('CSK')).slice(0,5);
+    assert.equal(former.length,5);
+    const fullRetention=await call('retain',{code:c,ids:former.map(p=>p.id)},t);
+    assert.equal(fullRetention.status,200);
+    assert.equal(fullRetention.data.balances.CSK,Math.round((120-former.reduce((s,p)=>s+p.base,0))*100)/100);
+    assert.equal(fullRetention.data.squads.CSK.length,5);
     const bots=await call('start',{code:c},t);
     assert.equal(bots.data.members.length,10);
     assert.equal(bots.data.mode,'mini');
+    assert.equal((await call('settings',{code:c,bots:false},t)).status,403);
+    const mega25=await call('create',{mode:'mega',squadSize:25,megaPurse:150});
+    assert.equal(mega25.data.room.purse,150);
+    assert.equal(mega25.data.room.overseasLimit,8);
+    assert.equal((await call('create',{mode:'mega',squadSize:25,megaPurse:130})).status,400);
+    assert.equal((await call('create',{mode:'mega',squadSize:15})).data.room.overseasLimit,6);
     const chat=await call('chat',{code:c,text:'Ready to bid!'},t);
     assert.equal(chat.data.chat[0].text,'Ready to bid!');
     const pool=require('./players.json');
@@ -110,8 +154,17 @@ test('multiplayer auction lifecycle',async(ctx)=>{
     await call('bid',{code:rc,amount:current.base},bidderToken);
     state=(await call('next',{code:rc},rt)).data;
     assert.equal(state.rtm.team,current.team);
-    state=(await call('rtm',{code:rc,take:true},ownerToken)).data;
+    assert.equal((await call('rtm',{code:rc,action:'use'},bidderToken)).status,403);
+    state=(await call('rtm',{code:rc,action:'use'},ownerToken)).data;
+    assert.equal(state.rtm.stage,'buyer');
+    assert.equal((await call('rtm',{code:rc,action:'accept'},ownerToken)).status,403);
+    assert.equal((await call('rtm',{code:rc,action:'raise',amount:999},bidderToken)).status,400);
+    const finalPrice=Math.round((current.base+.2)*100)/100;
+    state=(await call('rtm',{code:rc,action:'raise',amount:finalPrice},bidderToken)).data;
+    assert.equal(state.rtm.stage,'final');
+    state=(await call('rtm',{code:rc,action:'accept'},ownerToken)).data;
     assert.equal(state.sales.find(s=>s.player===current.id).team,current.team);
+    assert.equal(state.sales.find(s=>s.player===current.id).amount,finalPrice);
     assert.equal(state.rtmRemaining[current.team],1);
     });
     const increments=await call('create',{name:'Bid steps',team:'RCB',mode:'mega',squadSize:15});
@@ -121,7 +174,7 @@ test('multiplayer auction lifecycle',async(ctx)=>{
     const initial=(await call('start',{code:ic},it)).data;
     let amount=pool.find(p=>p.id===initial.current).base;
     for(let i=0;amount<21;i++){
-      if(i)amount=Math.round((amount+(amount<=10?.2:amount<=20?.25:.5))*100)/100;
+      if(i)amount=Math.round((amount+(amount<10?.2:amount<=20?.25:.5))*100)/100;
       const result=await call('bid',{code:ic,amount},tokens[i%2]);
       assert.equal(result.status,200);
       assert.ok(result.data.deadline-Date.now()<=10000);
@@ -135,12 +188,12 @@ test('multiplayer auction lifecycle',async(ctx)=>{
         const p=pool.find(x=>x.id===s.current);
         if(p.country!=='India'){
           const result=await call('bid',{code,amount:p.base},host);
-          if(foreign<8){assert.equal(result.status,200);foreign++}
+          if(foreign<6){assert.equal(result.status,200);foreign++}
           else {assert.equal(result.status,400);capChecked=true}
         }
         s=(await call('next',{code},host)).data;
       }
-      assert.equal(foreign,8);assert.ok(capChecked);
+      assert.equal(foreign,6);assert.ok(capChecked);
       assert.equal(s.round,2);assert.equal(s.currentSet,'UNS');
       for(let i=0;i<pool.length&&pool.find(x=>x.id===s.current)?.country!=='India';i++)
         s=(await call('next',{code},host)).data;

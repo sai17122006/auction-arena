@@ -1,0 +1,58 @@
+.live-bid-controls{display:flex;align-items:stretch;gap:8px}
+.live-bid-controls .live-bid-button{flex:1;min-width:0}
+.sets-trigger{flex:none;width:48px;min-height:44px;border:1px solid #515b69;border-radius:10px;background:#1a2028;color:#fff;font-size:25px}
+.sets-popup-list{max-height:55vh;overflow:auto;overscroll-behavior:contain;margin:12px 0}
+.sets-popup-list details{border:1px solid #353d48;border-radius:9px;margin:7px 0}
+.sets-popup-list summary{cursor:pointer;padding:12px;min-height:44px;font-weight:700}
+.set-popup-player{display:flex;align-items:center;gap:10px;padding:6px 12px;font-size:14px}
+.set-popup-player img{width:34px;height:34px;object-fit:contain;border-radius:50%}
+.rtm-panel label{display:grid;gap:4px;text-align:left;font-size:14px}
+.rtm-panel input{width:110px;min-height:44px}
+.rtm-panel button{min-height:44px;padding:8px 12px;border:1px solid #a86c39;border-radius:8px;background:#48301f;color:#fff}
+@media(max-width:700px){
+ .live-room{width:100%;max-width:100%;overflow-x:clip;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+ .live-header{display:flex;flex-wrap:nowrap;gap:6px;padding:8px 10px;min-height:58px}
+ .live-room-id{display:grid;gap:1px;min-width:0;flex:1}
+ .live-room-id:after,.live-online{display:none}
+ .live-room-id>span{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .live-header-actions{display:flex;gap:8px;align-items:center;flex:none}
+ .live-menu-btn{min-height:44px;padding:0 10px;font-size:14px}
+ .live-clock{min-width:52px;font-size:20px;gap:3px}
+ .live-clock svg{width:16px;height:16px}
+ .live-grid{display:grid;grid-template-columns:minmax(0,1fr);min-width:0}
+ .live-player-panel{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr) 44px;grid-template-rows:auto auto;align-items:center;gap:2px 10px;padding:10px 12px}
+ .live-portrait{width:60px;height:60px;grid-column:1;grid-row:1 / 3}
+ .live-player-panel h1{grid-column:2;grid-row:1;margin:0;font-size:22px;line-height:1.12;overflow-wrap:anywhere}
+ .live-player-panel>.wish-btn{grid-column:3;grid-row:1 / 3;min-width:44px;min-height:44px;padding:0}
+ .live-role-label{grid-column:2;grid-row:2;font-size:14px;letter-spacing:0}
+ .live-stat-box{display:none}
+ .live-center{padding:0 10px 12px;min-width:0}
+ .live-bid-area{padding:12px 0 4px}
+ .live-bid-area>small{font-size:14px}
+ .live-price{font-size:clamp(34px,10vw,52px);line-height:1.15;white-space:normal;letter-spacing:-.04em}
+ .live-bid-area>p{font-size:16px;margin:4px 0 8px}
+ .live-bid-form{display:flex;justify-content:space-between;align-items:center;gap:8px;left:0;right:0;bottom:0;padding:8px 10px max(8px,env(safe-area-inset-bottom));width:100%;box-sizing:border-box}
+ .live-purse{flex:none;white-space:nowrap}
+ .live-purse small{font-size:14px;letter-spacing:0}
+ .live-purse small:last-child:not(:first-child){display:none}
+ .live-purse b{font-size:16px}
+ .live-bid-controls{flex:1;gap:5px;min-width:0}
+ .live-bid-button{min-height:52px;font-size:clamp(15px,4.2vw,20px);padding:5px;white-space:normal}
+ .sets-trigger{width:44px;min-height:52px}
+ .mobile-auction-tabs{display:flex;gap:6px;margin:8px 0 12px}
+ .mobile-auction-tabs button{flex:1;min-width:0;min-height:44px;font-size:15px;padding:6px}
+ .live-squad,.live-right{min-width:0;border-radius:12px}
+ .live-squad-head{padding:10px;gap:8px}
+ .live-stats{display:flex;gap:5px;width:100%}
+ .live-stats>div{min-width:0;flex:1;padding:6px 3px}
+ .live-stats small,.live-squad-head small,.live-role h3,.live-squad-select,.live-right-title,.live-franchise small,.live-purchased small,.live-chat-log>div,.live-log>div,.live-log small{font-size:14px;letter-spacing:0}
+ .live-stats b,.live-purchased b,.live-purchased strong,.live-franchise b,.live-franchise strong{font-size:15px}
+ .live-role-grid{padding:0 8px 8px;grid-template-columns:minmax(0,1fr)}
+ .live-purchased,.live-franchise,.live-chat-form button,.quick-reactions button,.live-squad-select select,.live-sound{min-height:44px}
+ .live-chat-form input{min-height:44px;font-size:16px}
+ .live-right{border:1px solid #352824}
+ .live-franchise{flex-wrap:wrap}
+ .live-ticker{display:none}
+ .rtm-panel{padding:8px;margin:4px 0}
+ .rtm-panel .inline-actions{gap:6px;flex-wrap:wrap}
+}

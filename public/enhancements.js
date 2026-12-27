@@ -57,8 +57,7 @@ function shortSound(kind){
   g.gain.exponentialRampToValueAtTime(.001,t+start+duration);o.connect(g).connect(ctx.destination);
   o.start(t+start);o.stop(t+start+duration+.01);
  }
- if(kind==='outbid'){beep(280,0,.11,.12);beep(240,.15,.14,.12)}
- else if(kind==='tick')beep(720,0,.035,.035);
+ if(kind==='tick')beep(720,0,.035,.035);
  else beep(1050,0,.055,.07);
 }
 function updateCountdownSound(seconds){
@@ -90,7 +89,7 @@ function squadWarnings(){
  const ids=room.squads[room.myTeam]||[],foreign=ids.filter(id=>P(id)?.country!=='India').length;
  const warnings=[];
  if(!ids.some(id=>P(id)?.role==='Wicketkeeper'))warnings.push('Your squad has no wicketkeeper.');
- if(room.rules?.overseas&&foreign>=6)warnings.push('Overseas squad slots: '+foreign+'/8 used.');
+ if(foreign>=room.overseasLimit-2)warnings.push('Overseas squad slots: '+foreign+'/'+room.overseasLimit+' used.');
  return warnings.length?'<div class="squad-warnings">'+warnings.map(w=>'<p>⚠ '+esc(w)+'</p>').join('')+'</div>':'';
 }
 function reconnectNotice(show){
