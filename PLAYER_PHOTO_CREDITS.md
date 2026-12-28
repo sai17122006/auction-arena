@@ -1,0 +1,364 @@
+# Player photo credits
+
+New portraits are from Wikimedia Commons. Each entry links to the file page and its license. Wikimedia thumbnails are used without additional edits. CC BY-SA images remain under their respective licenses.
+
+## Licensed portraits
+
+- **Akash Deep** — JaumeBG, [file](https://commons.wikimedia.org/wiki/File:Akash_Deep.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- **Alex Carey** — WikiWanderer261, [file](https://commons.wikimedia.org/wiki/File:Alex_Carey_wicket-keeping_Ashes_2021_(cropped_2).jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- **Andrew Tye** — www.davidmolloyphotography.com from Sydney, Australia, [file](https://commons.wikimedia.org/wiki/File:2018.02.03.20.38.56-AUSvNZL_T20_NZL_innings,_SCG-0001_(38618205890)_(Tye_cropped).jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0).
+- **Anmolpreet Singh** — Dee03, [file](https://commons.wikimedia.org/wiki/File:Anmolpreet_Singh_2.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- **Ashton Turner** — NAPARAZZI, [file](https://commons.wikimedia.org/wiki/File:ASHTON_TURNER_(15520068750).jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0).
+- **Baba Aparajith** — Dee03, [file](https://commons.wikimedia.org/wiki/File:Baba_Aparajith.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- **Daniel Sams** — Neb, [file](https://commons.wikimedia.org/wiki/File:Daniel_Sams_Batting.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- **Gerald Coetzee** — EGilham, [file](https://commons.wikimedia.org/wiki/File:RSA_vs_AUS_Day_2_-_Gerald_Coetzee.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- **Harry Brook** — Dave Morton, [file](https://commons.wikimedia.org/wiki/File:Harry_Brook_County_cricket_cropped.jpg), [Public domain](https://creativecommons.org/publicdomain/mark/1.0/).
+- **Jason Behrendorff** — CRICKETNEXT, [file](https://commons.wikimedia.org/wiki/File:Jason_behrendorff.jpg), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0).
+- **Josh Inglis** — EGilham, [file](https://commons.wikimedia.org/wiki/File:RSA_vs_AUS_Day_3-Josh_Inglis_04.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- **Karn Sharma** — NAPARAZZI, [file](https://commons.wikimedia.org/wiki/File:Karn_Sharma_2015.jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0).
+- **Karun Nair** — User:Vishu@2008, [file](https://commons.wikimedia.org/wiki/File:Karun_nair_With_Rashid_Zirak.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- **Keshav Maharaj** — Dave Morton, [file](https://commons.wikimedia.org/wiki/File:New_face_6-_Keshav_Maharaj.jpg), [Public domain](https://creativecommons.org/publicdomain/mark/1.0/).
+- **Mujeeb Ur Rahman** — Afghanistan Cricket Board, [file](https://commons.wikimedia.org/wiki/File:Mujeeb_Ur_Rahman_celebrating.jpg), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0).
+- **Murugan Ashwin** — Dee03, [file](https://commons.wikimedia.org/wiki/File:M_Ashwin.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- **Piyush Chawla** — Dee03, [file](https://commons.wikimedia.org/wiki/File:Piyush_Chawla_2019.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- **Reece Topley** — Kyle Andrews, [file](https://commons.wikimedia.org/wiki/File:Reece_Topley_(cropped).png), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- **Richard Gleeson** — Charltonkyle, [file](https://commons.wikimedia.org/wiki/File:Richard_Gleeson.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- **Sachin Baby** — Adityadnair15, [file](https://commons.wikimedia.org/wiki/File:Sachin_baby.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- **Sanvir Singh** — Dee03, [file](https://commons.wikimedia.org/wiki/File:Sanvir_Singh.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- **Shai Hope** — CRICKETNEXT, [file](https://commons.wikimedia.org/wiki/File:Shai_Hope.jpg), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0).
+- **Shakib Al Hasan** — Nurunnaby Chowdhury (Hasive), [file](https://commons.wikimedia.org/wiki/File:Shakib_Al_Hasan_(4)_(cropped).jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- **Sikandar Raza** — Storm machine, [file](https://commons.wikimedia.org/wiki/File:Sikandar_Raza_2022.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- **Sumit Kumar** — Wesleyworks05, [file](https://commons.wikimedia.org/wiki/File:Sumit_kumar3.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- **Suryansh Shedge** — Unknown author Unknown author, [file](https://commons.wikimedia.org/wiki/File:Suryansh_Shedge.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0).
+- **Suyash Prabhudessai** — Saaksha TV, [file](https://commons.wikimedia.org/wiki/File:Suyash_Prabhudessai.jpg), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0).
+- **Suyash Sharma** — Kolkata Knight Riders, [file](https://commons.wikimedia.org/wiki/File:Suyash_Sharma.png), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0).
+- **Travis Head** — EGilham, [file](https://commons.wikimedia.org/wiki/File:RSA_vs_AUS_Day_3-Travis_Head-1.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0).
+- **Umesh Yadav** — Dee03, [file](https://commons.wikimedia.org/wiki/File:Umesh_Yadav.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
+- **Unmukt Chand** — Dee03, [file](https://commons.wikimedia.org/wiki/File:Unmukt_Chand.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
+- **Vijay Shankar** — Dee03, [file](https://commons.wikimedia.org/wiki/File:Vijay_Shankar_4.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- **Wayne Parnell** — NAPARAZZI, [file](https://commons.wikimedia.org/wiki/File:WAYNE_PARNELL_(15520474620).jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0).
+
+## Placeholder players (172)
+
+- Abdul Bazith
+- Abdul Samad
+- Abhijeet Tomar
+- Abhinav Manohar
+- Adam Milne
+- Adam Zampa
+- Adil Rashid
+- Ajay Ahlawat
+- Akash Madhwal
+- Akash Parkar
+- Akash Singh
+- Akash Vashisht
+- Alzarri Joseph
+- Angkrish Raghuvanshi
+- Aniket Verma
+- Ankit Singh Rajpoot
+- Anukul Roy
+- Arjun Azad
+- Arshad Khan
+- Ashutosh Sharma
+- Ashwani Kumar
+- Atharva Taide
+- Atit Sheth
+- Ayush Mhatre
+- Ayush Vartak
+- B.R Sharath
+- Baba Indrajith
+- Basil Thampi
+- Ben Howell
+- Bhanuka Rajapaksa
+- Bharat Sharma
+- Chetan Sakariya
+- Chris Green
+- Chris Jordan
+- Darshan Nalkande
+- Daryl Mitchell
+- Dasun Shanaka
+- Deepak Hooda
+- Dewald Brevis
+- Dhruv Kaushik
+- Digvijay Deshmukh
+- Donovan Ferreira
+- Duan Jansen
+- Dwaine Pretorius
+- Emanjot Chahal
+- Eshan Malinga
+- Evin Lewis
+- Fazalhaq Farooqi
+- Gaurav Gambhir
+- Girinath Reddy
+- Gulbadin Naib
+- Gurnoor Singh Brar
+- Hardik Raj
+- Harsh Tyagi
+- Hemanth Kumar
+- Himanshu Sharma
+- Hritik Shokeen
+- Ishan Porel
+- Jagadeesha Suchith
+- Jake Fraser-Mcgurk
+- Jalaj Saxena
+- Jayant Yadav
+- Jhye Richardson
+- Jimmy Neesham
+- Jonny Bairstow
+- Jonty Sidhu
+- Josh Little
+- Josh Philippe
+- Junior Dala
+- K.C Cariappa
+- K.M Asif
+- K.S Bharat
+- Kamal Tripathi
+- Kamlesh Nagarkoti
+- Karim Janat
+- Kartik Sharma
+- Keemo Paul
+- Krishnappa Gowtham
+- Kuldeep Sen
+- Kuldip Yadav
+- Kulwant Khejroliya
+- Kumar Kartikeya Singh
+- Kunal Rathore
+- Kusal Mendis
+- Kusal Perera
+- Kyle Mayers
+- Lalit Yadav
+- Litton Das
+- Lizaad Williams
+- Maheesh Theekshana
+- Mahipal Lomror
+- Manan Vohra
+- Mayank Agarwal
+- Mayank Dagar
+- Mayank Markande
+- Michael Bracewell
+- Michael Neser
+- Moeen Ali
+- Mohammad Nabi
+- Mohd. Arshad Khan
+- Mohit Rathee
+- Mohit Sharma
+- Mukesh Kumar
+- Mukul Choudhary
+- Naman Dhir
+- Nandre Burger
+- Narayan Jagadeesan
+- Navdeep Saini
+- Naveen Ul Haq
+- Nehal Wadhera
+- Obed McCoy
+- Odean Smith
+- Pathum Nissanka
+- Prayas Ray Barman
+- Prerak Mankad
+- Prince Yadav
+- Priyam Garg
+- Priyansh Arya
+- Raghav Goyal
+- Rahmanullah Gurbaz
+- Raj Angad Bawa
+- Rajvardhan Hangargekar
+- Ramandeep Singh
+- Rassie Van Der Dussen
+- Ravichandran Ashwin
+- Ricky Bhui
+- Rilee Rossouw
+- Riley Meredith
+- Ripal Patel
+- Rishi Dhawan
+- Rovman Powell
+- Ryan Rickelton
+- S. Midhun
+- Sakib Hussain
+- Sam Billings
+- Sameer Rizvi
+- Sandeep Warrier
+- Sanjay Yadav
+- Sarfaraz Khan
+- Saurav Chauhan
+- Sean Abbott
+- Shahrukh Khan
+- Shamar Joseph
+- Shams Mulani
+- Shashank Singh
+- Sherfane Rutherford
+- Shivam Mavi
+- Shivam Singh
+- Shubham Dubey
+- Siddharth Kaul
+- Simarjeet Singh
+- Spencer Johnson
+- Steve Smith
+- Tabraiz Shamsi
+- Tanush Kotian
+- Tim Southee
+- Tom Curran
+- Tom Kohler-Cadmore
+- Tymal Mills
+- Urvil Patel
+- Vaibhav Suryavanshi
+- Vidwath Kaverappa
+- Vijayakanth Viyaskanth
+- Vipraj Nigam
+- Virat Singh
+- Vivrant Sharma
+- Wiaan Mulder
+- Xavier Bartlett
+- Yash Dhull
+- Yash Thakur
+- Yudhvir Charak
+- Zeeshan Ansari
+
+## Existing images with unverified reuse rights (145)
+
+These images were already present in v2.11. Their reuse rights were not established in this update. Verify permission before publishing or replace them with licensed images.
+
+- Andre Russell
+- David Warner
+- Virat Kohli
+- Sunil Narine
+- Jasprit Bumrah
+- Jos Buttler
+- KL Rahul
+- Rohit Sharma
+- MS Dhoni
+- Shubman Gill
+- Suryakumar Yadav
+- Abhishek Sharma
+- Heinrich Klaasen
+- Rishabh Pant
+- Nicholas Pooran
+- Sai Sudharsan
+- Sanju Samson
+- Glenn Maxwell
+- Rashid Khan
+- Ravindra Jadeja
+- Shreyas Iyer
+- Yashasvi Jaiswal
+- Faf Du Plessis
+- Hardik Pandya
+- Bhuvneshwar Kumar
+- Ruturaj Gaikwad
+- Ishan Kishan
+- Phil Salt
+- Yuzvendra Chahal
+- Rajat Patidar
+- Axar Patel
+- David Miller
+- Mohammed Shami
+- Tim David
+- Trent Boult
+- Finn Allen
+- Kagiso Rabada
+- Quinton de Kock
+- Tilak Varma
+- Ajinkya Rahane
+- Marcus Stoinis
+- Nitish Rana
+- Harshal Patel
+- Mitchell Marsh
+- Mohammed Siraj
+- Shivam Dube
+- Kane Williamson
+- Kuldeep Yadav
+- Prithvi Shaw
+- Rinku Singh
+- Arshdeep Singh
+- Devon Conway
+- Dhruv Jurel
+- Manish Pandey
+- Rahul Tripathi
+- Riyan Parag
+- Shimron Hetmyer
+- Venkatesh Iyer
+- Cameron Green
+- Cooper Connolly
+- Devdutt Padikkal
+- Krunal Pandya
+- Liam Livingstone
+- Mitchell Starc
+- Tristan Stubbs
+- Aiden Markram
+- Jitesh Sharma
+- Pat Cummins
+- Jaydev Unadkat
+- Jofra Archer
+- Josh Hazlewood
+- Shardul Thakur
+- Will Jacks
+- Deepak Chahar
+- Khaleel Ahmed
+- Prasidh Krishna
+- Rahul Tewatia
+- Romario Shepherd
+- Avesh Khan
+- Ishant Sharma
+- Jason Holder
+- Lungi Ngidi
+- Matheesha Pathirana
+- Nitish Kumar Reddy
+- Noor Ahmad
+- Anrich Nortje
+- Mustafizur Rahman
+- Rahul Chahar
+- Ravi Bishnoi
+- Sam Curran
+- Wanindu Hasaranga
+- Jamie Overton
+- Rachin Ravindra
+- T Natarajan
+- Washington Sundar
+- Varun Chakaravarthy
+- Harshit Rana
+- Lockie Ferguson
+- Allah Ghazanfar
+- Mitchell Santner
+- Nathan Ellis
+- Tushar Deshpande
+- Umran Malik
+- Azmatullah Omarzai
+- Marco Jansen
+- Yash Dayal
+- Akeal Hosein
+- Mitchell Owen
+- Nuwan Thushara
+- Shahbaz Ahmed
+- Brydon Carse
+- Kyle Jamieson
+- Mayank Yadav
+- Glenn Phillips
+- Dushmantha Chameera
+- Kwena Maphaka
+- Lhuan-dre Pretorius
+- Matt Henry
+- Prabhsimran Singh
+- Sandeep Sharma
+- Auqib Dar
+- Ayush Badoni
+- Mohsin Khan
+- Shreyas Gopal
+- Salil Arora
+- Anshul Kamboj
+- Corbin Bosch
+- Vaibhav Arora
+- Harpreet Brar
+- Rasikh Dar
+- Harsh Dubey
+- Kartik Tyagi
+- Mukesh Choudhary
+- Prashant Solanki
+- M Siddharth
+- Sahil Parakh
+- Vyshak Vijaykumar
+- Anuj Rawat
+- Aman Khan
+- Shivang Kumar
+- Swapnil Singh
+- Atharva Ankolekar
+- Jack Edwards
+- Sarthak Ranjan
+- Brijesh Sharma

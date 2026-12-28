@@ -83,6 +83,22 @@ test('pool has unique players and capped sets precede uncapped sets',()=>{
     if(p.status==='Capped'){assert.equal(uncapped,false);assert.ok([.5,.75,1,1.25,1.5,2].includes(p.base))}
   }
 });
+test('player ratings use linked IPL records and preserve important IPL players',()=>{
+  const pool=require('./players.json'),byId=new Map(pool.map(p=>[p.id,p]));
+  assert.equal(pool.length,350);
+  for(const id of ['vaibhav-suryavanshi','priyansh-arya','dewald-brevis','ryan-rickelton','ayush-mhatre'])
+    assert.ok(byId.has(id),id);
+  for(const p of pool){
+    if(p.iplStatsSource)assert.match(p.iplStatsSource,/^https:\/\/www\.iplt20\.com\/players\/[a-f0-9-]+\/[^/]+\/stats$/);
+    else assert.ok(p.ratingMissing.length,p.name+' must flag missing official data');
+  }
+  const vaibhav=byId.get('vaibhav-suryavanshi');
+  assert.equal(vaibhav.stats.Matches,23);assert.equal(vaibhav.stats.Runs,1028);
+  assert.ok(byId.get('travis-head').rating>=85);
+  assert.ok(byId.get('heinrich-klaasen').rating>=90);
+  assert.equal(byId.get('travis-head').stats.Runs,1556);
+  assert.equal(byId.get('heinrich-klaasen').stats.Runs,2104);
+});
 test('catalog has unique players and local portraits',()=>{
   const players=require('./players.json');
   assert.ok(players.length>=250);
@@ -90,6 +106,17 @@ test('catalog has unique players and local portraits',()=>{
   for(const p of players) {
     assert.ok(['Batter','Bowler','All-rounder','Wicketkeeper'].includes(p.role),p.name+' role');
     assert.ok(fs.existsSync(path.join(__dirname,'public',p.image)),p.name+' portrait');
+  }
+});
+test('new player portraits include reusable licenses and source attribution',()=>{
+  const players=require('./players.json'),licensed=players.filter(p=>p.photoCredit);
+  assert.ok(licensed.length>0);
+  for(const p of licensed){
+    assert.equal(p.image,p.photoCredit.image);
+    assert.match(p.photoCredit.source,/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+    assert.match(p.photoCredit.license,/^(CC BY(?:-SA)? [1-4]\.0|Public domain|CC0 1\.0)$/);
+    assert.ok(p.photoCredit.author);
+    assert.ok(fs.existsSync(path.join(__dirname,'public',p.image)));
   }
 });
 
