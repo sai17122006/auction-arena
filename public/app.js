@@ -56,7 +56,7 @@ function toggleWish(id){
  if(wishlist.has(id))wishlist.delete(id);else wishlist.add(id);
  localStorage.setItem('arena-wishlist',JSON.stringify([...wishlist]));toast(wishlist.has(id)?'Added to your private wishlist.':'Removed from wishlist.');
 }
-const P=id=>players.find(p=>p.id===id);
+const P=id=>players.find(p=>p.id===id)||room?.legacyPlayers?.find(p=>p.id===id);
 const T=id=>teams.find(t=>t.id===id)||{id:id||'—',name:id||'Unknown',color:'#ec7941',city:''};
 function crest(t,sz=54){
  return '<img class="crest" src="/logos/'+esc(t.id)+'.svg" width="'+sz+'" height="'+sz+'" alt="'+esc(t.name)+' logo" decoding="async">';

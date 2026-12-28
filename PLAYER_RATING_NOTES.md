@@ -1,0 +1,238 @@
+# Player ratings
+
+Ratings are simulation estimates, not official IPL rankings. IPL role-relative performance (50%), appearances (20%) and an editorial popularity estimate (30%) are used. Known stars receive a minimum rating based on appearances. For other players, appearances also serve as a popularity proxy. Missing performance receives a neutral percentile of 45. No missing statistics are filled in.
+
+Capped base prices follow rating bands: 95+ = 2 Cr, 88–94 = 1.5, 80–87 = 1.25, 70–79 = 1, 55–69 = 0.75, below 55 = 0.5. Uncapped prices are 0.5 at 65+ and 0.3 otherwise.
+
+## Missing rating inputs
+
+- Steve Smith — Runs
+- Andre Russell — Matches, Runs, Wickets
+- David Warner — Matches, Runs
+- Kane Williamson — Matches, Runs
+- Ravichandran Ashwin — Runs, Wickets
+- Moeen Ali — Runs, Wickets
+- Umesh Yadav — Wickets
+- Deepak Hooda — Runs, Wickets
+- Mayank Agarwal — Runs
+- Shakib Al Hasan — Runs, Wickets
+- Tim Southee — Wickets
+- Jonny Bairstow — Runs
+- Krishnappa Gowtham — Runs, Wickets
+- Chris Jordan — Wickets
+- Wayne Parnell — Wickets
+- Navdeep Saini — Wickets
+- Mohammad Nabi — Runs, Wickets
+- Andrew Tye — Wickets
+- Sam Billings — Runs
+- Maheesh Theekshana — Wickets
+- Daniel Sams — Runs, Wickets
+- Alzarri Joseph — Wickets
+- Daryl Mitchell — Runs, Wickets
+- Jimmy Neesham — Runs, Wickets
+- Adam Zampa — Wickets
+- Chetan Sakariya — Wickets
+- Mujeeb Ur Rahman — Wickets
+- Naveen Ul Haq — Wickets
+- Tom Curran — Runs, Wickets
+- Kyle Mayers — Runs, Wickets
+- Evin Lewis — Runs
+- Jason Behrendorff — Wickets
+- Rahmanullah Gurbaz — Runs
+- Sikandar Raza — Runs, Wickets
+- Keemo Paul — Runs, Wickets
+- Rilee Rossouw — Runs
+- Josh Little — Wickets
+- K.S Bharat — Runs
+- Dwaine Pretorius — Runs, Wickets
+- Faf Du Plessis — Matches, Runs
+- Glenn Maxwell — Matches, Runs, Wickets
+- Gerald Coetzee — Wickets
+- Sandeep Warrier — Wickets
+- Tymal Mills — Wickets
+- Shai Hope — Runs
+- Odean Smith — Runs, Wickets
+- Obed McCoy — Wickets
+- Fazalhaq Farooqi — Wickets
+- Michael Bracewell — Runs, Wickets
+- Bhanuka Rajapaksa — Runs
+- Reece Topley — Wickets
+- Spencer Johnson — Wickets
+- Tabraiz Shamsi — Wickets
+- Dasun Shanaka — Runs, Wickets
+- Sean Abbott — Runs, Wickets
+- Harry Brook — Runs
+- Jake Fraser-Mcgurk — Runs
+- Josh Philippe — Runs
+- Jhye Richardson — Wickets
+- Gulbadin Naib — Runs, Wickets
+- Ashton Turner — Runs
+- Adil Rashid — Wickets
+- Alex Carey — Runs
+- Vijayakanth Viyaskanth — Wickets
+- Keshav Maharaj — Wickets
+- Lizaad Williams — Wickets
+- Richard Gleeson — Wickets
+- Chris Green — Runs, Wickets
+- Junior Dala — Runs, Wickets
+- Michael Neser — Runs, Wickets
+- Kusal Perera — Runs
+- Shamar Joseph — Wickets
+- Rassie Van Der Dussen — Runs
+- Litton Das — Runs
+- Aaron Hardie — Matches, Runs, Wickets
+- Akeal Hosein — Matches, Runs, Wickets
+- Alick Athanaze — Matches, Runs, Wickets
+- Ashton Agar — Matches, Runs, Wickets
+- Brandon McMullen — Matches, Runs, Wickets
+- Charith Asalanka — Matches, Runs, Wickets
+- Cooper Connolly — Matches, Runs, Wickets
+- Dan Lawrence — Matches, Runs, Wickets
+- Daniel Mousley — Matches, Runs, Wickets
+- Dominic Drakes — Matches, Runs, Wickets
+- Dunith Wellalage — Matches, Runs, Wickets
+- Dushan Hemantha — Matches, Runs, Wickets
+- Gudakesh Motie — Matches, Runs, Wickets
+- Gus Atkinson — Matches, Runs, Wickets
+- Hilton Cartwright — Matches, Runs, Wickets
+- Karim Janat — Matches, Runs, Wickets
+- Lhuan-dre Pretorius — Matches, Runs, Wickets
+- Mahedi Hasan — Matches, Runs, Wickets
+- Matthew Forde — Matches, Runs, Wickets
+- Mehidy Hasan Miraz — Matches, Runs, Wickets
+- Mitchell Owen — Matches, Runs, Wickets
+- Nangeyalia Kharote — Matches, Runs, Wickets
+- Nathan Smith — Matches, Runs, Wickets
+- Patrick Kruger — Matches, Runs, Wickets
+- Qais Ahmad — Matches, Runs, Wickets
+- Roston Chase — Matches, Runs, Wickets
+- Wiaan Mulder — Matches, Runs, Wickets
+- William Sutherland — Matches, Runs, Wickets
+- Ali Khan — Matches, Wickets
+- Andre Fletcher — Matches, Runs
+- Ben McDermott — Matches, Runs
+- Devon Conway — Matches, Runs
+- Johnson Charles — Matches, Runs
+- Jordan Cox — Matches, Runs
+- Kusal Mendis — Matches, Runs
+- Kyle Verreynne — Matches, Runs
+- Ollie Pope — Matches, Runs
+- Piyush Chawla — Wickets
+- Mohit Sharma — Wickets
+- Karn Sharma — Wickets
+- Vijay Shankar — Runs, Wickets
+- Siddharth Kaul — Wickets
+- Murugan Ashwin — Wickets
+- Mahipal Lomror — Runs, Wickets
+- Rishi Dhawan — Runs, Wickets
+- Lalit Yadav — Runs, Wickets
+- Manan Vohra — Runs
+- Ankit Singh Rajpoot — Wickets
+- Basil Thampi — Wickets
+- Unmukt Chand — Runs
+- Jagadeesha Suchith — Wickets
+- Hritik Shokeen — Runs, Wickets
+- Kamlesh Nagarkoti — Runs, Wickets
+- K.C Cariappa — Runs, Wickets
+- Narayan Jagadeesan — Runs
+- Mohd. Arshad Khan — Runs, Wickets
+- Ripal Patel — Runs, Wickets
+- Mayank Dagar — Runs, Wickets
+- Priyam Garg — Runs
+- Akash Madhwal — Wickets
+- Kumar Kartikeya Singh — Wickets
+- Sachin Baby — Runs
+- Simarjeet Singh — Wickets
+- Sanvir Singh — Runs, Wickets
+- Abhinav Manohar — Runs
+- K.M Asif — Wickets
+- Kulwant Khejroliya — Wickets
+- Darshan Nalkande — Runs, Wickets
+- Prerak Mankad — Runs, Wickets
+- Yudhvir Charak — Runs, Wickets
+- Sumit Kumar — Runs, Wickets
+- Anmolpreet Singh — Runs
+- Atharva Taide — Runs
+- Tom Kohler-Cadmore — Runs
+- Raj Angad Bawa — Runs, Wickets
+- Rajvardhan Hangargekar — Runs, Wickets
+- Shams Mulani — Runs, Wickets
+- Vivrant Sharma — Runs, Wickets
+- Baba Indrajith — Runs
+- Kuldip Yadav — Wickets
+- Saurav Chauhan — Runs
+- Abdul Bazith — Runs, Wickets
+- Jalaj Saxena — Runs, Wickets
+- S. Midhun — Runs, Wickets
+- Sanjay Yadav — Runs, Wickets
+- Shivam Singh — Runs, Wickets
+- Suyash Prabhudessai — Runs, Wickets
+- Tanush Kotian — Runs, Wickets
+- Ricky Bhui — Runs
+- Yash Dhull — Runs
+- Gurnoor Singh Brar — Wickets
+- Himanshu Sharma — Wickets
+- Ishan Porel — Wickets
+- Mohit Rathee — Wickets
+- Raghav Goyal — Wickets
+- Vidwath Kaverappa — Wickets
+- Virat Singh — Runs
+- B.R Sharath — Runs
+- Abhijeet Tomar — Runs
+- Prayas Ray Barman — Runs
+- Abhay Choudhary — Matches, Runs, Wickets
+- Abid Mushtaq — Matches, Runs, Wickets
+- Ajay Ahlawat — Matches, Runs, Wickets
+- Akash Parkar — Matches, Runs, Wickets
+- Akash Vashisht — Matches, Runs, Wickets
+- Aman Khan — Matches, Runs, Wickets
+- Arjun Azad — Matches, Runs, Wickets
+- Atharva Ankolekar — Matches, Runs, Wickets
+- Atit Sheth — Matches, Runs, Wickets
+- Auqib Dar — Matches, Runs, Wickets
+- Ayush Vartak — Matches, Runs, Wickets
+- Baba Aparajith — Matches, Runs, Wickets
+- Ben Howell — Matches, Runs, Wickets
+- Bharat Sharma — Matches, Runs, Wickets
+- Dhruv Kaushik — Matches, Runs, Wickets
+- Digvijay Deshmukh — Matches, Runs, Wickets
+- Duan Jansen — Matches, Runs, Wickets
+- Emanjot Chahal — Matches, Runs, Wickets
+- Gaurav Gambhir — Matches, Runs, Wickets
+- Girinath Reddy — Matches, Runs, Wickets
+- Hardik Raj — Matches, Runs, Wickets
+- Harsh Dubey — Matches, Runs, Wickets
+- Harsh Tyagi — Matches, Runs, Wickets
+- Hemanth Kumar — Matches, Runs, Wickets
+- Jack Edwards — Matches, Runs, Wickets
+- Jonty Sidhu — Matches, Runs, Wickets
+- Kamal Tripathi — Matches, Runs, Wickets
+- Salil Arora — Matches, Runs, Wickets
+- Sarthak Ranjan — Matches, Runs, Wickets
+- Shivang Kumar — Matches, Runs, Wickets
+- Aarya Desai — Matches, Runs
+- Abhimanyu Easwaran — Matches, Runs
+- Abhishek Nair — Matches, Runs
+- Agni Chopra — Matches, Runs
+- Ajitesh Guruswamy — Matches, Runs
+- Akhil Rawat — Matches, Runs
+- Aman Rao Perala — Matches, Runs
+- Anmol Malhotra — Matches, Runs
+- Aryaman Singh Dhaliwal — Matches, Runs
+- Aryan Juyal — Matches, Runs
+- Avanish Aravelly — Matches, Runs
+- Bhagmender Lather — Matches, Runs
+- Bipin Saurabh — Matches, Runs
+- Brijesh Sharma — Matches, Runs
+- Daksh Kamra — Matches, Runs
+- Dinesh Bana — Matches, Runs
+- Harvik Desai — Matches, Runs
+- Kartik Tyagi — Matches, Wickets
+- Kunal Rathore — Matches, Runs
+- Prashant Solanki — Matches, Wickets
+- Sahil Parakh — Matches, Runs
+- Tejasvi Singh — Matches, Runs
+
+Source records and existing IPL list references are documented in PLAYER_DATA_NOTES.md. Team allocations reflect the source record and may be historical.
+
+The source contained duplicate entries for Khaleel Ahmed and Lungi Ngidi with conflicting appearance counts. The higher-appearance record was kept for each. Verify those counts against an official scorecard before using them as statistics.

@@ -1,4 +1,4 @@
-let soundEnabled=localStorage.getItem('arena-sound')!=='off',audioContext=null,liveSquadTeam=null;
+let soundEnabled=localStorage.getItem('arena-sound')!=='off',audioContext=null,liveSquadTeam=null,liveTeamsTeam=null;
 function lobbyChatPanel(){
  return '<section class="content-section">'+sectionHead('Room chat','Send a message or quick reaction.')+
  '<div class="panel"><div class="live-chat-log">'+(room.chat||[]).slice(-30).map(c=>'<div><b>'+esc(c.team)+' · '+esc(c.name)+'</b><span>'+esc(c.text)+'</span></div>').join('')+'</div>'+
@@ -101,22 +101,31 @@ function checkLotEffects(previous,next){
   document.body.append(banner);setTimeout(()=>banner.remove(),1800);
  }
 }
-function liveSquadPanel(){
- const team=room.members.some(m=>m.team===liveSquadTeam)?liveSquadTeam:room.myTeam;
+function liveSquadPanel(teamsView=false){
+ const selected=teamsView?liveTeamsTeam:liveSquadTeam;
+ const team=room.members.some(m=>m.team===selected)?selected:room.myTeam;
  const ids=room.squads[team]||[],sales=saleMap(),spent=room.purse-room.balances[team];
  const groups=['Batter','Wicketkeeper','All-rounder','Bowler'];
  const overseas=ids.filter(id=>P(id)?.country!=='India').length;
  return '<section class="live-squad"><div class="live-squad-head"><div><small>FRANCHISE SQUAD</small><h2 style="color:'+T(team).color+'">'+esc(team)+' SQUAD</h2></div>'+
  '<div class="live-stats"><div><small>PLAYERS</small><b>'+ids.length+'/'+room.squadSize+'</b></div><div><small>OVERSEAS</small><b>'+overseas+'/'+room.overseasLimit+'</b></div><div><small>PURSE LEFT</small><b>₹'+fmt(room.balances[team])+' Cr</b></div></div></div>'+
- '<label class="live-squad-select">View franchise <select id="live-squad-select">'+room.members.map(m=>'<option value="'+esc(m.team)+'" '+(m.team===team?'selected':'')+'>'+esc(m.team)+(m.team===room.myTeam?' · You':'')+'</option>').join('')+'</select></label>'+
- squadWarnings()+
+ (teamsView?'':'<label class="live-squad-select">View franchise <select id="live-squad-select">'+room.members.map(m=>'<option value="'+esc(m.team)+'" '+(m.team===team?'selected':'')+'>'+esc(m.team)+(m.team===room.myTeam?' · You':'')+'</option>').join('')+'</select></label>')+
+ (teamsView?'':squadWarnings())+
  (ids.length?'<div class="live-role-grid">'+groups.map(role=>{
   const list=ids.filter(id=>P(id)?.role===role);if(!list.length)return '';
-  return '<div class="live-role"><h3>'+esc(role)+' <small>'+list.length+'</small></h3>'+list.map(id=>{
+  return '<div class="live-role" data-key="'+esc(role)+'"><h3>'+esc(role)+' <small>'+list.length+'</small></h3>'+list.map(id=>{
    const p=P(id),s=sales.get(id),set=setForPlayer(id);
    return '<button class="live-purchased" data-player="'+esc(id)+'"><img src="'+esc(p.image)+'" alt=""><span><b>'+esc(p.name)+'</b>'+(p.country!=='India'?'<small class="overseas-mark">Overseas · '+esc(p.country)+'</small>':'')+'</span><strong>'+(s?.amount!=null?'₹'+fmt(s.amount)+' Cr':'—')+'</strong></button>';
   }).join('')+'</div>';
  }).join('')+'</div>':'<p class="live-empty">No players purchased yet.</p>')+'</section>';
+}
+function rtmPhoneSheet(q,actor,p){
+ if(!q||actor!==room.myTeam)return '';
+ const buttons=q.stage==='owner'?'<button data-rtm="use">Use RTM</button><button data-rtm="pass">Pass</button>':
+  q.stage==='buyer'?'<button data-rtm="keep">Keep bid</button><label>Final offer (Cr)<input id="rtm-sheet-offer" type="number" min="'+q.amount+'" step=".01" value="'+nextBid(q.amount)+'"></label><button data-rtm="raise">Raise</button>':
+  '<button data-rtm="accept">Accept</button><button data-rtm="decline">Decline</button>';
+ return '<section class="rtm-phone-sheet" data-key="rtm-'+esc(q.stage)+'" aria-label="RTM decision"><div class="rtm-sheet-head"><b>RTM decision</b><strong id="rtm-sheet-clock"></strong></div>'+
+ '<div class="rtm-sheet-player"><img src="'+esc(p.image)+'" alt=""><span><b>'+esc(p.name)+'</b><small>₹'+fmt(q.final??q.amount)+' Cr</small></span></div><div class="rtm-sheet-actions">'+buttons+'</div></section>';
 }
 function liveAuctionPage(){
  const p=P(room.current);if(!p)return '';
@@ -125,22 +134,23 @@ function liveAuctionPage(){
  const stats=p.stats||{},myBalance=room.balances[room.myTeam];
  const lotIndex=room.index+1;
  const q=room.rtm,actor=q&&(q.stage==='buyer'?q.buyer:q.team);
- const rtm=q?'<div class="rtm-panel"><b>RTM · '+esc(q.team)+'</b><p>'+esc(q.stage==='owner'?'Deciding whether to use RTM':q.stage==='buyer'?'Buyer setting final offer':'Old team reviewing ₹'+fmt(q.final)+' Cr')+'</p>'+
+ const rtm=q?'<div class="rtm-panel"><b>RTM · '+esc(q.team)+' · <span id="rtm-status-clock"></span></b><p>'+esc(q.stage==='owner'?'Deciding whether to use RTM':q.stage==='buyer'?'Buyer setting final offer':'Old team reviewing ₹'+fmt(q.final)+' Cr')+'</p>'+
  (actor===room.myTeam?'<div class="inline-actions">'+(q.stage==='owner'?'<button data-rtm="use">Use RTM</button><button data-rtm="pass">Pass</button>':q.stage==='buyer'?'<button data-rtm="keep">Keep bid</button><label>Final offer (Cr)<input id="rtm-offer" type="number" min="'+q.amount+'" step=".01" value="'+nextBid(q.amount)+'"></label><button data-rtm="raise">Raise</button>':'<button data-rtm="accept">Accept</button><button data-rtm="decline">Decline</button>')+'</div>':'<small>Waiting for '+esc(actor)+'.</small>')+'</div>':'';
  return '<div class="live-room" data-mobile-tab="'+mobileAuctionTab+'"><div class="live-time-line"><div id="live-time-fill"></div></div>'+
- '<header class="live-header"><div class="live-room-id"><b>'+esc(room.code)+'</b><span>'+esc(set?.name||'Player set')+' · '+lotIndex+'/'+room.total+(room.round===2?' · Round 2':'')+'</span></div>'+
+ rtmPhoneSheet(q,actor,p)+'<header class="live-header"><div class="live-room-id"><b>'+esc(room.code)+'</b><span>'+esc(set?.name||'Player set')+' · '+lotIndex+'/'+room.total+(room.round===2?' · Round 2':'')+'</span></div>'+
  '<div class="live-header-actions"><span class="live-online">'+room.members.filter(m=>!m.bot).length+' manager(s)</span><button class="live-menu-btn" data-modal="live-menu">Menu</button><span class="live-clock">'+icon('clock',20)+' <b id="timer">--</b></span></div></header>'+
  '<div class="live-grid"><aside class="live-player-panel"><div class="live-portrait"><img src="'+esc(p.image)+'" alt="'+esc(p.name)+'"></div><h1>'+esc(p.name)+'</h1>'+wishButton(p.id)+'<p class="live-role-label">'+esc(p.role)+' · '+(p.country==='India'?'INDIAN':'OVERSEAS')+'</p>'+
- '<div class="live-stat-box"><small>PLAYER RATING</small><b>HIDDEN</b></div>'+
+ '<div class="live-stat-box"><small>PLAYER RATING</small><b>'+esc(p.rating??'—')+' / 100</b></div>'+
  '<div class="live-stat-box"><small>IPL STATS</small><div class="live-stat-list">'+(Object.entries(stats).filter(([,v])=>v!=null).map(([k,v])=>'<span>'+esc(k)+'</span><strong>'+fmt(v)+'</strong>').join('')||'<span>Unavailable</span>')+'</div></div>'+
  '<div class="live-stat-box"><small>BASE PRICE</small><b class="accent">₹'+Number(p.base).toFixed(2)+' Cr</b></div><div class="live-stat-box"><small>CATEGORY</small><b>'+esc(set?.name||p.role)+'</b></div></aside>'+
  '<main class="live-center"><div class="live-bid-area"><small>'+(room.bid?'CURRENT BID':'BASE PRICE')+'</small><div class="live-price">₹'+Number(room.bid?.amount||p.base).toFixed(2)+' Cr</div>'+
- '<p>'+(room.rtm?'RTM decision':room.paused?'Auction paused':room.bid?'Leading · '+esc(room.bid.team):'No bids yet')+'</p>'+rtm+
- '<form id="bid-form" class="live-bid-form"><div class="live-purse"><small>'+esc(room.myTeam)+' purse</small><b>₹'+Number(myBalance).toFixed(2)+' Cr</b>'+(room.rules?.rtm?'<small>RTM cards left · '+(room.rtmRemaining?.[room.myTeam]||0)+'</small>':'')+'</div>'+
- '<div class="live-bid-controls"><button class="live-bid-button" '+(bidPending||room.paused||room.rtm||room.bid?.team===room.myTeam?'disabled':'')+'>'+ (bidPending?'Sending…':room.rtm?'RTM in progress':room.paused?'Paused':room.bid?.team===room.myTeam?'You lead':'Bid ₹'+Number(min).toFixed(2)+' Cr')+'</button><button type="button" class="sets-trigger" data-modal="sets-popup" aria-label="View player sets">⋮</button>'+
+ '<p>'+(room.rtm?'RTM decision':room.paused?'Auction paused':room.bid?'<span class="leading-team" style="color:'+T(room.bid.team).color+'">Leading · '+esc(room.bid.team)+' · '+esc(room.members.find(m=>m.team===room.bid.team)?.name||'')+'</span>':'No bids yet')+'</p>'+rtm+
+ '<form id="bid-form" class="live-bid-form"><div class="live-purse"><small>'+esc(room.myTeam)+' purse</small><b>₹'+Number(myBalance).toFixed(2)+' Cr</b><small>RTM cards left · '+(room.rules?.rtm?(room.rtmRemaining?.[room.myTeam]||0):0)+'</small></div>'+
+ '<div class="live-bid-controls"><button class="live-bid-button" '+(bidPending||room.paused||room.rtm||room.bid?.team===room.myTeam||min>myBalance?'disabled':'')+'>'+ (bidPending?'Sending…':room.rtm?'RTM in progress':room.paused?'Paused':room.bid?.team===room.myTeam?'You lead':min>myBalance?'Not enough balance':'Bid ₹'+Number(min).toFixed(2)+' Cr')+'</button><button type="button" class="sets-trigger" data-modal="sets-popup" aria-label="View player sets">⋮</button>'+
  '<input name="amount" type="hidden" value="'+min+'"></div></form>'+(bidFeedback?'<p class="bid-feedback" role="alert">'+esc(bidFeedback)+'</p>':'')+'</div>'+
  '<div class="mobile-auction-tabs">'+[['squad','Squad'],['teams','Teams'],['chat','Chat'],['log','Log']].map(([id,label])=>'<button data-mobile-tab="'+id+'" class="'+(mobileAuctionTab===id?'active':'')+'" aria-pressed="'+(mobileAuctionTab===id)+'">'+label+'</button>').join('')+'</div>'+liveSquadPanel()+'</main>'+
  '<aside class="live-right"><div class="live-team-section"><div class="live-right-title">FRANCHISES</div><div class="live-franchises">'+room.members.map(m=>'<button class="live-franchise" data-live-team="'+esc(m.team)+'">'+crest(T(m.team),28)+'<span><b>'+esc(m.team)+' '+esc(m.name)+'</b><small>'+((room.squads[m.team]||[]).length)+' players'+(m.team===room.myTeam?' · You':'')+'</small></span><strong>₹'+Number(room.balances[m.team]).toFixed(2)+' Cr</strong></button>').join('')+'</div></div>'+
+ '<div class="live-team-roster '+(liveTeamsTeam?'selected':'')+'">'+liveSquadPanel(true)+'</div>'+
  '<div class="live-activity-section"><div class="live-right-title">ACTIVITY LOG</div><div class="live-log">'+room.log.slice().reverse().map(l=>'<div class="log-event" data-key="'+esc(l.time+':'+l.text)+'"><span>'+esc(l.text)+'</span><time datetime="'+new Date(l.time).toISOString()+'">'+new Date(l.time).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'</time></div>').join('')+'</div></div>'+
  '<div class="live-chat-section"><div class="live-right-title">ROOM CHAT</div><div class="live-chat-log">'+(room.chat||[]).slice(-30).map(c=>'<div data-key="'+esc(c.time+':'+c.team)+'"><b>'+esc(c.team)+' · '+esc(c.name)+'</b><span>'+esc(c.text)+'</span></div>').join('')+'</div>'+
  '<div class="quick-reactions" aria-label="Quick reactions">'+['🔥','👏','😂','😮','💸','🏏'].map(r=>'<button type="button" data-reaction="'+r+'" aria-label="React '+r+'">'+r+'</button>').join('')+'</div>'+
@@ -153,8 +163,8 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('click',e=>{
  const tab=e.target.closest('button[data-mobile-tab]');if(tab){mobileAuctionTab=tab.dataset.mobileTab;render()}
- const b=e.target.closest('[data-live-team]');if(b){liveSquadTeam=b.dataset.liveTeam;mobileAuctionTab='squad';render()}
- const r=e.target.closest('[data-rtm]');if(r)roomAction('rtm',{action:r.dataset.rtm,amount:Number($('#rtm-offer')?.value)}).catch(err=>toast(err.message));
+ const b=e.target.closest('[data-live-team]');if(b){liveTeamsTeam=b.dataset.liveTeam;render()}
+ const r=e.target.closest('[data-rtm]');if(r)roomAction('rtm',{action:r.dataset.rtm,amount:Number((r.closest('.rtm-phone-sheet')?.querySelector('input')||$('#rtm-offer'))?.value)}).catch(err=>toast(err.message));
  const reaction=e.target.closest('[data-reaction]');
  if(reaction)roomAction('reaction',{reaction:reaction.dataset.reaction}).catch(err=>toast(err.message));
 });

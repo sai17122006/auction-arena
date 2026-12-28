@@ -18,7 +18,7 @@ function roomLobby(){
  const taken=room.members.map(m=>m.team);
  return roomHeader(esc(room.name),'Lobby · '+room.mode.toUpperCase()+' auction · '+room.squadSize+' player squads')+
  (room.ephemeralHost?'<div class="panel squad-warnings">This Render server has no persistent data file configured. Rooms can disappear on sleep, restart or redeploy. Finish the auction in one sitting and avoid redeploying during play.</div>':'')+
- '<div class="panel version-notice"><b>Auction Arena v2.10</b><span>RTM '+(room.rules?.rtm?(room.rules.rtmCards||1)+' card(s) per team':'off')+' · Quick reactions enabled</span></div>'+
+ '<div class="panel version-notice"><b>Auction Arena v2.11</b><span>RTM '+(room.rules?.rtm?(room.rules.rtmCards||1)+' card(s) per team':'off')+' · Quick reactions enabled</span></div>'+
  '<div class="panel lobby-panel"><div class="panel-heading"><div><h3>Room settings</h3><p>Invite friends with a link or share the room code.</p></div><span class="tag green">'+esc(room.visibility.toUpperCase())+'</span></div>'+
  '<div class="setting-grid"><div><small>Auction type</small><b>'+room.mode.toUpperCase()+'</b></div><div><small>Starting purse</small><b>₹'+fmt(room.purse)+' Cr</b></div><div><small>Squad size</small><b>'+room.squadSize+'</b></div><div><small>Overseas limit</small><b>'+room.overseasLimit+'</b></div><div><small>Bots</small><b>'+(room.bots?'Enabled':'Disabled')+'</b></div></div>'+
  (room.host?'<label class="toggle-row"><input type="checkbox" id="bots-toggle" '+(room.bots?'checked':'')+'> Fill empty franchises with bots</label>':'')+'</div>'+
@@ -45,9 +45,11 @@ function requiredXI(){
 }
 function selectionPage(){
  const ids=room.squads[room.myTeam]||[];const submitted=!!room.selections[room.myTeam];
+ const foreign=[...selectedXI].filter(id=>P(id)?.country!=='India').length;
+ const roles=[['Batter','Batters'],['Wicketkeeper','Wicketkeepers'],['All-rounder','All-rounders'],['Bowler','Bowlers']];
  return roomHeader('Build your Playing XI','Select up to 11 players from your auction squad.')+
- '<div class="panel panel-heading"><div><h3>'+esc(T(room.myTeam).name)+'</h3><p>'+selectedXI.size+' / '+requiredXI()+' selected'+(room.rules?.overseas?' · Max 4 overseas':'')+'</p></div><span class="tag">'+(submitted?'Submitted':'Selection open')+'</span></div>'+
- '<div class="player-grid">'+ids.map(id=>P(id)).filter(Boolean).map(p=>'<button class="player-card xi-card '+(selectedXI.has(p.id)?'chosen':'')+'" data-xi="'+p.id+'" '+(submitted?'disabled':'')+'><div class="player-image"><img src="'+esc(p.image)+'" alt=""><span class="select-mark">'+(selectedXI.has(p.id)?icon('check',16):'+')+'</span></div><div class="player-info"><strong>'+esc(p.name)+'</strong><small>'+esc(p.role)+'</small></div></button>').join('')+'</div>'+
+ '<div class="panel panel-heading"><div><h3>'+esc(T(room.myTeam).name)+'</h3><p>'+selectedXI.size+' / 11 selected · '+foreign+' / 4 overseas</p></div><span class="tag">'+(submitted?'Submitted':'Selection open')+'</span></div>'+
+ roles.map(([role,label])=>{const group=ids.map(id=>P(id)).filter(p=>p?.role===role);return '<section class="content-section"><h3>'+label+' · '+group.filter(p=>selectedXI.has(p.id)).length+' selected</h3><div class="player-grid">'+group.map(p=>'<button class="player-card xi-card '+(selectedXI.has(p.id)?'chosen':'')+'" data-xi="'+p.id+'" '+(submitted?'disabled':'')+'><div class="player-image"><img src="'+esc(p.image)+'" alt=""><span class="select-mark">'+(selectedXI.has(p.id)?icon('check',16):'+')+'</span></div><div class="player-info"><strong>'+esc(p.name)+'</strong><small>'+esc(p.role)+(p.country!=='India'?' · Overseas':'')+'</small></div></button>').join('')+'</div></section>'}).join('')+
  '<div class="inline-actions"><button class="btn primary" data-action="submit-xi" '+(submitted?'disabled':'')+'>Submit Playing XI</button>'+(room.host?'<button class="btn secondary" data-action="finish">Publish standings</button>':'')+'</div><p class="muted">Unsubmitted teams receive an automatic XI when the host publishes standings.</p>';
 }
 function standingsPage(){
@@ -81,6 +83,7 @@ function updateTimer(){
  const el=$('#timer'),fill=$('#timer-fill');if(!el||!room)return;
  const ms=room.rtm?Math.max(0,room.rtm.deadline-serverTime()):room.paused?(room.remaining||0):Math.max(0,(room.deadline||0)-serverTime());
  const seconds=Math.ceil(ms/1000);
+ for(const id of ['#rtm-sheet-clock','#rtm-status-clock']){const clock=$(id);if(clock)clock.textContent=seconds+'s'}
  el.textContent=room.paused?'Paused':seconds+'s';
  if(fill){fill.style.width=Math.min(100,ms/100)+'%';fill.classList.toggle('urgent',seconds<=5&&!room.paused);fill.parentElement.setAttribute('aria-valuenow',Math.min(10,seconds))}
  const topFill=$('#live-time-fill');if(topFill)topFill.style.width=Math.min(100,ms/100)+'%';
@@ -88,6 +91,27 @@ function updateTimer(){
 }
 setInterval(updateTimer,250);
 function closeModal(){modal=null;$('#modal-root').innerHTML=''}
+function setsPopupContent(){
+ const sets=boardSets(),index=sets.findIndex(s=>s.id===room.currentSet),sales=saleMap();
+ return '<div class="sets-popup-list">'+sets.map((s,i)=>{
+  const done=s.players.every(id=>sales.has(id));
+  const label=s.id===room.currentSet?'Current':done?'Finished':i<index?'Finished':'Upcoming';
+  return '<details data-set-id="'+esc(s.id)+'" '+(s.id===room.currentSet?'open':'')+'><summary>'+esc(s.name)+' · '+label+'</summary><div class="mini-list">'+s.players.map(id=>P(id)).filter(Boolean).map(p=>{
+   const sale=sales.get(p.id);
+   const result=sale?.status==='unsold'?'<small>Unsold</small>':sale?.team?'<small style="color:'+T(sale.team).color+'">'+
+    (sale.status==='retained'?'Retained by ':'Sold to ')+esc(sale.team)+' · ₹'+fmt(sale.amount)+' Cr'+(sale.rtm?' · RTM':'')+'</small>':'';
+   return '<div class="set-popup-player"><img src="'+esc(p.image)+'" alt=""><span>'+esc(p.name)+' · '+esc(p.role)+result+'</span></div>';
+  }).join('')+'</div></details>';
+ }).join('')+'</div>';
+}
+function refreshSetsPopup(){
+ const old=$('.sets-popup-list');if(!old)return;
+ const open=new Set([...old.querySelectorAll('details[open]')].map(d=>d.dataset.setId)),scroll=old.scrollTop;
+ const wrapper=document.createElement('div');wrapper.innerHTML=setsPopupContent();
+ const fresh=wrapper.firstElementChild;
+ for(const d of fresh.querySelectorAll('details'))d.open=open.has(d.dataset.setId)||d.dataset.setId===room.currentSet;
+ old.replaceWith(fresh);fresh.scrollTop=scroll;
+}
 function showModal(type,extra){
  modal=type;
  let title='',sub='',body='';
@@ -100,10 +124,8 @@ function showModal(type,extra){
   '<label>Franchise<select name="team">'+teams.map(t=>'<option value="'+t.id+'" '+(t.id==='RCB'?'selected':'')+'>'+t.name+' ('+t.id+')</option>').join('')+'</select></label>'+
   '<label class="toggle-row"><input type="checkbox" name="bots"> Fill empty franchises with bots</label><p class="form-note">Mini auctions allow former players to be retained within squad, overseas and purse limits.</p><button class="btn primary wide">Create room '+icon('arrow',17)+'</button></form>';
  } else if(type==='sets-popup'){
-  title='Player sets';sub='Current and upcoming sets. The auction continues while this is open.';
-  const sets=boardSets(),index=sets.findIndex(s=>s.id===room.currentSet);
-  const list=room.round===2?sets.filter(s=>s.id==='UNS'):sets.slice(Math.max(0,index)).filter(s=>s.id!=='UNS');
-  body='<div class="sets-popup-list">'+list.map((s,i)=>'<details '+(i===0?'open':'')+'><summary>'+esc(s.name)+(i===0?' · Current':' · Upcoming')+'</summary><div class="mini-list">'+s.players.map(id=>P(id)).filter(Boolean).map(p=>'<div class="set-popup-player"><img src="'+esc(p.image)+'" alt=""><span>'+esc(p.name)+' · '+esc(p.role)+'</span></div>').join('')+'</div></details>').join('')+'</div><button class="btn secondary wide" data-close>Close</button>';
+  title='Player sets';sub='Finished, current and upcoming sets. The auction continues while this is open.';
+  body=setsPopupContent()+'<button class="btn secondary wide" data-close>Close</button>';
  } else if(type==='live-menu'){
   title='Auction menu';sub='Room controls and navigation';
   body='<div class="modal-form">'+
@@ -209,8 +231,8 @@ function connectRoom(data){
 }
 function setRoom(next){
  const phase=room?.phase;const previous=room;room=next;
- if(modal==='sets-popup'&&previous?.currentSet!==next.currentSet){
-  if(next.phase==='auction')showModal('sets-popup');else closeModal();
+ if(modal==='sets-popup'&&(previous?.currentSet!==next.currentSet||JSON.stringify(previous?.sales)!==JSON.stringify(next.sales))){
+  if(next.phase==='auction')refreshSetsPopup();else closeModal();
  }
  if(next.phase==='finished')sessionStorage.removeItem('arena-session');
  if(previous?.code===next.code&&phase==='auction') checkLotEffects(previous,next);

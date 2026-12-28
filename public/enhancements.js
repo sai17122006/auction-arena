@@ -27,7 +27,7 @@ function patchLiveScreen(root,html){
    let match=cursor;
    if(!match||match.nodeType!==child.nodeType||key(match)!==k){
     match=[...old.childNodes].find(n=>n!==cursor&&n.nodeType===child.nodeType&&key(n)===k&&
-      (cursor===null||!!(cursor.compareDocumentPosition(n)&Node.DOCUMENT_POSITION_FOLLOWING)));
+      (cursor!==null&&!!(cursor.compareDocumentPosition(n)&Node.DOCUMENT_POSITION_FOLLOWING)));
     if(match)old.insertBefore(match,cursor);
     else {match=child.cloneNode(true);old.insertBefore(match,cursor)}
    }

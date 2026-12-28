@@ -69,3 +69,34 @@
  .rtm-panel{padding:8px;margin:4px 0}
  .rtm-panel .inline-actions{gap:6px;flex-wrap:wrap}
 }
+
+.live-team-roster:not(.selected){display:none}
+.live-team-roster .live-squad{border-radius:10px}
+.live-team-roster .live-squad-head{flex-wrap:wrap;padding:10px}
+.live-team-roster .live-stats{flex-wrap:wrap}
+.live-team-roster .live-role-grid{grid-template-columns:minmax(0,1fr);padding:8px}
+.leading-team{font-weight:700;text-shadow:0 0 1px currentColor}
+.set-popup-player span{display:grid;gap:3px}
+.set-popup-player small{font-size:14px}
+.rtm-phone-sheet{display:none}
+.modal:has([data-retain]) :is(p,small,span,button,.form-note){font-size:14px}
+@media(max-width:700px){
+ .live-room{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+ .live-purse small:last-child:not(:first-child){display:block;font-size:14px}
+ .live-room:not([data-mobile-tab=teams]) .live-team-roster{display:none}
+ .live-room[data-mobile-tab=teams] .live-team-roster{display:block}
+ .live-room[data-mobile-tab=teams] .live-team-roster .live-squad{display:block}
+ .live-room[data-mobile-tab=teams] .live-right{display:flex}
+ .live-room[data-mobile-tab=teams] .live-team-roster .live-squad{margin:8px}
+ .rtm-panel .inline-actions{display:none}
+ .rtm-phone-sheet{display:grid;position:fixed;z-index:90;bottom:0;left:0;right:0;gap:10px;background:#1a2028;color:#fff;border:1px solid #a86c39;border-radius:16px 16px 0 0;padding:14px 14px max(14px,env(safe-area-inset-bottom));box-shadow:0 -8px 35px #0009;font-size:16px}
+ .rtm-sheet-head,.rtm-sheet-player,.rtm-sheet-actions{display:flex;align-items:center;gap:10px}
+ .rtm-sheet-head{justify-content:space-between;color:#ffc47d}
+ .rtm-sheet-player img{width:48px;height:48px;border-radius:50%;object-fit:contain;background:#272e38}
+ .rtm-sheet-player span,.rtm-sheet-actions label{display:grid;gap:3px}
+ .rtm-sheet-player small,.rtm-sheet-actions label{font-size:14px}
+ .rtm-sheet-actions{flex-wrap:wrap}
+ .rtm-sheet-actions button{flex:1;min-height:44px;background:#48301f;color:#fff;border:1px solid #a86c39;border-radius:8px;font-size:16px}
+ .rtm-sheet-actions input{width:95px;min-height:44px;font-size:16px}
+ .live-bid-area:has(.rtm-panel) .live-bid-form{visibility:hidden}
+}

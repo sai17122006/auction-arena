@@ -30,13 +30,22 @@ test('bid increment boundaries and squad purse limits',()=>{
 
 test('bot declines RTM when the final offer cannot be afforded',()=>{
   const p=require('./players.json').find(p=>p.country==='India');
-  const r={squadSize:15,current:p.id,squads:{MI:[]},balances:{MI:10}};
+  const r={squadSize:15,current:p.id,squads:{MI:[]},balances:{MI:8}};
   const q={stage:'final',team:'MI',final:9};
   assert.equal(rules.botRtmAction(r,q,true,()=>0),'decline');
   r.balances.MI=120;
   assert.equal(rules.botRtmAction(r,q,true,()=>0),'accept');
   r.squads.MI=Array(15).fill(p.id);
   assert.equal(rules.botRtmAction(r,q,true,()=>0),'decline');
+});
+
+test('the full remaining purse is available without a reserve',()=>{
+  const p=require('./players.json').find(p=>p.country==='India');
+  const r={squadSize:20,current:p.id,squads:{MI:[]},balances:{MI:1.25}};
+  assert.equal(rules.canBid(r,'MI',1.25),true);
+  assert.equal(rules.canBid(r,'MI',1.26),false);
+  assert.equal(rules.canBid(r,'missing',1),false);
+  assert.equal(rules.canBid(r,'MI',NaN),false);
 });
 
 test('an error in one room does not stop other auction ticks',t=>{
@@ -60,12 +69,14 @@ test('retention prices follow capped selection order',()=>{
 
 test('pool has unique players and capped sets precede uncapped sets',()=>{
   const players=require('./players.json'),map=new Map(players.map(p=>[p.id,p]));
-  assert.ok(players.length>=450);
+  assert.equal(players.length,350);
   assert.equal(map.size,players.length);
   assert.equal(new Set(players.map(p=>p.name.toLowerCase())).size,players.length);
   const ids=rules.auctionSets.flatMap(s=>s.players);
   assert.equal(new Set(ids).size,players.length);
   assert.ok(players.every(p=>['Capped','Uncapped'].includes(p.status)));
+  assert.ok(players.every(p=>Number.isInteger(p.rating)&&p.rating>=1&&p.rating<=100));
+  assert.ok(players.filter(p=>p.base===2).every(p=>p.rating>=95));
   let uncapped=false;
   for(const id of ids){
     const p=map.get(id);if(p.status==='Uncapped')uncapped=true;
@@ -168,7 +179,7 @@ test('multiplayer auction lifecycle',async(ctx)=>{
     assert.equal(bots.data.members.length,10);
     assert.equal(bots.data.mode,'mini');
     assert.equal(bots.data.total,catalog.players.length-bots.data.sales.filter(s=>s.status==='retained').length);
-    assert.ok(selected.every(p=>!bots.data.sets.some(s=>s.players.includes(p.id))));
+    assert.ok(selected.every(p=>bots.data.sets.some(s=>s.players.includes(p.id))));
     assert.deepEqual(selected.map(p=>bots.data.sales.find(s=>s.player===p.id).amount),[18,14,11,18,14,4]);
     assert.ok(!selected.some(p=>bots.data.current===p.id));
     for(const m of bots.data.members.filter(m=>m.bot)){
@@ -203,7 +214,7 @@ test('multiplayer auction lifecycle',async(ctx)=>{
     const opponent=await call('join',{code:rc,team:'MI'});
     const ot=opponent.data.token;
     let state=(await call('start',{code:rc},rt)).data;
-    for(let i=0;i<16&&!['RCB','MI'].includes(pool.find(p=>p.id===state.current)?.team);i++)
+    for(let i=0;i<220&&!['RCB','MI'].includes(pool.find(p=>p.id===state.current)?.team);i++)
       state=(await call('next',{code:rc},rt)).data;
     const current=pool.find(p=>p.id===state.current);
     assert.ok(['RCB','MI'].includes(current.team));
@@ -211,17 +222,21 @@ test('multiplayer auction lifecycle',async(ctx)=>{
     await call('bid',{code:rc,amount:current.base},bidderToken);
     state=(await call('next',{code:rc},rt)).data;
     assert.equal(state.rtm.team,current.team);
+    assert.ok(state.rtm.deadline-Date.now()<=10000&&state.rtm.deadline-Date.now()>8000);
     assert.equal((await call('rtm',{code:rc,action:'use'},bidderToken)).status,403);
     state=(await call('rtm',{code:rc,action:'use'},ownerToken)).data;
     assert.equal(state.rtm.stage,'buyer');
+    assert.ok(state.rtm.deadline-Date.now()>28000&&state.rtm.deadline-Date.now()<=30000);
     assert.equal((await call('rtm',{code:rc,action:'accept'},ownerToken)).status,403);
     assert.equal((await call('rtm',{code:rc,action:'raise',amount:999},bidderToken)).status,400);
     const finalPrice=Math.round((current.base+.2)*100)/100;
     state=(await call('rtm',{code:rc,action:'raise',amount:finalPrice},bidderToken)).data;
     assert.equal(state.rtm.stage,'final');
+    assert.ok(state.rtm.deadline-Date.now()>28000&&state.rtm.deadline-Date.now()<=30000);
     state=(await call('rtm',{code:rc,action:'accept'},ownerToken)).data;
     assert.equal(state.sales.find(s=>s.player===current.id).team,current.team);
     assert.equal(state.sales.find(s=>s.player===current.id).amount,finalPrice);
+    assert.equal(state.sales.find(s=>s.player===current.id).rtm,true);
     assert.equal(state.rtmRemaining[current.team],1);
     });
     const increments=await call('create',{name:'Bid steps',team:'RCB',mode:'mega',squadSize:15});
