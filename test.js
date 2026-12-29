@@ -9,13 +9,15 @@ const {server,rules}=require('./server');
 let base;
 
 test('bid increment boundaries and squad purse limits',()=>{
-  assert.equal(rules.nextBid(9.8),10);
-  assert.equal(rules.nextBid(9.9),10);
-  assert.equal(rules.nextBid(9.95),10);
-  assert.equal(rules.nextBid(10),10.25);
-  assert.equal(rules.nextBid(10.25),10.5);
-  assert.equal(rules.nextBid(20),20.25);
-  assert.equal(rules.nextBid(20.25),20.75);
+  const cases=[[.3,.35],[.95,1],[.98,1],[1,1.1],[1.85,1.95],[1.95,2],
+    [2,2.2],[9.8,10],[9.95,10],[10,10.25],[10.25,10.5],[19.9,20],[20,20.5],[20.25,20.75]];
+  const vm=require('node:vm'),client=fs.readFileSync(path.join(__dirname,'public','app.js'),'utf8');
+  const clientRule=client.match(/const nextBid=n=>[\s\S]*?;(?=\s)/)[0];
+  const clientNext=vm.runInNewContext(clientRule+'\nnextBid');
+  for(const [input,expected] of cases){
+    assert.equal(rules.nextBid(input),expected,'server '+input);
+    assert.equal(clientNext(input),expected,'client '+input);
+  }
   const players=require('./players.json'),foreign=players.filter(p=>p.country!=='India').map(p=>p.id);
   for(const [size,limit] of [[15,6],[20,8],[25,8]]){
     const r={squadSize:size,current:foreign[20],squads:{MI:foreign.slice(0,limit-1)},balances:{MI:150}};
@@ -76,7 +78,7 @@ test('pool has unique players and capped sets precede uncapped sets',()=>{
   assert.equal(new Set(ids).size,players.length);
   assert.ok(players.every(p=>['Capped','Uncapped'].includes(p.status)));
   assert.ok(players.every(p=>Number.isInteger(p.rating)&&p.rating>=1&&p.rating<=100));
-  assert.ok(players.filter(p=>p.base===2).every(p=>p.rating>=95));
+  assert.ok(players.every(p=>p.base<=2&&(p.manualRating||p.rating<=86)));
   let uncapped=false;
   for(const id of ids){
     const p=map.get(id);if(p.status==='Uncapped')uncapped=true;
@@ -96,8 +98,14 @@ test('player ratings use linked IPL records and preserve important IPL players',
   assert.equal(vaibhav.stats.Matches,23);assert.equal(vaibhav.stats.Runs,1028);
   assert.ok(byId.get('travis-head').rating>=85);
   assert.ok(byId.get('heinrich-klaasen').rating>=90);
-  assert.equal(byId.get('travis-head').stats.Runs,1556);
-  assert.equal(byId.get('heinrich-klaasen').stats.Runs,2104);
+  assert.equal(byId.get('travis-head').stats.Runs,1351);
+  assert.equal(byId.get('heinrich-klaasen').stats.Runs,2038);
+  for(const p of pool){
+    assert.ok(p.ratingComponents && Object.values(p.ratingComponents).every(n=>n>=0&&n<=100));
+    assert.ok(p.base<=2);
+    assert.ok(p.team==='—'||require('./teams.json').some(t=>t.id===p.team));
+    assert.deepEqual(p.previousTeams,p.team==='—'?[]:[p.team]);
+  }
 });
 test('catalog has unique players and local portraits',()=>{
   const players=require('./players.json');
@@ -121,10 +129,39 @@ test('new player portraits include reusable licenses and source attribution',()=
 });
 
 test('Dhoni base price and official franchise logos',()=>{
-  assert.equal(require('./players.json').find(p=>p.id==='ms-dhoni').base,2);
+  assert.equal(require('./players.json').find(p=>p.id==='ms-dhoni').team,'CSK');
   for(const team of require('./teams.json')){
     const svg=fs.readFileSync(path.join(__dirname,'public','logos',team.id+'.svg'),'utf8');
     assert.match(svg,/<svg\b/);
+  }
+});
+test('room sets have fixed marquees, role order, balanced capped groups and no duplicates',()=>{
+  const pool=require('./players.json'),byId=new Map(pool.map(p=>[p.id,p]));
+  const a=rules.buildAuctionSets(),b=rules.buildAuctionSets();
+  assert.deepEqual(a[0].players,['virat-kohli','rohit-sharma','ms-dhoni','jasprit-bumrah','shubman-gill','rishabh-pant','suryakumar-yadav','rashid-khan']);
+  assert.deepEqual(a[1].players,['shreyas-iyer','hardik-pandya','ravindra-jadeja','kl-rahul','pat-cummins','axar-patel','yashasvi-jaiswal','ruturaj-gaikwad']);
+  const roles=['Batter','Bowler','Wicketkeeper','All-rounder'];
+  const order=['Capped','Uncapped'].flatMap(s=>roles.map(r=>s+' '+r));
+  let last=-1;
+  const ids=[];
+  for(const s of a.slice(2)){
+    const index=order.indexOf(s.status+' '+s.role);
+    assert.ok(index>=last&&index>=0);last=index;
+    assert.ok(s.players.length>0&&s.players.length<=8);
+    assert.ok(s.players.every(id=>byId.get(id).role===s.role&&byId.get(id).status===s.status));
+    ids.push(...s.players);
+  }
+  ids.push(...a[0].players,...a[1].players);
+  assert.equal(ids.length,350);assert.equal(new Set(ids).size,350);
+  assert.notDeepEqual(a.slice(2),b.slice(2));
+  for(const role of roles){
+    const marquee=new Set(a.slice(0,2).flatMap(s=>s.players));
+    const group=pool.filter(p=>p.status==='Capped'&&p.role===role&&!marquee.has(p.id))
+      .sort((x,y)=>y.rating-x.rating||x.name.localeCompare(y.name));
+    const n=group.length,edges=[Math.ceil(n/3),Math.ceil(2*n/3)];
+    const level=id=>{const i=group.findIndex(p=>p.id===id);return i<edges[0]?0:i<edges[1]?1:2};
+    const sequence=a.filter(s=>s.status==='Capped'&&s.role===role).flatMap(s=>s.players);
+    for(let i=0;i<sequence.length;i++)assert.equal(level(sequence[i]),i%3);
   }
 });
 async function call(route,body={},token) {
@@ -191,7 +228,7 @@ test('multiplayer auction lifecycle',async(ctx)=>{
     assert.equal((await call('start',{code:c},t)).status,400);
     const capped=catalog.players.filter(p=>p.team==='CSK'&&p.status==='Capped'),
       uncapped=catalog.players.filter(p=>p.team==='CSK'&&p.status==='Uncapped');
-    const foreignTeam=catalog.players.find(p=>p.team!=='CSK'&&p.previousTeams?.includes('CSK'));
+    const foreignTeam=catalog.players.find(p=>p.team!=='CSK');
     assert.ok(foreignTeam);
     assert.equal((await call('retain',{code:c,ids:[foreignTeam.id]},t)).status,400);
     assert.equal((await call('retain',{code:c,ids:capped.slice(0,6).map(p=>p.id)},t)).status,400);
@@ -256,7 +293,7 @@ test('multiplayer auction lifecycle',async(ctx)=>{
     assert.ok(state.rtm.deadline-Date.now()>28000&&state.rtm.deadline-Date.now()<=30000);
     assert.equal((await call('rtm',{code:rc,action:'accept'},ownerToken)).status,403);
     assert.equal((await call('rtm',{code:rc,action:'raise',amount:999},bidderToken)).status,400);
-    const finalPrice=Math.round((current.base+.2)*100)/100;
+    const finalPrice=rules.nextBid(current.base);
     state=(await call('rtm',{code:rc,action:'raise',amount:finalPrice},bidderToken)).data;
     assert.equal(state.rtm.stage,'final');
     assert.ok(state.rtm.deadline-Date.now()>28000&&state.rtm.deadline-Date.now()<=30000);
@@ -273,7 +310,7 @@ test('multiplayer auction lifecycle',async(ctx)=>{
     const initial=(await call('start',{code:ic},it)).data;
     let amount=pool.find(p=>p.id===initial.current).base;
     for(let i=0;amount<21;i++){
-      if(i)amount=Math.round((amount+(amount<10?.2:amount<=20?.25:.5))*100)/100;
+      if(i)amount=rules.nextBid(amount);
       const result=await call('bid',{code:ic,amount},tokens[i%2]);
       assert.equal(result.status,200);
       assert.ok(result.data.deadline-Date.now()<=10000);

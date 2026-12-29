@@ -17,7 +17,7 @@ function statusTag(status){return '<span class="board-status '+status+'">'+statu
 function boardRow(id,sales,showSet=false){
  const p=P(id);if(!p)return '';
  const sale=sales.get(id),status=playerStatus(id,sales),set=setForPlayer(id);
- const price=sale?.amount!=null?'₹'+fmt(sale.amount)+' Cr':sale&&sale.amount==null?'Price unavailable':status==='live'&&room?.bid?'₹'+fmt(room.bid.amount)+' Cr':'Base ₹'+fmt(p.base)+' Cr';
+ const price=sale?.amount!=null?'₹'+formatPrice(sale.amount)+' Cr':sale&&sale.amount==null?'Price unavailable':status==='live'&&room?.bid?'₹'+formatPrice(room.bid.amount)+' Cr':'Base ₹'+formatPrice(p.base)+' Cr';
  const team=sale?.team||(status==='live'?room?.bid?.team:null);
  return '<div class="board-row"><button class="board-player" data-player="'+esc(id)+'"><img src="'+esc(p.image)+'" alt=""><span><b>'+esc(p.name)+'</b><small>'+esc(p.role)+' · '+esc(p.country)+(showSet&&set?' · '+esc(set.id):'')+'</small></span></button>'+
  '<div class="board-owner">'+(team?crest(T(team),27)+'<b>'+esc(team)+'</b>':'<span>—</span>')+'</div><div class="board-price"><b>'+price+'</b></div>'+statusTag(status)+'</div>';
@@ -58,7 +58,7 @@ function boardSquadsView(){
  return '<div class="board-toolbar"><label>Franchise<select id="board-team-select"><option value="all">All franchises</option>'+room.members.map(m=>'<option value="'+esc(m.team)+'" '+(boardTeam===m.team?'selected':'')+'>'+esc(T(m.team).name)+'</option>').join('')+'</select></label></div>'+
  members.map(m=>{
   const ids=room.squads[m.team]||[],spent=Math.round((room.purse-room.balances[m.team])*100)/100;
-  return '<details class="panel squad-panel" '+(boardTeam===m.team||m.team===room.myTeam?'open':'')+'><summary>'+crest(T(m.team),38)+'<span><b>'+esc(T(m.team).name)+(m.team===room.myTeam?' · You':'')+'</b><small>'+esc(m.name)+' · '+ids.length+' / '+room.squadSize+' players</small></span><span class="squad-totals"><b>₹'+fmt(spent)+' Cr spent</b><small>₹'+fmt(room.balances[m.team])+' Cr left</small></span></summary>'+
+  return '<details class="panel squad-panel" '+(boardTeam===m.team||m.team===room.myTeam?'open':'')+'><summary>'+crest(T(m.team),38)+'<span><b>'+esc(T(m.team).name)+(m.team===room.myTeam?' · You':'')+'</b><small>'+esc(m.name)+' · '+ids.length+' / '+room.squadSize+' players</small></span><span class="squad-totals"><b>₹'+formatPrice(spent)+' Cr spent</b><small>₹'+formatPrice(room.balances[m.team])+' Cr left</small></span></summary>'+
  (ids.length?ids.map(id=>{
   // In a mini lobby, retained players are charged at their base price.
   const map=new Map(sales);if(!map.has(id)&&room.phase==='lobby')map.set(id,{player:id,team:m.team,amount:P(id)?.base,status:'retained'});

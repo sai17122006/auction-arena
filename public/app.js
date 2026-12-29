@@ -26,7 +26,9 @@ const paths={
 function icon(n,size=20){return '<svg class="icon" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[n]||'')+'</svg>'}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
-const nextBid=n=>Math.round((n<10?Math.min(10,n+0.20):n+(n<=20?0.25:0.50))*100)/100;
+const formatPrice=n=>Number(n||0).toFixed(2);
+const nextBid=n=>Math.round((n<1?Math.min(1,n+0.05):n<2?Math.min(2,n+0.10):
+ n<10?Math.min(10,n+0.20):n<20?Math.min(20,n+0.25):n+0.50)*100)/100;
 const nav=[['lobby','grid','Lobby overview'],['auction','hammer','Auction room'],['board','sliders','Auction board'],['rooms','rooms','Browse rooms'],['players','user','Player database'],['teams','shield','Franchises'],['standings','trophy','Standings']];
 let players=[],teams=[],room=null,stream=null,view=location.hash.slice(1)||'lobby',modal=null,publicRooms=[],online=true,search='',roleFilter='All',selectedXI=new Set(),retained=new Set(),lastRoomPhase='',mobileNav=false;
 let session;

@@ -18,28 +18,36 @@ const persist = () => {
   fs.renameSync(saveFile+'.tmp',saveFile);
 };
 const money = n => Math.round(n*100)/100;
-const nextBid = n => money(n<10?Math.min(10,n+0.20):n+(n<=20?0.25:0.50));
+const nextBid = n => money(n<1?Math.min(1,n+0.05):n<2?Math.min(2,n+0.10):
+  n<10?Math.min(10,n+0.20):n<20?Math.min(20,n+0.25):n+0.50);
 const overseasLimit = r => r.squadSize===15?6:8;
 const token = () => crypto.randomBytes(24).toString('hex');
 const code = () => crypto.randomBytes(4).toString('hex').slice(0,6).toUpperCase();
 const playerMap = new Map([...legacyPlayers,...players].map(p=>[p.id,p]));
 const teamMap = new Map(teams.map(t=>[t.id,t]));
-// Rank capped players across roles before opening the uncapped sets.
+// Each room gets its own fixed order when the auction starts.
 function buildAuctionSets() {
+  const marquee=[
+    ['virat-kohli','rohit-sharma','ms-dhoni','jasprit-bumrah','shubman-gill','rishabh-pant','suryakumar-yadav','rashid-khan'],
+    ['shreyas-iyer','hardik-pandya','ravindra-jadeja','kl-rahul','pat-cummins','axar-patel','yashasvi-jaiswal','ruturaj-gaikwad']
+  ];
+  const used=new Set(marquee.flat()),sets=marquee.map((ids,i)=>({
+    id:'M'+(i+1),name:'Marquee '+(i+1),role:'Marquee',status:'Capped',players:ids.filter(id=>playerMap.has(id))
+  }));
+  const roles=['Batter','Bowler','Wicketkeeper','All-rounder'],labels=['BAT','BOWL','WK','AR'];
   const ranked=(a,b)=>(b.rating||0)-(a.rating||0)||a.name.localeCompare(b.name);
-  const capped=players.filter(p=>p.status==='Capped').sort(ranked),sets=[];
-  sets.push({id:'M1',name:'Marquee players',role:'Marquee',status:'Capped',players:capped.splice(0,8).map(p=>p.id)});
-  for(let n=1;capped.length;n++)sets.push({
-    id:'C'+n,name:'Capped set '+n,role:'Capped',status:'Capped',players:capped.splice(0,12).map(p=>p.id)
-  });
-  const roles=['Batter','Wicketkeeper','All-rounder','Bowler'],labels=['BAT','WK','AR','BOWL'];
-  {
-    const status='Uncapped';
-    const groups=roles.map(role=>players.filter(p=>p.role===role&&p.status===status).sort(ranked));
-    for(let round=0;groups.some(g=>g.length);round++)groups.forEach((group,i)=>{
-      if(!group.length)return;
-      const n=round+1,prefix=status==='Capped'?'C':'U';
-      sets.push({id:prefix+labels[i]+n,name:status+' '+roles[i]+' set '+n,role:roles[i],status,players:group.splice(0,12).map(p=>p.id)});
+  for(const status of ['Capped','Uncapped'])for(let i=0;i<roles.length;i++){
+    const role=roles[i],group=players.filter(p=>p.status===status&&p.role===role&&!used.has(p.id)).sort(ranked);
+    let order;
+    if(status==='Capped'){
+      const n=group.length;
+      const levels=[group.slice(0,Math.ceil(n/3)),group.slice(Math.ceil(n/3),Math.ceil(2*n/3)),group.slice(Math.ceil(2*n/3))].map(g=>shuffle(g));
+      order=[];
+      while(levels.some(g=>g.length))for(const level of levels)if(level.length)order.push(level.pop());
+    }else order=shuffle(group);
+    for(let n=1;order.length;n++)sets.push({
+      id:(status==='Capped'?'C':'U')+labels[i]+n,name:status+' '+role+' set '+n,
+      role,status,players:order.splice(0,8).map(p=>p.id)
     });
   }
   return sets;
@@ -91,7 +99,8 @@ function publicState(r,t) {
     members:r.members.map(({name,team,host,bot,retentionConfirmed})=>({name,team,host,bot:!!bot,retentionConfirmed:!!retentionConfirmed})),
     squads:r.squads, balances:r.balances, current:r.current, bid:r.bid, deadline:r.deadline, paused:!!r.pausedRemaining, remaining:r.pausedRemaining||null,
     index:r.index, total:r.order?.length||0, log:r.log, standings:r.standings||[],
-    selections:r.selections||{}, retained:me?r.squads[me.team]||[]:[],
+    selections:r.phase==='finished'?r.selections||{}:(me&&r.selections?.[me.team]?{[me.team]:r.selections[me.team]}:{}), autoPicked:r.phase==='finished'?r.autoPicked||[]:[],
+    retained:me?r.squads[me.team]||[]:[],
     retentionConfirmed:!!me?.retentionConfirmed,retentionPrices:me?r.retentionPrices?.[me.team]||{}:{},
     sets:r.sets||auctionSets, sales:r.sales||[], round:r.round||1,
     rtm:r.rtm||null, rules:{rtm:!!r.rules?.rtm,rtmCards:r.rules?.rtmCards||1,unsold:!!r.rules?.unsold,overseas:!!r.rules?.overseas},
@@ -176,7 +185,7 @@ function recordLot(r) {
     r.squads[r.bid.team].push(r.current);
     r.balances[r.bid.team]=money(r.balances[r.bid.team]-r.bid.amount);
     r.sales.push({player:r.current,team:r.bid.team,amount:r.bid.amount,status:'sold',rtm:!!r.bid.rtm});
-    log(r,playerMap.get(r.current)?.name+' sold to '+r.bid.team+' for ₹'+r.bid.amount+' Cr');
+    log(r,playerMap.get(r.current)?.name+' sold to '+r.bid.team+' for ₹'+r.bid.amount.toFixed(2)+' Cr');
   } else {
     r.sales.push({player:r.current,team:null,amount:null,status:'unsold'});
     log(r,(playerMap.get(r.current)?.name||'Player')+' went unsold');
@@ -211,15 +220,16 @@ function decideRtm(r,action,offer) {
   }
   if(q.stage==='buyer'){
     const amount=action==='raise'?Number(offer):q.amount;
+    if(action==='raise'&&amount!==nextBid(q.amount))fail('Final raise must be ₹'+nextBid(q.amount).toFixed(2)+' Cr.');
     if(!Number.isFinite(amount)||money(amount)!==amount||amount<q.amount||!canBid(r,q.buyer,amount))fail('Final offer exceeds purse or squad limits.');
     q.final=amount;r.bid={team:q.buyer,amount};open('final');
-    log(r,q.buyer+' set the final offer at ₹'+amount+' Cr.');return;
+    log(r,q.buyer+' set the final offer at ₹'+amount.toFixed(2)+' Cr.');return;
   }
   if(q.stage==='final'){
     if(action==='accept'){
       if(!canBid(r,q.team,q.final))fail('RTM exceeds purse or squad limits.');
       r.rtmUsed ||= {};r.rtmUsed[q.team]=Number(r.rtmUsed[q.team]||0)+1;
-      r.bid={team:q.team,amount:q.final,rtm:true};log(r,q.team+' accepted RTM at ₹'+q.final+' Cr.');
+      r.bid={team:q.team,amount:q.final,rtm:true};log(r,q.team+' accepted RTM at ₹'+q.final.toFixed(2)+' Cr.');
     }else log(r,q.team+' declined the final RTM offer.');
     finalizeLot(r);
   }
@@ -241,11 +251,11 @@ function bid(r,team,amount) {
   if(r.phase!=='auction'||!r.current||Date.now()>=r.deadline) fail('Bidding is closed.');
   const min=r.bid?nextBid(r.bid.amount):playerMap.get(r.current).base;
   if(r.bid?.team===team) fail('Your team already leads.');
-  if(!Number.isFinite(amount)||Math.abs(amount-min)>0.000001) fail('Next bid is ₹'+min+' Cr.');
+  if(!Number.isFinite(amount)||Math.abs(amount-min)>0.000001) fail('Next bid is ₹'+min.toFixed(2)+' Cr.');
   if(amount>r.balances[team])fail('Not enough balance.');
   if(!canBid(r,team,amount)) fail('Squad or overseas limit reached.');
   r.bid={team,amount}; r.deadline=Date.now()+10000;
-  log(r,team+' bid ₹'+amount+' Cr for '+playerMap.get(r.current).name);
+  log(r,team+' bid ₹'+amount.toFixed(2)+' Cr for '+playerMap.get(r.current).name);
 }
 function autoXI(r,team) {
   const ids=r.squads[team]; const groups=['Wicketkeeper','Batter','All-rounder','Bowler'];
@@ -279,6 +289,7 @@ function score(r,team) {
   return Math.round((quality+balance)*10)/10;
 }
 function finish(r) {
+  r.autoPicked=r.members.filter(m=>!m.bot&&!r.selections[m.team]).map(m=>m.team);
   for(const m of r.members) if(!r.selections[m.team]) r.selections[m.team]=autoXI(r,m.team);
   r.standings=r.members.map(m=>({team:m.team,name:m.name,score:score(r,m.team)})).sort((a,b)=>b.score-a.score);
   r.phase='finished'; log(r,'Final standings published.');
@@ -388,10 +399,10 @@ function api(route,b,t,remoteAddress) {
     r.sales=Object.entries(r.squads).flatMap(([team,ids])=>ids.map(id=>({
       player:id,team,amount:r.retentionPrices?.[team]?.[id]??playerMap.get(id)?.base??null,status:'retained'
     })));
-    r.sets=auctionSets;
-    r.order=r.sets.flatMap(s=>shuffle(s.players.filter(id=>!retainedIds.has(id))));
+    r.sets=buildAuctionSets();
+    r.order=r.sets.flatMap(s=>s.players.filter(id=>!retainedIds.has(id)));
     log(r,'Auction started');
-    for(const s of r.sales)log(r,playerMap.get(s.player).name+' retained by '+s.team+' for ₹'+s.amount+' Cr');
+    for(const s of r.sales)log(r,playerMap.get(s.player).name+' retained by '+s.team+' for ₹'+s.amount.toFixed(2)+' Cr');
     startPlayer(r);
   } else if(route==='/api/bid') {
     bid(r,m.team,Number(b.amount));
@@ -470,4 +481,4 @@ if(require.main===module) {
     }
   });
 }
-module.exports={server,rules:{nextBid,overseasLimit,canBid,auctionSets,retentionQuote,botRetention,setRetention,botRtmAction,tickRooms}};
+module.exports={server,rules:{nextBid,overseasLimit,canBid,auctionSets,buildAuctionSets,retentionQuote,botRetention,setRetention,botRtmAction,tickRooms}};

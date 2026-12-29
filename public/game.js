@@ -1,5 +1,5 @@
 function playerCard(p){
- return '<div class="wish-card"><button class="player-card" data-player="'+p.id+'"><div class="player-image"><span class="player-team">'+esc(p.team)+'</span><img loading="lazy" src="'+esc(p.image)+'" alt="'+esc(p.name)+'"></div><div class="player-info"><span class="tag">'+esc(p.role)+'</span><strong>'+esc(p.name)+'</strong><small>'+esc(p.country)+' · '+esc(p.status)+' · ₹'+fmt(p.base)+' Cr</small></div></button>'+wishButton(p.id)+'</div>';
+ return '<div class="wish-card"><button class="player-card" data-player="'+p.id+'"><div class="player-image"><span class="player-team">'+esc(p.team)+'</span><img loading="lazy" src="'+esc(p.image)+'" alt="'+esc(p.name)+'"></div><div class="player-info"><span class="tag">'+esc(p.role)+'</span><strong>'+esc(p.name)+'</strong><small>'+esc(p.country)+' · '+esc(p.status)+' · ₹'+formatPrice(p.base)+' Cr</small></div></button>'+wishButton(p.id)+'</div>';
 }
 let playerLimit=48;
 function filteredPlayers(){return players.filter(p=>(roleFilter==='All'||p.role===roleFilter)&&(!search||(p.name+' '+p.team+' '+p.country).toLowerCase().includes(search.toLowerCase())))}
@@ -18,12 +18,12 @@ function roomLobby(){
  const taken=room.members.map(m=>m.team);
  return roomHeader(esc(room.name),'Lobby · '+room.mode.toUpperCase()+' auction · '+room.squadSize+' player squads')+
  (room.ephemeralHost?'<div class="panel squad-warnings">This Render server has no persistent data file configured. Rooms can disappear on sleep, restart or redeploy. Finish the auction in one sitting and avoid redeploying during play.</div>':'')+
- '<div class="panel version-notice"><b>Auction Arena v2.12</b><span>RTM '+(room.rules?.rtm?(room.rules.rtmCards||1)+' card(s) per team':'off')+' · Quick reactions enabled</span></div>'+
+ '<div class="panel version-notice"><b>Auction Arena v2.13</b><span>RTM '+(room.rules?.rtm?(room.rules.rtmCards||1)+' card(s) per team':'off')+' · Quick reactions enabled</span></div>'+
  '<div class="panel lobby-panel"><div class="panel-heading"><div><h3>Room settings</h3><p>Invite friends with a link or share the room code.</p></div><span class="tag green">'+esc(room.visibility.toUpperCase())+'</span></div>'+
- '<div class="setting-grid"><div><small>Auction type</small><b>'+room.mode.toUpperCase()+'</b></div><div><small>Starting purse</small><b>₹'+fmt(room.purse)+' Cr</b></div><div><small>Squad size</small><b>'+room.squadSize+'</b></div><div><small>Overseas limit</small><b>'+room.overseasLimit+'</b></div><div><small>Bots</small><b>'+(room.bots?'Enabled':'Disabled')+'</b></div></div>'+
+ '<div class="setting-grid"><div><small>Auction type</small><b>'+room.mode.toUpperCase()+'</b></div><div><small>Starting purse</small><b>₹'+formatPrice(room.purse)+' Cr</b></div><div><small>Squad size</small><b>'+room.squadSize+'</b></div><div><small>Overseas limit</small><b>'+room.overseasLimit+'</b></div><div><small>Bots</small><b>'+(room.bots?'Enabled':'Disabled')+'</b></div></div>'+
  (room.host?'<label class="toggle-row"><input type="checkbox" id="bots-toggle" '+(room.bots?'checked':'')+'> Fill empty franchises with bots</label>':'')+'</div>'+
  '<section class="content-section">'+sectionHead('Choose your franchise','Select any available team. Each manager gets one franchise.')+'<div class="team-grid">'+teams.map(t=>'<button class="team-card '+(t.id===room.myTeam?'chosen':'')+'" style="--team:'+t.color+'" data-pick-team="'+t.id+'" '+(taken.includes(t.id)&&t.id!==room.myTeam?'disabled':'')+'><div class="team-card-top">'+crest(t,48)+'<span class="team-code">'+t.id+'</span></div><strong>'+t.name+'</strong><small>'+(t.id===room.myTeam?'Your franchise':taken.includes(t.id)?'Taken':'Available')+'</small></button>').join('')+'</div></section>'+
- (room.mode==='mini'?'<div class="panel panel-heading"><div><h3>Retained players</h3><p>'+room.retained.length+' / 6 selected · ₹'+fmt(room.balances[room.myTeam])+' Cr left · '+(room.retentionConfirmed?'Confirmed':'Awaiting confirmation')+'</p></div><div class="inline-actions"><button class="btn secondary" data-modal="retain">Manage retention</button><button class="btn secondary" data-action="skip-retain">No retention</button></div></div>':'')+
+ (room.mode==='mini'?'<div class="panel panel-heading"><div><h3>Retained players</h3><p>'+room.retained.length+' / 6 selected · ₹'+formatPrice(room.balances[room.myTeam])+' Cr left · '+(room.retentionConfirmed?'Confirmed':'Awaiting confirmation')+'</p></div><div class="inline-actions"><button class="btn secondary" data-modal="retain">Manage retention</button><button class="btn secondary" data-action="skip-retain">No retention</button></div></div>':'')+
  '<section class="content-section">'+sectionHead('Room members',room.members.length+' manager(s) joined')+'<div class="panel member-list">'+room.members.map(m=>'<div class="member-row">'+crest(T(m.team),35)+'<b>'+esc(m.name)+'</b><span>'+esc(m.team)+'</span>'+(m.host?'<span class="tag">Host</span>':'')+(room.mode==='mini'?'<span class="tag">'+(m.bot?'Bot':m.retentionConfirmed?'Confirmed':'Awaiting retention')+'</span>':'')+'</div>').join('')+'</div></section>'+
  lobbyChatPanel()+
  (room.host?'<div class="inline-actions"><button class="btn primary" data-action="start" '+(room.mode==='mini'&&room.members.some(m=>!m.bot&&!m.retentionConfirmed)?'disabled':'')+'>'+icon('hammer',18)+'Start auction</button><span class="muted">'+(room.mode==='mini'?'All managers must confirm retention or choose no retention.':'Invite another manager or enable bots.')+'</span></div>':'<p class="muted">Waiting for the host to start the auction.</p>');
@@ -52,15 +52,24 @@ function selectionPage(){
  roles.map(([role,label])=>{const group=ids.map(id=>P(id)).filter(p=>p?.role===role);return '<section class="content-section"><h3>'+label+' · '+group.filter(p=>selectedXI.has(p.id)).length+' selected</h3><div class="player-grid">'+group.map(p=>'<button class="player-card xi-card '+(selectedXI.has(p.id)?'chosen':'')+'" data-xi="'+p.id+'" '+(submitted?'disabled':'')+'><div class="player-image"><img src="'+esc(p.image)+'" alt=""><span class="select-mark">'+(selectedXI.has(p.id)?icon('check',16):'+')+'</span></div><div class="player-info"><strong>'+esc(p.name)+'</strong><small>'+esc(p.role)+(p.country!=='India'?' · Overseas':'')+'</small></div></button>').join('')+'</div></section>'}).join('')+
  '<div class="inline-actions"><button class="btn primary" data-action="submit-xi" '+(submitted?'disabled':'')+'>Submit Playing XI</button>'+(room.host?'<button class="btn secondary" data-action="finish">Publish standings</button>':'')+'</div><p class="muted">Unsubmitted teams receive an automatic XI when the host publishes standings.</p>';
 }
+const openXI=new Set();
+document.addEventListener('toggle',e=>{const t=e.target.dataset?.xiTeam;if(t)e.target.open?openXI.add(t):openXI.delete(t)},true);
+function teamXI(r){
+ const ids=room.selections?.[r.team]||[],list=ids.map(id=>P(id)).filter(Boolean),sales=room.sales||[];
+ const paid=id=>{const s=sales.filter(s=>s.player===id&&s.team===r.team).pop();return Number.isFinite(s?.amount)?'₹'+s.amount.toFixed(2)+' Cr':'—'};
+ const overseas=list.filter(p=>p.country!=='India').length,spent=sales.filter(s=>s.team===r.team).reduce((n,s)=>n+(s.amount||0),0);
+ const groups=[['Batter','Batters'],['Wicketkeeper','Wicketkeepers'],['All-rounder','All-rounders'],['Bowler','Bowlers']].map(([role,label])=>{const g=list.filter(p=>p.role===role);return g.length?'<h4>'+label+' · '+g.length+'</h4>'+g.map(p=>'<div class="xi-row"><img src="'+esc(p.image)+'" alt="" loading="lazy"><div><b>'+esc(p.name)+(p.country!=='India'?' ✈':'')+'</b><small>Rating '+p.rating+(p.country!=='India'?' · Overseas':'')+'</small></div><strong>'+paid(p.id)+'</strong></div>').join(''):''}).join('');
+ return '<div class="xi-body"><p class="xi-meta">Manager '+esc(r.name)+' · Score '+fmt(r.score)+' · Overseas '+overseas+'/4 · Total spent ₹'+spent.toFixed(2)+' Cr</p>'+((room.autoPicked||[]).includes(r.team)?'<p class="xi-note">XI not submitted. This automatic XI was used for the score.</p>':'')+(groups||'<p class="xi-note">XI not submitted</p>')+'</div>';
+}
 function standingsPage(){
  const rows=room?.standings||[];
  if(!rows.length)return sectionHead('Standings','Final rankings appear after the auction and Playing XI selection.')+'<div class="empty-strip">'+icon('trophy',24)+'<div><b>No standings yet</b><small>Complete an auction to see the winner and team rankings.</small></div><button class="text-btn" data-go="auction">Open auction '+icon('arrow',16)+'</button></div>';
  const winners=rows.filter(r=>r.score===rows[0].score);
  return sectionHead('Final standings','Ranked by player quality and role balance.')+
  '<div class="winner panel"><div class="winner-icon">'+icon('trophy',32)+'</div><div><span class="eyebrow">'+(winners.length>1?'JOINT WINNERS':'AUCTION WINNER')+'</span><h2>'+winners.map(r=>esc(T(r.team).name)).join(' · ')+'</h2><p>'+fmt(rows[0].score)+' points</p></div></div>'+
- '<div class="panel standings">'+rows.map((r,i)=>'<div class="rank-row"><b>#'+(rows.findIndex(x=>x.score===r.score)+1)+'</b>'+crest(T(r.team),36)+'<div><strong>'+esc(T(r.team).name)+'</strong><small>'+esc(r.name)+'</small></div><strong>'+fmt(r.score)+' pts</strong></div>').join('')+'</div>'+
+ '<div class="panel standings">'+rows.map((r,i)=>'<details class="xi-drop" data-xi-team="'+r.team+'" style="--team:'+T(r.team).color+'" '+(openXI.has(r.team)?'open':'')+'><summary class="rank-row"><b>#'+(rows.findIndex(x=>x.score===r.score)+1)+'</b>'+crest(T(r.team),36)+'<div><strong>'+esc(T(r.team).name)+'</strong><small>'+esc(r.name)+'</small></div><strong>'+fmt(r.score)+' pts</strong></summary>'+teamXI(r)+'</details>').join('')+'</div>'+
  finalReport()+
- '<section class="content-section">'+sectionHead('Playing XIs','Final team selections')+rows.map(r=>'<details class="panel xi-details"><summary>'+esc(T(r.team).name)+'</summary><p>'+((room.selections[r.team]||[]).map(id=>esc(P(id)?.name||id)).join(' · ')||'No players selected')+'</p></details>').join('')+'</section>';
+ '<section class="content-section">'+'</section>';
 }
 function auctionView(){
  if(!room)return sectionHead('Auction room','Create a room or join a friend to begin.')+'<div class="empty-strip">'+icon('hammer',24)+'<div><b>No active auction room</b><small>Set up your lobby to get started.</small></div><button class="btn primary" data-modal="create">Create room</button><button class="btn secondary" data-modal="join">Join</button></div>';
@@ -99,7 +108,7 @@ function setsPopupContent(){
   return '<details data-set-id="'+esc(s.id)+'" '+(s.id===room.currentSet?'open':'')+'><summary>'+esc(s.name)+' · '+label+'</summary><div class="mini-list">'+s.players.map(id=>P(id)).filter(Boolean).map(p=>{
    const sale=sales.get(p.id);
    const result=sale?.status==='unsold'?'<small>Unsold</small>':sale?.team?'<small style="color:'+T(sale.team).color+'">'+
-    (sale.status==='retained'?'Retained by ':'Sold to ')+esc(sale.team)+' · ₹'+fmt(sale.amount)+' Cr'+(sale.rtm?' · RTM':'')+'</small>':'';
+    (sale.status==='retained'?'Retained by ':'Sold to ')+esc(sale.team)+' · ₹'+formatPrice(sale.amount)+' Cr'+(sale.rtm?' · RTM':'')+'</small>':'';
    return '<div class="set-popup-player"><img src="'+esc(p.image)+'" alt=""><span>'+esc(p.name)+' · '+esc(p.role)+result+'</span></div>';
   }).join('')+'</div></details>';
  }).join('')+'</div>';
@@ -157,7 +166,7 @@ function showModal(type,extra){
   body='<div class="team-modal-head">'+crest(t,60)+'<span>'+list.length+' players in the reference pool</span></div><div class="mini-list">'+list.map(p=>'<button data-player="'+p.id+'"><img src="'+esc(p.image)+'" alt=""><span><b>'+esc(p.name)+'</b><small>'+esc(p.role)+'</small></span>'+icon('chevron',16)+'</button>').join('')+'</div>';
  } else if(type==='player'){
   const p=P(extra);if(!p)return;title=p.name;sub=p.role+' · '+p.country;
-  body='<div class="profile-player"><img src="'+esc(p.image)+'" alt="'+esc(p.name)+'"><div><span class="tag">'+esc(p.team)+' · '+esc(p.status)+'</span><h3>₹'+fmt(p.base)+' Cr</h3><small>Base price</small></div></div><div class="setting-grid">'+Object.entries(p.stats||{}).filter(([,v])=>v!=null).map(([k,v])=>'<div><small>'+esc(k)+'</small><b>'+fmt(v)+'</b></div>').join('')+'</div>';
+  body='<div class="profile-player"><img src="'+esc(p.image)+'" alt="'+esc(p.name)+'"><div><span class="tag">'+esc(p.team)+' · '+esc(p.status)+'</span><h3>₹'+formatPrice(p.base)+' Cr</h3><small>Base price</small></div></div><div class="setting-grid">'+Object.entries(p.stats||{}).filter(([,v])=>v!=null).map(([k,v])=>'<div><small>'+esc(k)+'</small><b>'+fmt(v)+'</b></div>').join('')+'</div>';
  } else if(type==='retain'){
   title='Retain players';sub='Choose up to six last-season players, with at most five capped and two uncapped.';
   retained=new Set(room.retained);
@@ -199,7 +208,7 @@ function updateRetentionTotal(){
   const price=prices[id]??(p.status==='Capped'?tiers[capped]:4);
   node.textContent=price==null?'Capped limit reached':'₹'+price+' Cr';
  });
- el.textContent=retained.size+'/6 selected · '+capped+'/5 capped · '+uncapped+'/2 uncapped · ₹'+fmt(cost)+' Cr total · ₹'+fmt(room.purse-cost)+' Cr left';
+ el.textContent=retained.size+'/6 selected · '+capped+'/5 capped · '+uncapped+'/2 uncapped · ₹'+formatPrice(cost)+' Cr total · ₹'+formatPrice(room.purse-cost)+' Cr left';
  const save=$('[data-action="save-retain"]');
  if(save)save.disabled=cost>room.purse||retained.size>6||capped>5||uncapped>2||[...retained].filter(id=>P(id)?.country!=='India').length>room.overseasLimit;
 }

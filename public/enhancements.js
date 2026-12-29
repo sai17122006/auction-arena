@@ -107,7 +107,7 @@ function finalReport(){
    return (3+Math.min(2,p?.base||0)+2*perf)/s.amount};
   const best=[...buys].sort((a,b)=>quality(b)-quality(a))[0];
   const costly=[...buys].sort((a,b)=>b.amount-a.amount)[0];
-  const label=s=>s?esc(P(s.player)?.name||s.player)+' · ₹'+fmt(s.amount)+' Cr':'—';
-  return '<div class="panel report-card"><h3>'+esc(T(row.team).name)+'</h3><p><span>Best buy</span><b>'+label(best)+'</b></p><p><span>Costliest player</span><b>'+label(costly)+'</b></p><p><span>Money left</span><b>₹'+fmt(room.balances[row.team])+' Cr</b></p></div>';
+  const label=s=>s?esc(P(s.player)?.name||s.player)+' · ₹'+formatPrice(s.amount)+' Cr':'—';
+  return '<div class="panel report-card"><h3>'+esc(T(row.team).name)+'</h3><p><span>Best buy</span><b>'+label(best)+'</b></p><p><span>Costliest player</span><b>'+label(costly)+'</b></p><p><span>Money left</span><b>₹'+formatPrice(room.balances[row.team])+' Cr</b></p></div>';
  }).join('')+'</div></section>';
 }

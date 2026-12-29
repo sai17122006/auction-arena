@@ -64,7 +64,7 @@ function confettiBurst(sale){
   color:colors[Math.floor(Math.random()*colors.length)],size:4+Math.random()*6
  });
  const banner=document.createElement('div');banner.className='lot-result sold-result';
- banner.innerHTML='<small>SOLD</small><strong>'+esc(P(sale.player)?.name||'Player')+'</strong><span>'+esc(sale.team)+' · ₹'+fmt(sale.amount)+' Cr</span>';
+ banner.innerHTML='<small>SOLD</small><strong>'+esc(P(sale.player)?.name||'Player')+'</strong><span>'+esc(sale.team)+' · ₹'+formatPrice(sale.amount)+' Cr</span>';
  document.body.append(banner);
  let frame=0;
  function draw(){
@@ -108,24 +108,24 @@ function liveSquadPanel(teamsView=false){
  const groups=['Batter','Wicketkeeper','All-rounder','Bowler'];
  const overseas=ids.filter(id=>P(id)?.country!=='India').length;
  return '<section class="live-squad"><div class="live-squad-head"><div><small>FRANCHISE SQUAD</small><h2 style="color:'+T(team).color+'">'+esc(team)+' SQUAD</h2></div>'+
- '<div class="live-stats"><div><small>PLAYERS</small><b>'+ids.length+'/'+room.squadSize+'</b></div><div><small>OVERSEAS</small><b>'+overseas+'/'+room.overseasLimit+'</b></div><div><small>PURSE LEFT</small><b>₹'+fmt(room.balances[team])+' Cr</b></div></div></div>'+
+ '<div class="live-stats"><div><small>PLAYERS</small><b>'+ids.length+'/'+room.squadSize+'</b></div><div><small>OVERSEAS</small><b>'+overseas+'/'+room.overseasLimit+'</b></div><div><small>PURSE LEFT</small><b>₹'+formatPrice(room.balances[team])+' Cr</b></div></div></div>'+
  (teamsView?'':'<label class="live-squad-select">View franchise <select id="live-squad-select">'+room.members.map(m=>'<option value="'+esc(m.team)+'" '+(m.team===team?'selected':'')+'>'+esc(m.team)+(m.team===room.myTeam?' · You':'')+'</option>').join('')+'</select></label>')+
  (teamsView?'':squadWarnings())+
  (ids.length?'<div class="live-role-grid">'+groups.map(role=>{
   const list=ids.filter(id=>P(id)?.role===role);if(!list.length)return '';
   return '<div class="live-role" data-key="'+esc(role)+'"><h3>'+esc(role)+' <small>'+list.length+'</small></h3>'+list.map(id=>{
    const p=P(id),s=sales.get(id),set=setForPlayer(id);
-   return '<button class="live-purchased" data-player="'+esc(id)+'"><img src="'+esc(p.image)+'" alt=""><span><b>'+esc(p.name)+'</b>'+(p.country!=='India'?'<small class="overseas-mark">Overseas · '+esc(p.country)+'</small>':'')+'</span><strong>'+(s?.amount!=null?'₹'+fmt(s.amount)+' Cr':'—')+'</strong></button>';
+   return '<button class="live-purchased" data-player="'+esc(id)+'"><img src="'+esc(p.image)+'" alt=""><span><b>'+esc(p.name)+'</b>'+(p.country!=='India'?'<small class="overseas-mark">Overseas · '+esc(p.country)+'</small>':'')+'</span><strong>'+(s?.amount!=null?'₹'+formatPrice(s.amount)+' Cr':'—')+'</strong></button>';
   }).join('')+'</div>';
  }).join('')+'</div>':'<p class="live-empty">No players purchased yet.</p>')+'</section>';
 }
 function rtmPhoneSheet(q,actor,p){
  if(!q||actor!==room.myTeam)return '';
  const buttons=q.stage==='owner'?'<button data-rtm="use">Use RTM</button><button data-rtm="pass">Pass</button>':
-  q.stage==='buyer'?'<button data-rtm="keep">Keep bid</button><label>Final offer (Cr)<input id="rtm-sheet-offer" type="number" min="'+q.amount+'" step=".01" value="'+nextBid(q.amount)+'"></label><button data-rtm="raise">Raise</button>':
+  q.stage==='buyer'?'<button data-rtm="keep">Keep bid</button><label>Final offer (Cr)<input id="rtm-sheet-offer" type="number" readonly value="'+nextBid(q.amount).toFixed(2)+'"></label><button data-rtm="raise">Raise</button>':
   '<button data-rtm="accept">Accept</button><button data-rtm="decline">Decline</button>';
  return '<section class="rtm-phone-sheet" data-key="rtm-'+esc(q.stage)+'" aria-label="RTM decision"><div class="rtm-sheet-head"><b>RTM decision</b><strong id="rtm-sheet-clock"></strong></div>'+
- '<div class="rtm-sheet-player"><img src="'+esc(p.image)+'" alt=""><span><b>'+esc(p.name)+'</b><small>₹'+fmt(q.final??q.amount)+' Cr</small></span></div><div class="rtm-sheet-actions">'+buttons+'</div></section>';
+ '<div class="rtm-sheet-player"><img src="'+esc(p.image)+'" alt=""><span><b>'+esc(p.name)+'</b><small>₹'+formatPrice(q.final??q.amount)+' Cr</small></span></div><div class="rtm-sheet-actions">'+buttons+'</div></section>';
 }
 function liveAuctionPage(){
  const p=P(room.current);if(!p)return '';
@@ -134,8 +134,8 @@ function liveAuctionPage(){
  const stats=p.stats||{},myBalance=room.balances[room.myTeam];
  const lotIndex=room.index+1;
  const q=room.rtm,actor=q&&(q.stage==='buyer'?q.buyer:q.team);
- const rtm=q?'<div class="rtm-panel"><b>RTM · '+esc(q.team)+' · <span id="rtm-status-clock"></span></b><p>'+esc(q.stage==='owner'?'Deciding whether to use RTM':q.stage==='buyer'?'Buyer setting final offer':'Old team reviewing ₹'+fmt(q.final)+' Cr')+'</p>'+
- (actor===room.myTeam?'<div class="inline-actions">'+(q.stage==='owner'?'<button data-rtm="use">Use RTM</button><button data-rtm="pass">Pass</button>':q.stage==='buyer'?'<button data-rtm="keep">Keep bid</button><label>Final offer (Cr)<input id="rtm-offer" type="number" min="'+q.amount+'" step=".01" value="'+nextBid(q.amount)+'"></label><button data-rtm="raise">Raise</button>':'<button data-rtm="accept">Accept</button><button data-rtm="decline">Decline</button>')+'</div>':'<small>Waiting for '+esc(actor)+'.</small>')+'</div>':'';
+ const rtm=q?'<div class="rtm-panel"><b>RTM · '+esc(q.team)+' · <span id="rtm-status-clock"></span></b><p>'+esc(q.stage==='owner'?'Deciding whether to use RTM':q.stage==='buyer'?'Buyer setting final offer':'Old team reviewing ₹'+formatPrice(q.final)+' Cr')+'</p>'+
+ (actor===room.myTeam?'<div class="inline-actions">'+(q.stage==='owner'?'<button data-rtm="use">Use RTM</button><button data-rtm="pass">Pass</button>':q.stage==='buyer'?'<button data-rtm="keep">Keep bid</button><label>Final offer (Cr)<input id="rtm-offer" type="number" readonly value="'+nextBid(q.amount).toFixed(2)+'"></label><button data-rtm="raise">Raise</button>':'<button data-rtm="accept">Accept</button><button data-rtm="decline">Decline</button>')+'</div>':'<small>Waiting for '+esc(actor)+'.</small>')+'</div>':'';
  return '<div class="live-room" data-mobile-tab="'+mobileAuctionTab+'"><div class="live-time-line"><div id="live-time-fill"></div></div>'+
  rtmPhoneSheet(q,actor,p)+'<header class="live-header"><div class="live-room-id"><b>'+esc(room.code)+'</b><span>'+esc(set?.name||'Player set')+' · '+lotIndex+'/'+room.total+(room.round===2?' · Round 2':'')+'</span></div>'+
  '<div class="live-header-actions"><span class="live-online">'+room.members.filter(m=>!m.bot).length+' manager(s)</span><button class="live-menu-btn" data-modal="live-menu">Menu</button><span class="live-clock">'+icon('clock',20)+' <b id="timer">--</b></span></div></header>'+
@@ -156,7 +156,7 @@ function liveAuctionPage(){
  '<div class="quick-reactions" aria-label="Quick reactions">'+['🔥','👏','😂','😮','💸','🏏'].map(r=>'<button type="button" data-reaction="'+r+'" aria-label="React '+r+'">'+r+'</button>').join('')+'</div>'+
  '<form id="chat-form" class="live-chat-form"><input name="text" maxlength="240" placeholder="Message friends…" required><button class="btn secondary">Send</button></form></div>'+
  '<button class="live-sound" data-action="sound-toggle">'+(soundEnabled?'Sound on':'Sound off')+'</button></aside></div>'+
- '<footer class="live-ticker"><b>SALES</b><div>'+(sales.length?sales.slice(0,12).map(s=>'<span>'+esc(P(s.player)?.name||s.player)+' → <strong>'+esc(s.team)+'</strong> ₹'+fmt(s.amount)+' Cr</span>').join(''):'<span>Completed sales will appear here</span>')+'</div></footer></div>';
+ '<footer class="live-ticker"><b>SALES</b><div>'+(sales.length?sales.slice(0,12).map(s=>'<span>'+esc(P(s.player)?.name||s.player)+' → <strong>'+esc(s.team)+'</strong> ₹'+formatPrice(s.amount)+' Cr</span>').join(''):'<span>Completed sales will appear here</span>')+'</div></footer></div>';
 }
 document.addEventListener('change',e=>{
  if(e.target.id==='live-squad-select'){liveSquadTeam=e.target.value;render()}

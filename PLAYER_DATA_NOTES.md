@@ -1,9 +1,7 @@
-# Player data notes
+# Player data
 
-The player pool is based on the [IPL 2025 auction list](https://www.iplt20.com/cms/files/jot2qw8s50z1/6E2lO7kLr5D84oVOWK5ObY/528abc7f4c308e5454e22988a2081107/IPL_2025_Auction_List_Nov_19.pdf) and the [2026 auction list](https://www.iplt20.com/cms/files/jot2qw8s50z1/6I7aEzrceYYpeUVi2qZm3/ce1814c9d6d5b2a8e112f45202804884/TATA-IPL-2026-Auction-List-8.12.25.pdf).
+This edition uses the official 2026 post-auction squads for the IPL 2027 simulation. No 2027 transfers are applied. See [the squad snapshot and removed players](IPL_2026_SQUADS_AND_REMOVALS.md) for sources and scope.
 
-The previously unverified statuses have been assigned Capped or Uncapped using IPL lists and senior international records. IPL's [2025–27 regulations](https://www.iplt20.com/news/article/ipl-governing-council-announces-tata-ipl-player-regulations-2025-27) allow some previously capped Indian players to be classified as uncapped. Sandeep Sharma is treated as uncapped using the [2025 retained-player list](https://www.iplt20.com/cms/files/jot2qw8s50z1/7a6GEXbjtPPPsKin7AJNcm/8aa5d3365eb6f019ab8226f42713095e/IPL-2025-Retained-Players.pdf).
+The pool contains 350 players, including 100 without a 2026 franchise. Retention and RTM use only the 2026 team field. The 16 marquee players appear in two fixed sets.
 
-Capped classifications for newly resolved players include [Rinku Singh](https://www.icc-cricket.com/rankings/64727/rinku-singh), [Ramandeep Singh](https://www.icc-cricket.com/rankings/66953/ramandeep-singh), [Gurnoor Brar](https://www.iplt20.com/news/article/pbks-gt-complete-player-trade-involving-suryansh-shedge-and-gurnoor-brar), [Lhuan-dre Pretorius](https://www.icc-cricket.com/rankings/109249/lhuan-dre-pretorius), [Mitchell Owen](https://www.icc-cricket.com/rankings/81813/mitchell-owen), Ali Khan, Brandon McMullen and Saurabh Netravalkar. The latter three have played senior international cricket, as shown in [ICC match reports](https://www.icc-cricket.com/news/de-leede-inspires-netherlands-to-world-cup-qualification).
-
-Prices are simulation values. New records without photos use a placeholder. Only IPL appearances are available for some records; unavailable statistics are left blank.
+See [the rating method](PLAYER_RATING_NOTES.md) for the weighted estimates, official IPL profile links in `players.json`, and players without matched season data. [Top 50 ratings](TOP_50_PLAYER_RATINGS.md) lists the resulting scores and base prices.

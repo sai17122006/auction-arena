@@ -1,223 +1,5 @@
 [
   {
-    "id": "prashant-veer",
-    "name": "Prashant Veer",
-    "role": "All-rounder",
-    "country": "India",
-    "team": "CSK",
-    "base": 0.3,
-    "image": "/assets/prashant-veer.webp",
-    "stats": {
-      "Matches": null,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "CSK"
-    ]
-  },
-  {
-    "id": "jordan-cox",
-    "name": "Jordan Cox",
-    "role": "Wicketkeeper",
-    "country": "England",
-    "team": "RCB",
-    "base": 0.5,
-    "image": "/assets/jordan-cox.webp",
-    "stats": {
-      "Matches": null,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "status": "Capped",
-    "previousTeams": [
-      "RCB"
-    ],
-    "rating": 40,
-    "ratingMissing": [
-      "Matches",
-      "Runs"
-    ]
-  },
-  {
-    "id": "matthew-short",
-    "name": "Matthew Short",
-    "role": "All-rounder",
-    "country": "Australia",
-    "team": "CSK",
-    "base": 1.5,
-    "image": "/assets/matthew-short.webp",
-    "stats": {
-      "Matches": 5,
-      "Runs": 82,
-      "Average": 20.5,
-      "Strike rate": 148.2,
-      "Wickets": 1,
-      "Economy": 9
-    },
-    "status": "Capped",
-    "previousTeams": [
-      "CSK",
-      "PBKS"
-    ]
-  },
-  {
-    "id": "abhishek-porel",
-    "name": "Abhishek Porel",
-    "role": "Wicketkeeper",
-    "country": "India",
-    "team": "DC",
-    "base": 1,
-    "image": "/assets/abhishek-porel.webp",
-    "stats": {
-      "Matches": 8,
-      "Runs": 80,
-      "Average": 16,
-      "Strike rate": 118,
-      "Wickets": 0,
-      "Economy": 0
-    },
-    "status": "Capped",
-    "previousTeams": [
-      "DC"
-    ]
-  },
-  {
-    "id": "jacob-bethell",
-    "name": "Jacob Bethell",
-    "role": "All-rounder",
-    "country": "England",
-    "team": "RCB",
-    "base": 1.25,
-    "image": "/assets/jacob-bethell.webp",
-    "stats": {
-      "Matches": 3,
-      "Runs": 30,
-      "Average": 15,
-      "Strike rate": 150,
-      "Wickets": 1,
-      "Economy": 8.5
-    },
-    "status": "Capped",
-    "previousTeams": [
-      "RCB"
-    ]
-  },
-  {
-    "id": "tom-banton",
-    "name": "Tom Banton",
-    "role": "Batter",
-    "country": "England",
-    "team": "GT",
-    "base": 1.5,
-    "image": "/assets/tom-banton.webp",
-    "stats": {
-      "Matches": null,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "status": "Capped",
-    "previousTeams": [
-      "GT",
-      "KKR"
-    ]
-  },
-  {
-    "id": "zak-foulkes",
-    "name": "Zak Foulkes",
-    "role": "Bowler",
-    "country": "Australia",
-    "team": "CSK",
-    "base": 0.5,
-    "image": "/assets/zak-foulkes.webp",
-    "stats": {
-      "Matches": null,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "status": "Capped",
-    "previousTeams": [
-      "CSK"
-    ]
-  },
-  {
-    "id": "kamindu-mendis",
-    "name": "Kamindu Mendis",
-    "role": "All-rounder",
-    "country": "Sri Lanka",
-    "team": "SRH",
-    "base": 0.5,
-    "image": "/assets/kamindu-mendis.webp",
-    "stats": {
-      "Matches": 5,
-      "Runs": 42,
-      "Average": 14,
-      "Strike rate": 127.3,
-      "Wickets": 2,
-      "Economy": 7.5
-    },
-    "status": "Capped",
-    "previousTeams": [
-      "SRH"
-    ]
-  },
-  {
-    "id": "matthew-breetzke",
-    "name": "Matthew Breetzke",
-    "role": "Batter",
-    "country": "South Africa",
-    "team": "LSG",
-    "base": 0.5,
-    "image": "/assets/matthew-breetzke.webp",
-    "stats": {
-      "Matches": 3,
-      "Runs": 20,
-      "Average": 10,
-      "Strike rate": 111.1,
-      "Wickets": 0,
-      "Economy": 0
-    },
-    "status": "Capped",
-    "previousTeams": [
-      "LSG"
-    ]
-  },
-  {
-    "id": "ben-dwarshuis",
-    "name": "Ben Dwarshuis",
-    "role": "Bowler",
-    "country": "Australia",
-    "team": "PBKS",
-    "base": 1,
-    "image": "/assets/ben-dwarshuis.webp",
-    "stats": {
-      "Matches": null,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "status": "Capped",
-    "previousTeams": [
-      "PBKS",
-      "DC"
-    ]
-  },
-  {
     "id": "gurnoor-brar",
     "name": "Gurnoor Brar",
     "role": "All-rounder",
@@ -236,287 +18,6 @@
     "status": "Capped",
     "previousTeams": [
       "GT"
-    ]
-  },
-  {
-    "id": "arjun-tendulkar",
-    "name": "Arjun Tendulkar",
-    "role": "All-rounder",
-    "country": "India",
-    "team": "LSG",
-    "base": 0.3,
-    "image": "/assets/arjun-tendulkar.webp",
-    "stats": {
-      "Matches": 5,
-      "Runs": 8,
-      "Average": 4,
-      "Strike rate": 80,
-      "Wickets": 2,
-      "Economy": 11
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "LSG",
-      "MI"
-    ]
-  },
-  {
-    "id": "vishnu-vinod",
-    "name": "Vishnu Vinod",
-    "role": "Wicketkeeper",
-    "country": "India",
-    "team": "PBKS",
-    "base": 0.3,
-    "image": "/assets/vishnu-vinod.webp",
-    "stats": {
-      "Matches": 11,
-      "Runs": 108,
-      "Average": 15.4,
-      "Strike rate": 157.4,
-      "Wickets": 0,
-      "Economy": 0
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "PBKS",
-      "RCB",
-      "DC",
-      "SRH",
-      "MI"
-    ]
-  },
-  {
-    "id": "abhinandan-singh",
-    "name": "Abhinandan Singh",
-    "role": "All-rounder",
-    "country": "India",
-    "team": "RCB",
-    "base": 0.3,
-    "image": "/assets/abhinandan-singh.webp",
-    "stats": {
-      "Matches": 1,
-      "Runs": 5,
-      "Average": 5,
-      "Strike rate": 100,
-      "Wickets": 0,
-      "Economy": 0
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "RCB"
-    ]
-  },
-  {
-    "id": "ashok-sharma",
-    "name": "Ashok Sharma",
-    "role": "Bowler",
-    "country": "India",
-    "team": "GT",
-    "base": 0.3,
-    "image": "/assets/ashok-sharma.webp",
-    "stats": {
-      "Matches": 2,
-      "Runs": 0,
-      "Average": 0,
-      "Strike rate": 0,
-      "Wickets": 1,
-      "Economy": 9.5
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "GT"
-    ]
-  },
-  {
-    "id": "manav-suthar",
-    "name": "Manav Suthar",
-    "role": "Bowler",
-    "country": "India",
-    "team": "GT",
-    "base": 0.3,
-    "image": "/assets/manav-suthar.webp",
-    "stats": {
-      "Matches": 5,
-      "Runs": 5,
-      "Average": 5,
-      "Strike rate": 71.4,
-      "Wickets": 4,
-      "Economy": 7.8
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "GT"
-    ]
-  },
-  {
-    "id": "ajay-mandal",
-    "name": "Ajay Mandal",
-    "role": "All-rounder",
-    "country": "India",
-    "team": "DC",
-    "base": 0.3,
-    "image": "/assets/ajay-mandal.webp",
-    "stats": {
-      "Matches": 2,
-      "Runs": 8,
-      "Average": 4,
-      "Strike rate": 100,
-      "Wickets": 1,
-      "Economy": 10
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "DC",
-      "CSK"
-    ]
-  },
-  {
-    "id": "tripurana-vijay",
-    "name": "Tripurana Vijay",
-    "role": "All-rounder",
-    "country": "India",
-    "team": "DC",
-    "base": 0.3,
-    "image": "/assets/tripurana-vijay.webp",
-    "stats": {
-      "Matches": 1,
-      "Runs": 5,
-      "Average": 5,
-      "Strike rate": 100,
-      "Wickets": 0,
-      "Economy": 0
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "DC"
-    ]
-  },
-  {
-    "id": "digvesh-rathi",
-    "name": "Digvesh Rathi",
-    "role": "Bowler",
-    "country": "India",
-    "team": "LSG",
-    "base": 0.3,
-    "image": "/assets/digvesh-rathi.webp",
-    "stats": {
-      "Matches": 8,
-      "Runs": 5,
-      "Average": 5,
-      "Strike rate": 100,
-      "Wickets": 6,
-      "Economy": 8
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "LSG"
-    ]
-  },
-  {
-    "id": "kumar-kushagra",
-    "name": "Kumar Kushagra",
-    "role": "Wicketkeeper",
-    "country": "India",
-    "team": "GT",
-    "base": 0.3,
-    "image": "/assets/kumar-kushagra.webp",
-    "stats": {
-      "Matches": 5,
-      "Runs": 42,
-      "Average": 14,
-      "Strike rate": 127.3,
-      "Wickets": 0,
-      "Economy": 0
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "GT"
-    ]
-  },
-  {
-    "id": "nishant-sindhu",
-    "name": "Nishant Sindhu",
-    "role": "All-rounder",
-    "country": "India",
-    "team": "GT",
-    "base": 0.3,
-    "image": "/assets/nishant-sindhu.webp",
-    "stats": {
-      "Matches": 9,
-      "Runs": 51,
-      "Average": 10.2,
-      "Strike rate": 104.1,
-      "Wickets": 4,
-      "Economy": 8.6
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "GT",
-      "CSK"
-    ]
-  },
-  {
-    "id": "vignesh-puthur",
-    "name": "Vignesh Puthur",
-    "role": "All-rounder",
-    "country": "India",
-    "team": "RR",
-    "base": 0.3,
-    "image": "/assets/vignesh-puthur.webp",
-    "stats": {
-      "Matches": 1,
-      "Runs": 5,
-      "Average": 5,
-      "Strike rate": 100,
-      "Wickets": 0,
-      "Economy": 0
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "RR"
-    ]
-  },
-  {
-    "id": "robin-minz",
-    "name": "Robin Minz",
-    "role": "Wicketkeeper",
-    "country": "India",
-    "team": "MI",
-    "base": 0.3,
-    "image": "/assets/robin-minz.webp",
-    "stats": {
-      "Matches": 4,
-      "Runs": 32,
-      "Average": 16,
-      "Strike rate": 145.5,
-      "Wickets": 0,
-      "Economy": 0
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "MI",
-      "GT"
-    ]
-  },
-  {
-    "id": "madhav-tiwari",
-    "name": "Madhav Tiwari",
-    "role": "All-rounder",
-    "country": "India",
-    "team": "DC",
-    "base": 0.3,
-    "image": "/assets/madhav-tiwari.webp",
-    "stats": {
-      "Matches": 2,
-      "Runs": 10,
-      "Average": 5,
-      "Strike rate": 100,
-      "Wickets": 0,
-      "Economy": 0
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "DC"
     ]
   },
   {
@@ -541,268 +42,6 @@
     ]
   },
   {
-    "id": "pyla-avinash",
-    "name": "Pyla Avinash",
-    "role": "Batter",
-    "country": "India",
-    "team": "PBKS",
-    "base": 0.3,
-    "image": "/assets/pyla-avinash.webp",
-    "stats": {
-      "Matches": 2,
-      "Runs": 10,
-      "Average": 5,
-      "Strike rate": 100,
-      "Wickets": 0,
-      "Economy": 0
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "PBKS"
-    ]
-  },
-  {
-    "id": "musheer-khan",
-    "name": "Musheer Khan",
-    "role": "All-rounder",
-    "country": "India",
-    "team": "PBKS",
-    "base": 0.3,
-    "image": "/assets/musheer-khan.webp",
-    "stats": {
-      "Matches": 3,
-      "Runs": 15,
-      "Average": 7.5,
-      "Strike rate": 115.4,
-      "Wickets": 0,
-      "Economy": 0
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "PBKS"
-    ]
-  },
-  {
-    "id": "arshin-kulkarni",
-    "name": "Arshin Kulkarni",
-    "role": "All-rounder",
-    "country": "India",
-    "team": "LSG",
-    "base": 0.3,
-    "image": "/assets/arshin-kulkarni.webp",
-    "stats": {
-      "Matches": 5,
-      "Runs": 35,
-      "Average": 11.7,
-      "Strike rate": 125,
-      "Wickets": 2,
-      "Economy": 8.5
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "LSG"
-    ]
-  },
-  {
-    "id": "pravin-dubey",
-    "name": "Pravin Dubey",
-    "role": "All-rounder",
-    "country": "India",
-    "team": "PBKS",
-    "base": 0.3,
-    "image": "/assets/pravin-dubey.webp",
-    "stats": {
-      "Matches": 12,
-      "Runs": 22,
-      "Average": 7.3,
-      "Strike rate": 100,
-      "Wickets": 6,
-      "Economy": 8.5
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "PBKS",
-      "DC"
-    ]
-  },
-  {
-    "id": "ben-duckett",
-    "name": "Ben Duckett",
-    "role": "Batter",
-    "country": "England",
-    "team": "DC",
-    "base": 1.5,
-    "image": "/assets/ben-duckett.webp",
-    "stats": {
-      "Matches": 5,
-      "Runs": 55,
-      "Average": 13.8,
-      "Strike rate": 131,
-      "Wickets": 0,
-      "Economy": 0
-    },
-    "status": "Capped",
-    "previousTeams": [
-      "DC"
-    ]
-  },
-  {
-    "id": "tim-seifert",
-    "name": "Tim Seifert",
-    "role": "Wicketkeeper",
-    "country": "New Zealand",
-    "team": "KKR",
-    "base": 1.5,
-    "image": "/assets/tim-seifert.webp",
-    "stats": {
-      "Matches": 8,
-      "Runs": 67,
-      "Average": 13.4,
-      "Strike rate": 121.8,
-      "Wickets": 0,
-      "Economy": 0
-    },
-    "status": "Capped",
-    "previousTeams": [
-      "KKR",
-      "DC"
-    ]
-  },
-  {
-    "id": "himmat-singh",
-    "name": "Himmat Singh",
-    "role": "Batter",
-    "country": "India",
-    "team": "LSG",
-    "base": 0.3,
-    "image": "/assets/himmat-singh.webp",
-    "stats": {
-      "Matches": 6,
-      "Runs": 42,
-      "Average": 10.5,
-      "Strike rate": 117,
-      "Wickets": 0,
-      "Economy": 0
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "LSG",
-      "RCB"
-    ]
-  },
-  {
-    "id": "gurjapneet-singh",
-    "name": "Gurjapneet Singh",
-    "role": "Bowler",
-    "country": "India",
-    "team": "CSK",
-    "base": 0.3,
-    "image": "/assets/gurjapneet-singh.svg",
-    "stats": {
-      "Matches": 6,
-      "Runs": 2,
-      "Average": 2,
-      "Strike rate": 66.7,
-      "Wickets": 4,
-      "Economy": 9.1
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "CSK"
-    ]
-  },
-  {
-    "id": "luke-wood",
-    "name": "Luke Wood",
-    "role": "Bowler",
-    "country": "England",
-    "team": "GT",
-    "base": 0.5,
-    "image": "/assets/luke-wood.webp",
-    "stats": {
-      "Matches": null,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "status": "Capped",
-    "previousTeams": [
-      "GT",
-      "MI"
-    ]
-  },
-  {
-    "id": "ravi-singh",
-    "name": "Ravi Singh",
-    "role": "Batter",
-    "country": "India",
-    "team": "RR",
-    "base": 0.3,
-    "image": "/assets/ravi-singh.svg",
-    "stats": {
-      "Matches": null,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "RR"
-    ]
-  },
-  {
-    "id": "sushant-mishra",
-    "name": "Sushant Mishra",
-    "role": "Bowler",
-    "country": "India",
-    "team": "RR",
-    "base": 0.3,
-    "image": "/assets/sushant-mishra.webp",
-    "stats": {
-      "Matches": null,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "RR",
-      "GT"
-    ]
-  },
-  {
-    "id": "tejasvi-singh",
-    "name": "Tejasvi Singh",
-    "role": "Batter",
-    "country": "India",
-    "team": "KKR",
-    "base": 0.3,
-    "image": "/assets/tejasvi-singh.svg",
-    "stats": {
-      "Matches": null,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "KKR"
-    ],
-    "rating": 40,
-    "ratingMissing": [
-      "Matches",
-      "Runs"
-    ]
-  },
-  {
     "id": "yash-raj-punia",
     "name": "Yash Raj Punia",
     "role": "Batter",
@@ -824,292 +63,6 @@
     ]
   },
   {
-    "id": "naman-tiwari",
-    "name": "Naman Tiwari",
-    "role": "All-rounder",
-    "country": "India",
-    "team": "LSG",
-    "base": 0.3,
-    "image": "/assets/naman-tiwari.svg",
-    "stats": {
-      "Matches": null,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "LSG"
-    ]
-  },
-  {
-    "id": "r-sai-kishore",
-    "name": "R Sai Kishore",
-    "role": "Bowler",
-    "country": "India",
-    "team": "GT",
-    "base": 0.75,
-    "image": "/assets/r-sai-kishore.svg",
-    "stats": {
-      "Matches": 22,
-      "Runs": 22,
-      "Average": 5.5,
-      "Strike rate": 84.6,
-      "Wickets": 17,
-      "Economy": 7.3
-    },
-    "status": "Capped",
-    "previousTeams": [
-      "GT",
-      "CSK"
-    ]
-  },
-  {
-    "id": "vihaan-malhotra",
-    "name": "Vihaan Malhotra",
-    "role": "Batter",
-    "country": "India",
-    "team": "RCB",
-    "base": 0.3,
-    "image": "/assets/vihaan-malhotra.svg",
-    "stats": {
-      "Matches": null,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "RCB"
-    ]
-  },
-  {
-    "id": "aman-rao-perala",
-    "name": "Aman Rao Perala",
-    "role": "Batter",
-    "country": "India",
-    "team": "RR",
-    "base": 0.3,
-    "image": "/assets/aman-rao-perala.svg",
-    "stats": {
-      "Matches": null,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "RR"
-    ],
-    "rating": 40,
-    "ratingMissing": [
-      "Matches",
-      "Runs"
-    ]
-  },
-  {
-    "id": "akshat-raghuwanshi",
-    "name": "Akshat Raghuwanshi",
-    "role": "Batter",
-    "country": "India",
-    "team": "LSG",
-    "base": 0.3,
-    "image": "/assets/akshat-raghuwanshi.svg",
-    "stats": {
-      "Matches": null,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "LSG"
-    ]
-  },
-  {
-    "id": "mangesh-yadav",
-    "name": "Mangesh Yadav",
-    "role": "Bowler",
-    "country": "India",
-    "team": "RCB",
-    "base": 0.3,
-    "image": "/assets/mangesh-yadav.svg",
-    "stats": {
-      "Matches": null,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "RCB"
-    ]
-  },
-  {
-    "id": "prithvi-raj-yarra",
-    "name": "Prithvi Raj Yarra",
-    "role": "All-rounder",
-    "country": "India",
-    "team": "GT",
-    "base": 0.3,
-    "image": "/assets/prithvi-raj-yarra.svg",
-    "stats": {
-      "Matches": null,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "GT",
-      "KKR",
-      "SRH"
-    ]
-  },
-  {
-    "id": "amit-kumar",
-    "name": "Amit Kumar",
-    "role": "Batter",
-    "country": "India",
-    "team": "SRH",
-    "base": 0.3,
-    "image": "/assets/amit-kumar.svg",
-    "stats": {
-      "Matches": null,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "SRH"
-    ]
-  },
-  {
-    "id": "daksh-kamra",
-    "name": "Daksh Kamra",
-    "role": "Wicketkeeper",
-    "country": "India",
-    "team": "KKR",
-    "base": 0.3,
-    "image": "/assets/daksh-kamra.svg",
-    "stats": {
-      "Matches": null,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "KKR"
-    ],
-    "rating": 40,
-    "ratingMissing": [
-      "Matches",
-      "Runs"
-    ]
-  },
-  {
-    "id": "mayank-rawat",
-    "name": "Mayank Rawat",
-    "role": "Wicketkeeper",
-    "country": "India",
-    "team": "MI",
-    "base": 0.3,
-    "image": "/assets/mayank-rawat.svg",
-    "stats": {
-      "Matches": null,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "MI"
-    ]
-  },
-  {
-    "id": "danish-malewar",
-    "name": "Danish Malewar",
-    "role": "Batter",
-    "country": "India",
-    "team": "MI",
-    "base": 0.3,
-    "image": "/assets/danish-malewar.svg",
-    "stats": {
-      "Matches": null,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "MI"
-    ]
-  },
-  {
-    "id": "onkar-tarmale",
-    "name": "Onkar Tarmale",
-    "role": "Bowler",
-    "country": "India",
-    "team": "SRH",
-    "base": 0.3,
-    "image": "/assets/onkar-tarmale.svg",
-    "stats": {
-      "Matches": null,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "SRH"
-    ]
-  },
-  {
-    "id": "ramakrishna-ghosh",
-    "name": "Ramakrishna Ghosh",
-    "role": "Wicketkeeper",
-    "country": "India",
-    "team": "CSK",
-    "base": 0.3,
-    "image": "/assets/ramakrishna-ghosh.svg",
-    "stats": {
-      "Matches": 2,
-      "Runs": 8,
-      "Average": 8,
-      "Strike rate": 100,
-      "Wickets": 0,
-      "Economy": 0
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "CSK"
-    ]
-  },
-  {
     "id": "harnoor-singh",
     "name": "Harnoor Singh",
     "role": "Batter",
@@ -1128,196 +81,6 @@
     "status": "Uncapped",
     "previousTeams": [
       "PBKS"
-    ]
-  },
-  {
-    "id": "praful-hinge",
-    "name": "Praful Hinge",
-    "role": "Wicketkeeper",
-    "country": "India",
-    "team": "SRH",
-    "base": 0.3,
-    "image": "/assets/praful-hinge.svg",
-    "stats": {
-      "Matches": null,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "SRH"
-    ]
-  },
-  {
-    "id": "krains-fuletra",
-    "name": "Krains Fuletra",
-    "role": "Bowler",
-    "country": "India",
-    "team": "SRH",
-    "base": 0.3,
-    "image": "/assets/krains-fuletra.svg",
-    "stats": {
-      "Matches": null,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "SRH"
-    ]
-  },
-  {
-    "id": "smaran-ravichandran",
-    "name": "Smaran Ravichandran",
-    "role": "Batter",
-    "country": "India",
-    "team": "SRH",
-    "base": 0.3,
-    "image": "/assets/smaran-ravichandran.svg",
-    "stats": {
-      "Matches": null,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "SRH"
-    ]
-  },
-  {
-    "id": "satvik-deswal",
-    "name": "Satvik Deswal",
-    "role": "Wicketkeeper",
-    "country": "India",
-    "team": "RCB",
-    "base": 0.3,
-    "image": "/assets/satvik-deswal.svg",
-    "stats": {
-      "Matches": null,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "RCB"
-    ]
-  },
-  {
-    "id": "vicky-ostwal",
-    "name": "Vicky Ostwal",
-    "role": "Bowler",
-    "country": "India",
-    "team": "RCB",
-    "base": 0.3,
-    "image": "/assets/vicky-ostwal.webp",
-    "stats": {
-      "Matches": null,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "RCB",
-      "DC"
-    ]
-  },
-  {
-    "id": "raghu-sharma",
-    "name": "Raghu Sharma",
-    "role": "Bowler",
-    "country": "India",
-    "team": "MI",
-    "base": 0.3,
-    "image": "/assets/raghu-sharma.svg",
-    "stats": {
-      "Matches": null,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "MI"
-    ]
-  },
-  {
-    "id": "vishal-nishad",
-    "name": "Vishal Nishad",
-    "role": "Wicketkeeper",
-    "country": "India",
-    "team": "PBKS",
-    "base": 0.3,
-    "image": "/assets/vishal-nishad.svg",
-    "stats": {
-      "Matches": null,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "PBKS"
-    ]
-  },
-  {
-    "id": "kanishk-chouhan",
-    "name": "Kanishk Chouhan",
-    "role": "Bowler",
-    "country": "India",
-    "team": "RCB",
-    "base": 0.3,
-    "image": "/assets/kanishk-chouhan.svg",
-    "stats": {
-      "Matches": null,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "RCB"
-    ]
-  },
-  {
-    "id": "mohammad-izhar",
-    "name": "Mohammad Izhar",
-    "role": "Bowler",
-    "country": "India",
-    "team": "MI",
-    "base": 0.3,
-    "image": "/assets/mohammad-izhar.svg",
-    "stats": {
-      "Matches": null,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "status": "Uncapped",
-    "previousTeams": [
-      "MI"
     ]
   },
   {
@@ -1490,32 +253,6 @@
     },
     "previousTeams": [
       "DC"
-    ]
-  },
-  {
-    "id": "aarya-desai",
-    "name": "Aarya Desai",
-    "role": "Batter",
-    "country": "India",
-    "status": "Uncapped",
-    "team": "—",
-    "base": 0.3,
-    "image": "/assets/player-placeholder.svg",
-    "stats": {
-      "Matches": 0,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "previousTeams": [
-      "KKR"
-    ],
-    "rating": 40,
-    "ratingMissing": [
-      "Matches",
-      "Runs"
     ]
   },
   {
@@ -1871,25 +608,6 @@
     "previousTeams": []
   },
   {
-    "id": "harnoor-pannu",
-    "name": "Harnoor Pannu",
-    "role": "Batter",
-    "country": "India",
-    "status": "Uncapped",
-    "team": "—",
-    "base": 0.3,
-    "image": "/assets/player-placeholder.svg",
-    "stats": {
-      "Matches": 0,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "previousTeams": []
-  },
-  {
     "id": "shashwat-rawat",
     "name": "Shashwat Rawat",
     "role": "Batter",
@@ -2008,30 +726,6 @@
     "previousTeams": []
   },
   {
-    "id": "aryaman-singh-dhaliwal",
-    "name": "Aryaman Singh Dhaliwal",
-    "role": "Wicketkeeper",
-    "country": "India",
-    "status": "Uncapped",
-    "team": "—",
-    "base": 0.3,
-    "image": "/assets/player-placeholder.svg",
-    "stats": {
-      "Matches": 0,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "previousTeams": [],
-    "rating": 40,
-    "ratingMissing": [
-      "Matches",
-      "Runs"
-    ]
-  },
-  {
     "id": "sanskar-rawat",
     "name": "Sanskar Rawat",
     "role": "Wicketkeeper",
@@ -2049,30 +743,6 @@
       "Economy": null
     },
     "previousTeams": []
-  },
-  {
-    "id": "bipin-saurabh",
-    "name": "Bipin Saurabh",
-    "role": "Wicketkeeper",
-    "country": "India",
-    "status": "Uncapped",
-    "team": "—",
-    "base": 0.3,
-    "image": "/assets/player-placeholder.svg",
-    "stats": {
-      "Matches": 0,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "previousTeams": [],
-    "rating": 40,
-    "ratingMissing": [
-      "Matches",
-      "Runs"
-    ]
   },
   {
     "id": "tanay-thyagarajann",
@@ -2115,25 +785,6 @@
     "previousTeams": []
   },
   {
-    "id": "abhilash-shetty",
-    "name": "Abhilash Shetty",
-    "role": "Bowler",
-    "country": "India",
-    "status": "Uncapped",
-    "team": "—",
-    "base": 0.3,
-    "image": "/assets/player-placeholder.svg",
-    "stats": {
-      "Matches": 0,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "previousTeams": []
-  },
-  {
     "id": "shreyas-chavan",
     "name": "Shreyas Chavan",
     "role": "Bowler",
@@ -2153,46 +804,8 @@
     "previousTeams": []
   },
   {
-    "id": "chintal-gandhi",
-    "name": "Chintal Gandhi",
-    "role": "Bowler",
-    "country": "India",
-    "status": "Uncapped",
-    "team": "—",
-    "base": 0.3,
-    "image": "/assets/player-placeholder.svg",
-    "stats": {
-      "Matches": 0,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "previousTeams": []
-  },
-  {
     "id": "roshan-waghsare",
     "name": "Roshan Waghsare",
-    "role": "Bowler",
-    "country": "India",
-    "status": "Uncapped",
-    "team": "—",
-    "base": 0.3,
-    "image": "/assets/player-placeholder.svg",
-    "stats": {
-      "Matches": 0,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "previousTeams": []
-  },
-  {
-    "id": "bailapudi-yeswanth",
-    "name": "Bailapudi Yeswanth",
     "role": "Bowler",
     "country": "India",
     "status": "Uncapped",
@@ -2265,33 +878,6 @@
       "Economy": null
     },
     "previousTeams": []
-  },
-  {
-    "id": "gus-atkinson",
-    "name": "Gus Atkinson",
-    "role": "All-rounder",
-    "country": "England",
-    "status": "Capped",
-    "team": "KKR",
-    "base": 0.5,
-    "image": "/assets/player-placeholder.svg",
-    "stats": {
-      "Matches": 0,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "previousTeams": [
-      "KKR"
-    ],
-    "rating": 41,
-    "ratingMissing": [
-      "Matches",
-      "Runs",
-      "Wickets"
-    ]
   },
   {
     "id": "johnson-charles",
@@ -2593,30 +1179,6 @@
     ]
   },
   {
-    "id": "ajitesh-guruswamy",
-    "name": "Ajitesh Guruswamy",
-    "role": "Wicketkeeper",
-    "country": "India",
-    "status": "Uncapped",
-    "team": "—",
-    "base": 0.3,
-    "image": "/assets/player-placeholder.svg",
-    "stats": {
-      "Matches": 0,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "previousTeams": [],
-    "rating": 40,
-    "ratingMissing": [
-      "Matches",
-      "Runs"
-    ]
-  },
-  {
     "id": "shrijith-krishnan",
     "name": "Shrijith Krishnan",
     "role": "Wicketkeeper",
@@ -2710,27 +1272,6 @@
       "Economy": null
     },
     "previousTeams": []
-  },
-  {
-    "id": "arpit-guleria",
-    "name": "Arpit Guleria",
-    "role": "Bowler",
-    "country": "India",
-    "status": "Uncapped",
-    "team": "—",
-    "base": 0.3,
-    "image": "/assets/player-placeholder.svg",
-    "stats": {
-      "Matches": 0,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "previousTeams": [
-      "LSG"
-    ]
   },
   {
     "id": "nishanth-saranu",
@@ -3265,44 +1806,6 @@
     ]
   },
   {
-    "id": "aaqib-khan",
-    "name": "Aaqib Khan",
-    "role": "Bowler",
-    "country": "India",
-    "status": "Uncapped",
-    "team": "—",
-    "base": 0.3,
-    "image": "/assets/player-placeholder.svg",
-    "stats": {
-      "Matches": 0,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "previousTeams": []
-  },
-  {
-    "id": "divesh-sharma",
-    "name": "Divesh Sharma",
-    "role": "Bowler",
-    "country": "India",
-    "status": "Uncapped",
-    "team": "—",
-    "base": 0.3,
-    "image": "/assets/player-placeholder.svg",
-    "stats": {
-      "Matches": 0,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "previousTeams": []
-  },
-  {
     "id": "kunal-singh-chibb",
     "name": "Kunal Singh Chibb",
     "role": "Bowler",
@@ -3442,31 +1945,6 @@
     ]
   },
   {
-    "id": "charith-asalanka",
-    "name": "Charith Asalanka",
-    "role": "All-rounder",
-    "country": "Sri Lanka",
-    "status": "Capped",
-    "team": "—",
-    "base": 0.5,
-    "image": "/assets/player-placeholder.svg",
-    "stats": {
-      "Matches": 0,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "previousTeams": [],
-    "rating": 41,
-    "ratingMissing": [
-      "Matches",
-      "Runs",
-      "Wickets"
-    ]
-  },
-  {
     "id": "gudakesh-motie",
     "name": "Gudakesh Motie",
     "role": "All-rounder",
@@ -3496,31 +1974,6 @@
     "name": "Daniel Mousley",
     "role": "All-rounder",
     "country": "England",
-    "status": "Capped",
-    "team": "—",
-    "base": 0.5,
-    "image": "/assets/player-placeholder.svg",
-    "stats": {
-      "Matches": 0,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "previousTeams": [],
-    "rating": 41,
-    "ratingMissing": [
-      "Matches",
-      "Runs",
-      "Wickets"
-    ]
-  },
-  {
-    "id": "dunith-wellalage",
-    "name": "Dunith Wellalage",
-    "role": "All-rounder",
-    "country": "Sri Lanka",
     "status": "Capped",
     "team": "—",
     "base": 0.5,
@@ -3644,30 +2097,6 @@
   {
     "id": "agni-chopra",
     "name": "Agni Chopra",
-    "role": "Batter",
-    "country": "India",
-    "status": "Uncapped",
-    "team": "—",
-    "base": 0.3,
-    "image": "/assets/player-placeholder.svg",
-    "stats": {
-      "Matches": 0,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "previousTeams": [],
-    "rating": 40,
-    "ratingMissing": [
-      "Matches",
-      "Runs"
-    ]
-  },
-  {
-    "id": "abhimanyu-easwaran",
-    "name": "Abhimanyu Easwaran",
     "role": "Batter",
     "country": "India",
     "status": "Uncapped",
@@ -4449,25 +2878,6 @@
     "previousTeams": []
   },
   {
-    "id": "blessing-muzarabani",
-    "name": "Blessing Muzarabani",
-    "role": "Bowler",
-    "country": "Zimbabwe",
-    "status": "Capped",
-    "team": "—",
-    "base": 0.5,
-    "image": "/assets/player-placeholder.svg",
-    "stats": {
-      "Matches": 0,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "previousTeams": []
-  },
-  {
     "id": "matthew-potts",
     "name": "Matthew Potts",
     "role": "Bowler",
@@ -4691,31 +3101,6 @@
     "status": "Capped",
     "team": "—",
     "base": 0.5,
-    "image": "/assets/player-placeholder.svg",
-    "stats": {
-      "Matches": 0,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "previousTeams": [],
-    "rating": 41,
-    "ratingMissing": [
-      "Matches",
-      "Runs",
-      "Wickets"
-    ]
-  },
-  {
-    "id": "abid-mushtaq",
-    "name": "Abid Mushtaq",
-    "role": "All-rounder",
-    "country": "India",
-    "status": "Uncapped",
-    "team": "—",
-    "base": 0.3,
     "image": "/assets/player-placeholder.svg",
     "stats": {
       "Matches": 0,
@@ -5114,25 +3499,6 @@
     "previousTeams": []
   },
   {
-    "id": "ayaz-khan",
-    "name": "Ayaz Khan",
-    "role": "Batter",
-    "country": "India",
-    "status": "Uncapped",
-    "team": "—",
-    "base": 0.3,
-    "image": "/assets/player-placeholder.svg",
-    "stats": {
-      "Matches": 0,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "previousTeams": []
-  },
-  {
     "id": "kaushik-maity",
     "name": "Kaushik Maity",
     "role": "Batter",
@@ -5308,25 +3674,6 @@
   {
     "id": "shubham-kapse",
     "name": "Shubham Kapse",
-    "role": "Bowler",
-    "country": "India",
-    "status": "Uncapped",
-    "team": "—",
-    "base": 0.3,
-    "image": "/assets/player-placeholder.svg",
-    "stats": {
-      "Matches": 0,
-      "Runs": null,
-      "Average": null,
-      "Strike rate": null,
-      "Wickets": null,
-      "Economy": null
-    },
-    "previousTeams": []
-  },
-  {
-    "id": "atif-mushtaq",
-    "name": "Atif Mushtaq",
     "role": "Bowler",
     "country": "India",
     "status": "Uncapped",
@@ -6237,5 +4584,2125 @@
       "Economy": null
     },
     "previousTeams": []
+  },
+  {
+    "id": "andre-russell",
+    "name": "Andre Russell",
+    "role": "All-rounder",
+    "country": "West Indies",
+    "team": "KKR",
+    "base": 2,
+    "image": "/assets/andre-russell.webp",
+    "stats": {
+      "Matches": 140,
+      "Runs": 2651,
+      "Average": 28.2,
+      "Strike rate": 174.18,
+      "Wickets": 123,
+      "Economy": 9.51
+    },
+    "status": "Capped",
+    "previousTeams": [
+      "KKR"
+    ],
+    "rating": 99,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/13aec812-5b2f-4388-a9bc-65c6ff17fa38/andre-russell/stats"
+  },
+  {
+    "id": "david-warner",
+    "name": "David Warner",
+    "role": "Batter",
+    "country": "Australia",
+    "team": "DC",
+    "base": 2,
+    "image": "/assets/david-warner.webp",
+    "stats": {
+      "Matches": 184,
+      "Runs": 6565,
+      "Average": 40.52,
+      "Strike rate": 139.77,
+      "Wickets": 0,
+      "Economy": 12
+    },
+    "status": "Capped",
+    "previousTeams": [
+      "DC",
+      "SRH"
+    ],
+    "rating": 99,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/c33d72e5-250e-4c78-b87f-889d17e82ada/david-warner/stats"
+  },
+  {
+    "id": "kane-williamson",
+    "name": "Kane Williamson",
+    "role": "Batter",
+    "country": "New Zealand",
+    "team": "GT",
+    "base": 1.25,
+    "image": "/assets/kane-williamson.webp",
+    "stats": {
+      "Matches": 79,
+      "Runs": 2128,
+      "Average": 35.47,
+      "Strike rate": 125.69,
+      "Wickets": 0,
+      "Economy": 10.33
+    },
+    "status": "Capped",
+    "previousTeams": [
+      "GT",
+      "SRH"
+    ],
+    "rating": 80,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/c116c88f-18a1-4b7c-aa6c-d309742d80ed/kane-williamson/stats"
+  },
+  {
+    "id": "ravichandaran-ashwin",
+    "name": "Ravichandran Ashwin",
+    "role": "All-rounder",
+    "country": "India",
+    "status": "Capped",
+    "team": "RR",
+    "base": 1.25,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 221,
+      "Runs": 833,
+      "Average": 13.02,
+      "Strike rate": 118.16,
+      "Wickets": 187,
+      "Economy": 7.2
+    },
+    "previousTeams": [
+      "RR",
+      "CSK",
+      "PBKS",
+      "DC"
+    ],
+    "rating": 81,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/0efdfede-6e6a-4290-a72a-4619a5e8aa5d/ravichandran-ashwin/stats"
+  },
+  {
+    "id": "moeen-ali",
+    "name": "Moeen Ali",
+    "role": "All-rounder",
+    "country": "England",
+    "status": "Capped",
+    "team": "CSK",
+    "base": 1,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 73,
+      "Runs": 1167,
+      "Average": 22.02,
+      "Strike rate": 139.76,
+      "Wickets": 41,
+      "Economy": 7.23
+    },
+    "previousTeams": [
+      "CSK",
+      "RCB"
+    ],
+    "rating": 74,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/2ee5a398-48e8-421f-be0b-5eaefbcb1975/moeen-ali/stats"
+  },
+  {
+    "id": "mayank-agarawal",
+    "name": "Mayank Agarwal",
+    "role": "Batter",
+    "country": "India",
+    "status": "Capped",
+    "team": "SRH",
+    "base": 1,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 131,
+      "Runs": 2756,
+      "Average": 22.97,
+      "Strike rate": 133.53,
+      "Wickets": 0,
+      "Economy": 0
+    },
+    "previousTeams": [
+      "SRH",
+      "RCB",
+      "DC",
+      "PBKS"
+    ],
+    "rating": 79,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/03509458-4ece-44c7-b959-a04ed68fe312/mayank-agarwal/stats"
+  },
+  {
+    "id": "shakib-al-hasan",
+    "name": "Shakib Al Hasan",
+    "role": "All-rounder",
+    "country": "Bangladesh",
+    "status": "Capped",
+    "team": "—",
+    "base": 1,
+    "image": "/assets/commons-shakib-al-hasan.jpg",
+    "stats": {
+      "Matches": 71,
+      "Runs": 793,
+      "Average": 19.83,
+      "Strike rate": 124.49,
+      "Wickets": 63,
+      "Economy": 7.44
+    },
+    "previousTeams": [
+      "SRH",
+      "KKR"
+    ],
+    "rating": 72,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/6b21ee91-238d-45ac-a6fd-ceaa0435e336/shakib-al-hasan/stats",
+    "photoCredit": {
+      "image": "/assets/commons-shakib-al-hasan.jpg",
+      "title": "File:Shakib Al Hasan (4) (cropped).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Shakib_Al_Hasan_(4)_(cropped).jpg",
+      "author": "Nurunnaby Chowdhury (Hasive)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Wikimedia thumbnail, resized"
+    }
+  },
+  {
+    "id": "tim-southee",
+    "name": "Tim Southee",
+    "role": "Bowler",
+    "country": "New Zealand",
+    "status": "Capped",
+    "team": "—",
+    "base": 0.75,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 54,
+      "Runs": 120,
+      "Average": 9.23,
+      "Strike rate": 112.15,
+      "Wickets": 47,
+      "Economy": 8.66
+    },
+    "previousTeams": [
+      "CSK",
+      "RR",
+      "MI",
+      "RCB",
+      "KKR"
+    ],
+    "rating": 68,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/e3b38fd4-d689-4272-ab54-2633337ccda0/tim-southee/stats"
+  },
+  {
+    "id": "krishnappa-gowtham",
+    "name": "Krishnappa Gowtham",
+    "role": "All-rounder",
+    "country": "India",
+    "status": "Capped",
+    "team": "LSG",
+    "base": 1,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 36,
+      "Runs": 247,
+      "Average": 13.72,
+      "Strike rate": 166.89,
+      "Wickets": 21,
+      "Economy": 8.24
+    },
+    "previousTeams": [
+      "LSG",
+      "MI",
+      "RR",
+      "PBKS",
+      "CSK"
+    ],
+    "rating": 72,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/52dab0c2-2732-4b53-bcaf-31d62c5ee1a2/krishnappa-gowtham/stats"
+  },
+  {
+    "id": "chris-jordan",
+    "name": "Chris Jordan",
+    "role": "Bowler",
+    "country": "England",
+    "status": "Capped",
+    "team": "—",
+    "base": 0.75,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 34,
+      "Runs": 81,
+      "Average": 8.1,
+      "Strike rate": 105.19,
+      "Wickets": 30,
+      "Economy": 9.61
+    },
+    "previousTeams": [
+      "RCB",
+      "SRH",
+      "PBKS",
+      "CSK",
+      "MI"
+    ],
+    "rating": 65,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/1149561f-bc0e-4271-8e81-cd6937373b19/chris-jordan/stats"
+  },
+  {
+    "id": "wayne-parnell",
+    "name": "Wayne Parnell",
+    "role": "Bowler",
+    "country": "South Africa",
+    "status": "Capped",
+    "team": "—",
+    "base": 1,
+    "image": "/assets/commons-wayne-parnell.jpg",
+    "stats": {
+      "Matches": 33,
+      "Runs": 65,
+      "Average": 6.5,
+      "Strike rate": 81.25,
+      "Wickets": 35,
+      "Economy": 7.78
+    },
+    "previousTeams": [
+      "DC",
+      "RCB"
+    ],
+    "rating": 70,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/fd7c064a-9974-4cbc-b2d6-04c2695adc90/wayne-parnell/stats",
+    "photoCredit": {
+      "image": "/assets/commons-wayne-parnell.jpg",
+      "title": "File:WAYNE PARNELL (15520474620).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:WAYNE_PARNELL_(15520474620).jpg",
+      "author": "NAPARAZZI",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Wikimedia thumbnail, resized"
+    }
+  },
+  {
+    "id": "mohammad-nabi",
+    "name": "Mohammad Nabi",
+    "role": "All-rounder",
+    "country": "Afghanistan",
+    "status": "Capped",
+    "team": "MI",
+    "base": 0.75,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 24,
+      "Runs": 215,
+      "Average": 13.44,
+      "Strike rate": 143.33,
+      "Wickets": 15,
+      "Economy": 7.44
+    },
+    "previousTeams": [
+      "MI",
+      "SRH",
+      "KKR"
+    ],
+    "rating": 67,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/38b8c965-4d75-4297-b2c9-470ea3f4548d/mohammad-nabi/stats"
+  },
+  {
+    "id": "andrew-tye",
+    "name": "Andrew Tye",
+    "role": "Bowler",
+    "country": "Australia",
+    "status": "Capped",
+    "team": "—",
+    "base": 1,
+    "image": "/assets/commons-andrew-tye.jpg",
+    "stats": {
+      "Matches": 30,
+      "Runs": 91,
+      "Average": 10.11,
+      "Strike rate": 119.74,
+      "Wickets": 42,
+      "Economy": 8.59
+    },
+    "previousTeams": [
+      "PBKS",
+      "RR",
+      "LSG"
+    ],
+    "rating": 73,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/ed5da2ef-6c11-43a4-9c31-d9c22978ed69/andrew-tye/stats",
+    "photoCredit": {
+      "image": "/assets/commons-andrew-tye.jpg",
+      "title": "File:2018.02.03.20.38.56-AUSvNZL T20 NZL innings, SCG-0001 (38618205890) (Tye cropped).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:2018.02.03.20.38.56-AUSvNZL_T20_NZL_innings,_SCG-0001_(38618205890)_(Tye_cropped).jpg",
+      "author": "www.davidmolloyphotography.com from Sydney, Australia",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "Wikimedia thumbnail, resized"
+    }
+  },
+  {
+    "id": "sam-billings",
+    "name": "Sam Billings",
+    "role": "Wicketkeeper",
+    "country": "England",
+    "status": "Capped",
+    "team": "—",
+    "base": 0.75,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 30,
+      "Runs": 503,
+      "Average": 19.35,
+      "Strike rate": 129.64,
+      "Wickets": 0,
+      "Economy": 0
+    },
+    "previousTeams": [
+      "CSK",
+      "DC",
+      "KKR"
+    ],
+    "rating": 68,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/c1e419a2-7995-4ea3-9de9-ce87fffc214b/sam-billings/stats"
+  },
+  {
+    "id": "jimmy-neesham",
+    "name": "Jimmy Neesham",
+    "role": "All-rounder",
+    "country": "New Zealand",
+    "status": "Capped",
+    "team": "—",
+    "base": 0.75,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 14,
+      "Runs": 92,
+      "Average": 10.22,
+      "Strike rate": 98.92,
+      "Wickets": 8,
+      "Economy": 9.28
+    },
+    "previousTeams": [
+      "DC",
+      "PBKS",
+      "MI",
+      "RR"
+    ],
+    "rating": 58,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/36abfe45-8862-43fa-95fa-7fcbfb36ba1c/jimmy-neesham/stats"
+  },
+  {
+    "id": "adam-zampa",
+    "name": "Adam Zampa",
+    "role": "Bowler",
+    "country": "Australia",
+    "status": "Capped",
+    "team": "RR",
+    "base": 1,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 22,
+      "Runs": 15,
+      "Average": 3,
+      "Strike rate": 62.5,
+      "Wickets": 31,
+      "Economy": 8.38
+    },
+    "previousTeams": [
+      "RR",
+      "RCB"
+    ],
+    "rating": 72,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/6cc76501-4e1a-40d2-87e1-b7839ce38059/adam-zampa/stats"
+  },
+  {
+    "id": "mujeeb-ur-rahman",
+    "name": "Mujeeb Ur Rahman",
+    "role": "Bowler",
+    "country": "Afghanistan",
+    "status": "Capped",
+    "team": "—",
+    "base": 0.75,
+    "image": "/assets/commons-mujeeb-ur-rahman.jpg",
+    "stats": {
+      "Matches": 20,
+      "Runs": 12,
+      "Average": 4,
+      "Strike rate": 80,
+      "Wickets": 20,
+      "Economy": 8.34
+    },
+    "previousTeams": [
+      "PBKS",
+      "SRH",
+      "KKR"
+    ],
+    "rating": 67,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/e1625257-d55e-4739-aee0-d025bb010bb4/mujeeb-ur-rahman/stats",
+    "photoCredit": {
+      "image": "/assets/commons-mujeeb-ur-rahman.jpg",
+      "title": "File:Mujeeb Ur Rahman celebrating.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Mujeeb_Ur_Rahman_celebrating.jpg",
+      "author": "Afghanistan Cricket Board",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Wikimedia thumbnail, resized"
+    }
+  },
+  {
+    "id": "evin-lewis",
+    "name": "Evin Lewis",
+    "role": "Batter",
+    "country": "West Indies",
+    "status": "Capped",
+    "team": "—",
+    "base": 1,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 27,
+      "Runs": 654,
+      "Average": 27.25,
+      "Strike rate": 137.11,
+      "Wickets": 0,
+      "Economy": 0
+    },
+    "previousTeams": [
+      "MI",
+      "RR",
+      "LSG"
+    ],
+    "rating": 72,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/f595365f-0c4d-4e0a-84f0-cfbc426b311d/evin-lewis/stats"
+  },
+  {
+    "id": "sikandar-raza",
+    "name": "Sikandar Raza",
+    "role": "All-rounder",
+    "country": "Zimbabwe",
+    "status": "Capped",
+    "team": "PBKS",
+    "base": 0.75,
+    "image": "/assets/commons-sikandar-raza.jpg",
+    "stats": {
+      "Matches": 9,
+      "Runs": 182,
+      "Average": 26,
+      "Strike rate": 133.82,
+      "Wickets": 3,
+      "Economy": 10.07
+    },
+    "previousTeams": [
+      "PBKS"
+    ],
+    "rating": 68,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/e709909b-cfd6-49e7-a6db-43a762f564fa/sikandar-raza/stats",
+    "photoCredit": {
+      "image": "/assets/commons-sikandar-raza.jpg",
+      "title": "File:Sikandar Raza 2022.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Sikandar_Raza_2022.jpg",
+      "author": "Storm machine",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Wikimedia thumbnail, resized"
+    }
+  },
+  {
+    "id": "keemo-paul",
+    "name": "Keemo Paul",
+    "role": "All-rounder",
+    "country": "West Indies",
+    "status": "Capped",
+    "team": "—",
+    "base": 0.75,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 8,
+      "Runs": 18,
+      "Average": 3.6,
+      "Strike rate": 75,
+      "Wickets": 9,
+      "Economy": 8.72
+    },
+    "previousTeams": [
+      "DC"
+    ],
+    "rating": 55,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/f471fd20-a7ed-4023-b641-e8fd4a378f93/keemo-paul/stats"
+  },
+  {
+    "id": "rilee-rossouw",
+    "name": "Rilee Rossouw",
+    "role": "Batter",
+    "country": "South Africa",
+    "status": "Capped",
+    "team": "PBKS",
+    "base": 1,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 22,
+      "Runs": 473,
+      "Average": 23.65,
+      "Strike rate": 153.57,
+      "Wickets": 0,
+      "Economy": 0
+    },
+    "previousTeams": [
+      "PBKS",
+      "RCB",
+      "DC"
+    ],
+    "rating": 73,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/70735230-a10c-4d89-951c-cbb1aa08c441/rilee-rossouw/stats"
+  },
+  {
+    "id": "josh-little",
+    "name": "Josh Little",
+    "role": "Bowler",
+    "country": "Ireland",
+    "status": "Capped",
+    "team": "GT",
+    "base": 0.75,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 11,
+      "Runs": 0,
+      "Average": 0,
+      "Strike rate": 0,
+      "Wickets": 11,
+      "Economy": 8.92
+    },
+    "previousTeams": [
+      "GT"
+    ],
+    "rating": 66,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/a50083a4-9bf7-4b9d-9c16-5318bbaa4320/josh-little/stats"
+  },
+  {
+    "id": "faf-du-plessis",
+    "name": "Faf Du Plessis",
+    "role": "Batter",
+    "country": "South Africa",
+    "team": "DC",
+    "base": 1.5,
+    "image": "/assets/faf-du-plessis.webp",
+    "stats": {
+      "Matches": 154,
+      "Runs": 4773,
+      "Average": 35.1,
+      "Strike rate": 135.79,
+      "Wickets": 0,
+      "Economy": 16
+    },
+    "status": "Capped",
+    "previousTeams": [
+      "DC",
+      "CSK",
+      "RCB"
+    ],
+    "rating": 88,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/44127ee0-4d73-4112-b548-06cb36437491/faf-du-plessis/stats"
+  },
+  {
+    "id": "glenn-maxwell",
+    "name": "Glenn Maxwell",
+    "role": "All-rounder",
+    "country": "Australia",
+    "team": "PBKS",
+    "base": 1.5,
+    "image": "/assets/glenn-maxwell.webp",
+    "stats": {
+      "Matches": 141,
+      "Runs": 2819,
+      "Average": 23.89,
+      "Strike rate": 155.15,
+      "Wickets": 41,
+      "Economy": 8.3
+    },
+    "status": "Capped",
+    "previousTeams": [
+      "PBKS",
+      "DC",
+      "MI",
+      "RCB"
+    ],
+    "rating": 90,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/7dd9d9c6-247d-4156-9a60-34f133a8053a/glenn-maxwell/stats"
+  },
+  {
+    "id": "tymal-mills",
+    "name": "Tymal Mills",
+    "role": "Bowler",
+    "country": "England",
+    "status": "Capped",
+    "team": "—",
+    "base": 0.75,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 10,
+      "Runs": 8,
+      "Average": 2,
+      "Strike rate": 57.14,
+      "Wickets": 11,
+      "Economy": 9.85
+    },
+    "previousTeams": [
+      "RCB",
+      "MI"
+    ],
+    "rating": 66,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/d0eebbaf-de6c-49d6-a4f4-7bfee1c810c6/tymal-mills/stats"
+  },
+  {
+    "id": "odean-smith",
+    "name": "Odean Smith",
+    "role": "All-rounder",
+    "country": "West Indies",
+    "status": "Capped",
+    "team": "—",
+    "base": 0.75,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 6,
+      "Runs": 51,
+      "Average": 17,
+      "Strike rate": 115.91,
+      "Wickets": 6,
+      "Economy": 11.87
+    },
+    "previousTeams": [
+      "PBKS",
+      "GT"
+    ],
+    "rating": 63,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/ae3bb659-b917-4f8d-9d79-909266279db6/odean-smith/stats"
+  },
+  {
+    "id": "bhanuka-rajapaksa",
+    "name": "Bhanuka Rajapaksa",
+    "role": "Batter",
+    "country": "Sri Lanka",
+    "status": "Capped",
+    "team": "—",
+    "base": 1,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 13,
+      "Runs": 277,
+      "Average": 23.08,
+      "Strike rate": 145.03,
+      "Wickets": 0,
+      "Economy": 0
+    },
+    "previousTeams": [
+      "PBKS"
+    ],
+    "rating": 70,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/48626391-b5fc-4b3b-aa9f-63dffde34b8e/bhanuka-rajapaksa/stats"
+  },
+  {
+    "id": "reece-topley",
+    "name": "Reece Topley",
+    "role": "Bowler",
+    "country": "England",
+    "status": "Capped",
+    "team": "RCB",
+    "base": 0.75,
+    "image": "/assets/commons-reece-topley.png",
+    "stats": {
+      "Matches": 6,
+      "Runs": 3,
+      "Average": 0,
+      "Strike rate": 50,
+      "Wickets": 5,
+      "Economy": 11.1
+    },
+    "previousTeams": [
+      "RCB"
+    ],
+    "rating": 63,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/cf7b11bf-d9e6-4a83-9844-afe856003820/reece-topley/stats",
+    "photoCredit": {
+      "image": "/assets/commons-reece-topley.png",
+      "title": "File:Reece Topley (cropped).png",
+      "source": "https://commons.wikimedia.org/wiki/File:Reece_Topley_(cropped).png",
+      "author": "Kyle Andrews",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Wikimedia thumbnail, resized"
+    }
+  },
+  {
+    "id": "tabraiz-shamsi",
+    "name": "Tabraiz Shamsi",
+    "role": "Bowler",
+    "country": "South Africa",
+    "status": "Capped",
+    "team": "—",
+    "base": 0.75,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 5,
+      "Runs": 2,
+      "Average": 0,
+      "Strike rate": 50,
+      "Wickets": 3,
+      "Economy": 9.05
+    },
+    "previousTeams": [
+      "RCB",
+      "RR"
+    ],
+    "rating": 63,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/746ae350-c01a-48d0-9e4f-f88bb98a958a/tabraiz-shamsi/stats"
+  },
+  {
+    "id": "harry-brook",
+    "name": "Harry Brook",
+    "role": "Batter",
+    "country": "England",
+    "status": "Capped",
+    "team": "DC",
+    "base": 0.75,
+    "image": "/assets/commons-harry-brook.jpg",
+    "stats": {
+      "Matches": 11,
+      "Runs": 190,
+      "Average": 21.11,
+      "Strike rate": 123.38,
+      "Wickets": 0,
+      "Economy": 0
+    },
+    "previousTeams": [
+      "DC",
+      "SRH"
+    ],
+    "rating": 65,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/80fcaf4e-f1e0-4d9b-a25e-f942b6ecac6e/harry-brook/stats",
+    "photoCredit": {
+      "image": "/assets/commons-harry-brook.jpg",
+      "title": "File:Harry Brook County cricket cropped.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Harry_Brook_County_cricket_cropped.jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "changes": "Wikimedia thumbnail, resized"
+    }
+  },
+  {
+    "id": "josh-philippe",
+    "name": "Josh Philippe",
+    "role": "Wicketkeeper",
+    "country": "Australia",
+    "status": "Capped",
+    "team": "—",
+    "base": 0.75,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 5,
+      "Runs": 78,
+      "Average": 19.5,
+      "Strike rate": 101.3,
+      "Wickets": 0,
+      "Economy": 0
+    },
+    "previousTeams": [
+      "RCB"
+    ],
+    "rating": 63,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/d67fb8ea-d018-417b-a0f9-0595696cf5b7/josh-philippe/stats"
+  },
+  {
+    "id": "ashton-turner",
+    "name": "Ashton Turner",
+    "role": "Batter",
+    "country": "Australia",
+    "status": "Capped",
+    "team": "LSG",
+    "base": 0.75,
+    "image": "/assets/commons-ashton-turner.jpg",
+    "stats": {
+      "Matches": 6,
+      "Runs": 24,
+      "Average": 4.8,
+      "Strike rate": 85.71,
+      "Wickets": 0,
+      "Economy": 0
+    },
+    "previousTeams": [
+      "LSG",
+      "RR"
+    ],
+    "rating": 58,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/090201da-dd57-432f-ac7b-b2df7937429b/ashton-turner/stats",
+    "photoCredit": {
+      "image": "/assets/commons-ashton-turner.jpg",
+      "title": "File:ASHTON TURNER (15520068750).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:ASHTON_TURNER_(15520068750).jpg",
+      "author": "NAPARAZZI",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "changes": "Wikimedia thumbnail, resized"
+    }
+  },
+  {
+    "id": "adil-rashid",
+    "name": "Adil Rashid",
+    "role": "Bowler",
+    "country": "England",
+    "status": "Capped",
+    "team": "—",
+    "base": 0.75,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 3,
+      "Runs": 22,
+      "Average": 11,
+      "Strike rate": 137.5,
+      "Wickets": 2,
+      "Economy": 9.1
+    },
+    "previousTeams": [
+      "PBKS",
+      "SRH"
+    ],
+    "rating": 63,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/c20199ac-b4a8-4290-b170-c46b2041c6ae/adil-rashid/stats"
+  },
+  {
+    "id": "alex-carey",
+    "name": "Alex Carey",
+    "role": "Wicketkeeper",
+    "country": "Australia",
+    "status": "Capped",
+    "team": "—",
+    "base": 0.75,
+    "image": "/assets/commons-alex-carey.jpg",
+    "stats": {
+      "Matches": 3,
+      "Runs": 32,
+      "Average": 16,
+      "Strike rate": 110.34,
+      "Wickets": 0,
+      "Economy": 0
+    },
+    "previousTeams": [
+      "DC"
+    ],
+    "rating": 63,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/2aad2148-c3c0-4643-82a4-195f9aec1b63/alex-carey/stats",
+    "photoCredit": {
+      "image": "/assets/commons-alex-carey.jpg",
+      "title": "File:Alex Carey wicket-keeping Ashes 2021 (cropped 2).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Alex_Carey_wicket-keeping_Ashes_2021_(cropped_2).jpg",
+      "author": "WikiWanderer261",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Wikimedia thumbnail, resized"
+    }
+  },
+  {
+    "id": "vijayakanth-viyaskanth",
+    "name": "Vijayakanth Viyaskanth",
+    "role": "Bowler",
+    "country": "Sri Lanka",
+    "status": "Capped",
+    "team": "SRH",
+    "base": 0.75,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 3,
+      "Runs": 7,
+      "Average": 0,
+      "Strike rate": 140,
+      "Wickets": 1,
+      "Economy": 8.6
+    },
+    "previousTeams": [
+      "SRH"
+    ],
+    "rating": 62,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/de6a6d73-dd08-4779-97f0-85ba421accd4/vijayakanth-viyaskanth/stats"
+  },
+  {
+    "id": "keshav-maharaj",
+    "name": "Keshav Maharaj",
+    "role": "Bowler",
+    "country": "South Africa",
+    "status": "Capped",
+    "team": "RR",
+    "base": 0.75,
+    "image": "/assets/commons-keshav-maharaj.jpg",
+    "stats": {
+      "Matches": 2,
+      "Runs": 1,
+      "Average": 1,
+      "Strike rate": 50,
+      "Wickets": 2,
+      "Economy": 6.5
+    },
+    "previousTeams": [
+      "RR"
+    ],
+    "rating": 66,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/0ffdb1b8-673b-43ba-899d-f73591b333e3/keshav-maharaj/stats",
+    "photoCredit": {
+      "image": "/assets/commons-keshav-maharaj.jpg",
+      "title": "File:New face 6- Keshav Maharaj.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:New_face_6-_Keshav_Maharaj.jpg",
+      "author": "Dave Morton",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "changes": "Wikimedia thumbnail, resized"
+    }
+  },
+  {
+    "id": "lizaad-williams",
+    "name": "Lizaad Williams",
+    "role": "Bowler",
+    "country": "South Africa",
+    "status": "Capped",
+    "team": "DC",
+    "base": 0.75,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 2,
+      "Runs": 1,
+      "Average": 0,
+      "Strike rate": 50,
+      "Wickets": 1,
+      "Economy": 12
+    },
+    "previousTeams": [
+      "DC"
+    ],
+    "rating": 61,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/393eeccd-579f-426a-9aee-2b4727e8aeb3/lizaad-williams/stats"
+  },
+  {
+    "id": "junior-dala",
+    "name": "Junior Dala",
+    "role": "All-rounder",
+    "country": "South Africa",
+    "status": "Capped",
+    "team": "—",
+    "base": 0.75,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 1,
+      "Runs": 0,
+      "Average": 0,
+      "Strike rate": 0,
+      "Wickets": 0,
+      "Economy": 11.33
+    },
+    "previousTeams": [
+      "DC"
+    ],
+    "rating": 66,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/aed16708-0559-47b9-81c2-5066016260d1/junior-dala/stats"
+  },
+  {
+    "id": "michael-neser",
+    "name": "Michael Neser",
+    "role": "All-rounder",
+    "country": "Australia",
+    "status": "Capped",
+    "team": "—",
+    "base": 0.75,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 1,
+      "Runs": 0,
+      "Average": 0,
+      "Strike rate": 0,
+      "Wickets": 0,
+      "Economy": 15.5
+    },
+    "previousTeams": [
+      "PBKS"
+    ],
+    "rating": 66,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/aeb0dd7a-e273-4095-b4c3-c63a06b23234/michael-gertges-neser-16721/stats"
+  },
+  {
+    "id": "rassie-van-der-dussen",
+    "name": "Rassie Van Der Dussen",
+    "role": "Batter",
+    "country": "South Africa",
+    "status": "Capped",
+    "team": "—",
+    "base": 0.75,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 3,
+      "Runs": 22,
+      "Average": 11,
+      "Strike rate": 91.67,
+      "Wickets": 0,
+      "Economy": 0
+    },
+    "previousTeams": [
+      "RR"
+    ],
+    "rating": 61,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/edfa67cc-e625-44d4-b0b6-60714fb7a7ac/rassie-van-der-dussen/stats"
+  },
+  {
+    "id": "litton-das",
+    "name": "Litton Das",
+    "role": "Wicketkeeper",
+    "country": "Bangladesh",
+    "status": "Capped",
+    "team": "—",
+    "base": 0.75,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 1,
+      "Runs": 4,
+      "Average": 4,
+      "Strike rate": 100,
+      "Wickets": 0,
+      "Economy": 0
+    },
+    "previousTeams": [
+      "KKR"
+    ],
+    "rating": 62,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/4f69b720-c9c8-44ce-8d46-155133f10728/litton-kumer-das/stats"
+  },
+  {
+    "id": "karim-janat",
+    "name": "Karim Janat",
+    "role": "All-rounder",
+    "country": "Afghanistan",
+    "status": "Capped",
+    "team": "—",
+    "base": 0.75,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 1,
+      "Runs": 0,
+      "Average": 0,
+      "Strike rate": 0,
+      "Wickets": 0,
+      "Economy": 30
+    },
+    "previousTeams": [],
+    "rating": 66,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/4df28f56-9d78-4b47-bbb4-16b85bac53fd/karim-janat/stats"
+  },
+  {
+    "id": "piyush-chawla",
+    "name": "Piyush Chawla",
+    "role": "Bowler",
+    "country": "India",
+    "status": "Uncapped",
+    "team": "MI",
+    "base": 0.5,
+    "image": "/assets/commons-piyush-chawla.jpg",
+    "stats": {
+      "Matches": 192,
+      "Runs": 624,
+      "Average": 11.14,
+      "Strike rate": 110.83,
+      "Wickets": 192,
+      "Economy": 7.96
+    },
+    "previousTeams": [
+      "MI",
+      "PBKS",
+      "KKR",
+      "CSK"
+    ],
+    "rating": 82,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/0b1c7c66-2451-4596-92a4-a2112fbb0514/piyush-chawla/stats",
+    "photoCredit": {
+      "image": "/assets/commons-piyush-chawla.jpg",
+      "title": "File:Piyush Chawla 2019.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Piyush_Chawla_2019.jpg",
+      "author": "Dee03",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Wikimedia thumbnail, resized"
+    }
+  },
+  {
+    "id": "mohit-sharma",
+    "name": "Mohit Sharma",
+    "role": "Bowler",
+    "country": "India",
+    "status": "Uncapped",
+    "team": "GT",
+    "base": 0.5,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 120,
+      "Runs": 125,
+      "Average": 6.94,
+      "Strike rate": 91.91,
+      "Wickets": 134,
+      "Economy": 8.77
+    },
+    "previousTeams": [
+      "GT",
+      "CSK",
+      "PBKS",
+      "DC"
+    ],
+    "rating": 79,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/a543fc75-a84e-4e9e-b3dc-c901ab8380c8/mohit-sharma/stats"
+  },
+  {
+    "id": "siddharth-kaul",
+    "name": "Siddharth Kaul",
+    "role": "Bowler",
+    "country": "India",
+    "status": "Uncapped",
+    "team": "—",
+    "base": 0.3,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 55,
+      "Runs": 20,
+      "Average": 5,
+      "Strike rate": 55.56,
+      "Wickets": 58,
+      "Economy": 8.63
+    },
+    "previousTeams": [
+      "KKR",
+      "DC",
+      "SRH",
+      "RCB"
+    ],
+    "rating": 71,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/bcafa9a9-c187-4bf3-bb6d-fb074a906843/siddharth-kaul/stats"
+  },
+  {
+    "id": "rishi-dhawan",
+    "name": "Rishi Dhawan",
+    "role": "All-rounder",
+    "country": "India",
+    "status": "Uncapped",
+    "team": "PBKS",
+    "base": 0.3,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 39,
+      "Runs": 210,
+      "Average": 19.09,
+      "Strike rate": 112.3,
+      "Wickets": 25,
+      "Economy": 8.08
+    },
+    "previousTeams": [
+      "PBKS",
+      "MI",
+      "KKR"
+    ],
+    "rating": 64,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/37ed5b4e-e8ef-4f6b-9d63-3086db1dc980/rishi-dhawan/stats"
+  },
+  {
+    "id": "ankit-singh-rajpoot",
+    "name": "Ankit Singh Rajpoot",
+    "role": "Bowler",
+    "country": "India",
+    "status": "Uncapped",
+    "team": "—",
+    "base": 0.3,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 29,
+      "Runs": 26,
+      "Average": 5.2,
+      "Strike rate": 63.41,
+      "Wickets": 24,
+      "Economy": 9.23
+    },
+    "previousTeams": [
+      "CSK",
+      "KKR",
+      "PBKS",
+      "RR",
+      "LSG"
+    ],
+    "rating": 65,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/c5ac2e50-1332-44cc-969a-8540ea93e252/ankit-rajpoot/stats"
+  },
+  {
+    "id": "basil-thampi",
+    "name": "Basil Thampi",
+    "role": "Bowler",
+    "country": "India",
+    "status": "Uncapped",
+    "team": "—",
+    "base": 0.3,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 25,
+      "Runs": 32,
+      "Average": 32,
+      "Strike rate": 91.43,
+      "Wickets": 22,
+      "Economy": 9.74
+    },
+    "previousTeams": [
+      "SRH",
+      "MI"
+    ],
+    "rating": 64,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/fb614dfe-7837-4f32-a6bf-d69cfb32df7d/basil-thampi/stats"
+  },
+  {
+    "id": "unmukt-chand",
+    "name": "Unmukt Chand",
+    "role": "Wicketkeeper",
+    "country": "USA",
+    "status": "Uncapped",
+    "team": "—",
+    "base": 0.3,
+    "image": "/assets/commons-unmukt-chand.jpg",
+    "stats": {
+      "Matches": 21,
+      "Runs": 300,
+      "Average": 15,
+      "Strike rate": 100,
+      "Wickets": 0,
+      "Economy": 0
+    },
+    "previousTeams": [
+      "DC",
+      "RR",
+      "MI"
+    ],
+    "rating": 60,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/168836b0-5a68-40a8-b8c8-35ff45b99c96/unmukt-chand-11661/stats",
+    "photoCredit": {
+      "image": "/assets/commons-unmukt-chand.jpg",
+      "title": "File:Unmukt Chand.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Unmukt_Chand.jpg",
+      "author": "Dee03",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Wikimedia thumbnail, resized"
+    }
+  },
+  {
+    "id": "narayan-jagadeesan",
+    "name": "Narayan Jagadeesan",
+    "role": "Wicketkeeper",
+    "country": "India",
+    "status": "Uncapped",
+    "team": "—",
+    "base": 0.3,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 13,
+      "Runs": 162,
+      "Average": 18,
+      "Strike rate": 110.2,
+      "Wickets": 0,
+      "Economy": 0
+    },
+    "previousTeams": [
+      "CSK",
+      "KKR"
+    ],
+    "rating": 62,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/c5af63ba-87d1-4bc6-9b9a-0f5930b9baf7/narayan-jagadeesan/stats"
+  },
+  {
+    "id": "priyam-garg",
+    "name": "Priyam Garg",
+    "role": "Batter",
+    "country": "India",
+    "status": "Uncapped",
+    "team": "—",
+    "base": 0.3,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 23,
+      "Runs": 273,
+      "Average": 15.17,
+      "Strike rate": 113.28,
+      "Wickets": 0,
+      "Economy": 0
+    },
+    "previousTeams": [
+      "SRH",
+      "DC"
+    ],
+    "rating": 62,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/27040aff-d3d7-45d7-a9dd-185f26164e18/priyam-garg/stats"
+  },
+  {
+    "id": "sachin-baby",
+    "name": "Sachin Baby",
+    "role": "Batter",
+    "country": "India",
+    "status": "Uncapped",
+    "team": "—",
+    "base": 0.3,
+    "image": "/assets/commons-sachin-baby.jpg",
+    "stats": {
+      "Matches": 20,
+      "Runs": 144,
+      "Average": 16,
+      "Strike rate": 122.03,
+      "Wickets": 2,
+      "Economy": 4.8
+    },
+    "previousTeams": [
+      "RR",
+      "SRH",
+      "RCB"
+    ],
+    "rating": 62,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/6048d888-fff1-4fdf-9492-9773c4de15c7/sachin-baby/stats",
+    "photoCredit": {
+      "image": "/assets/commons-sachin-baby.jpg",
+      "title": "File:Sachin baby.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Sachin_baby.jpg",
+      "author": "Adityadnair15",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Wikimedia thumbnail, resized"
+    }
+  },
+  {
+    "id": "prerak-mankad",
+    "name": "Prerak Mankad",
+    "role": "All-rounder",
+    "country": "India",
+    "status": "Uncapped",
+    "team": "LSG",
+    "base": 0.3,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 6,
+      "Runs": 97,
+      "Average": 32.33,
+      "Strike rate": 132.88,
+      "Wickets": 0,
+      "Economy": 0
+    },
+    "previousTeams": [
+      "LSG",
+      "PBKS"
+    ],
+    "rating": 67,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/503b317e-ffc6-42d5-97b2-290b8e613f8c/prerak-mankad/stats"
+  },
+  {
+    "id": "sumit-kumar",
+    "name": "Sumit Kumar",
+    "role": "All-rounder",
+    "country": "India",
+    "status": "Uncapped",
+    "team": "DC",
+    "base": 0.3,
+    "image": "/assets/commons-sumit-kumar.jpg",
+    "stats": {
+      "Matches": 4,
+      "Runs": 18,
+      "Average": 9,
+      "Strike rate": 75,
+      "Wickets": 0,
+      "Economy": 11.4
+    },
+    "previousTeams": [
+      "DC"
+    ],
+    "rating": 58,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/8414cb49-7954-4b0d-990e-00f524a5ef3c/sumit-kumar/stats",
+    "photoCredit": {
+      "image": "/assets/commons-sumit-kumar.jpg",
+      "title": "File:Sumit kumar3.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Sumit_kumar3.jpg",
+      "author": "Wesleyworks05",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Wikimedia thumbnail, resized"
+    }
+  },
+  {
+    "id": "tom-kohler-cadmore",
+    "name": "Tom Kohler-Cadmore",
+    "role": "Wicketkeeper",
+    "country": "England",
+    "status": "Uncapped",
+    "team": "RR",
+    "base": 0.3,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 4,
+      "Runs": 48,
+      "Average": 16,
+      "Strike rate": 88.89,
+      "Wickets": 0,
+      "Economy": 0
+    },
+    "previousTeams": [
+      "RR"
+    ],
+    "rating": 61,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/b15778e1-38b4-4687-a4ea-b0260953a55d/tom-kohler-cadmore/stats"
+  },
+  {
+    "id": "baba-indrajith",
+    "name": "Baba Indrajith",
+    "role": "Wicketkeeper",
+    "country": "India",
+    "status": "Uncapped",
+    "team": "—",
+    "base": 0.3,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 3,
+      "Runs": 21,
+      "Average": 7,
+      "Strike rate": 70,
+      "Wickets": 0,
+      "Economy": 0
+    },
+    "previousTeams": [
+      "KKR"
+    ],
+    "rating": 59,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/e396280c-f00b-49cb-bebb-f8c62c9fddaa/baba-indrajith/stats"
+  },
+  {
+    "id": "saurav-chauhan",
+    "name": "Saurav Chauhan",
+    "role": "Wicketkeeper",
+    "country": "India",
+    "status": "Uncapped",
+    "team": "RCB",
+    "base": 0.3,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 3,
+      "Runs": 18,
+      "Average": 6,
+      "Strike rate": 120,
+      "Wickets": 0,
+      "Economy": 0
+    },
+    "previousTeams": [
+      "RCB"
+    ],
+    "rating": 63,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/de479686-0c2d-411d-a2c1-04f746321de3/saurav-chauhan/stats"
+  },
+  {
+    "id": "s-midhun",
+    "name": "S. Midhun",
+    "role": "All-rounder",
+    "country": "India",
+    "status": "Uncapped",
+    "team": "—",
+    "base": 0.3,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 1,
+      "Runs": 0,
+      "Average": 0,
+      "Strike rate": 0,
+      "Wickets": 0,
+      "Economy": 13.5
+    },
+    "previousTeams": [
+      "RR"
+    ],
+    "rating": 63,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/120c606d-adfb-4414-aee8-115f93e84c55/sudhesan-midhun/stats"
+  },
+  {
+    "id": "shivam-singh",
+    "name": "Shivam Singh",
+    "role": "All-rounder",
+    "country": "India",
+    "status": "Uncapped",
+    "team": "PBKS",
+    "base": 0.3,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 1,
+      "Runs": 2,
+      "Average": 0,
+      "Strike rate": 66.67,
+      "Wickets": 0,
+      "Economy": 0
+    },
+    "previousTeams": [
+      "PBKS"
+    ],
+    "rating": 59,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/b0d9aee4-045b-40ce-a5b1-dca3d5386420/shivam-singh/stats"
+  },
+  {
+    "id": "b-r-sharath",
+    "name": "B.R Sharath",
+    "role": "Wicketkeeper",
+    "country": "India",
+    "status": "Uncapped",
+    "team": "GT",
+    "base": 0.3,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 1,
+      "Runs": 2,
+      "Average": 2,
+      "Strike rate": 40,
+      "Wickets": 0,
+      "Economy": 0
+    },
+    "previousTeams": [
+      "GT"
+    ],
+    "rating": 58,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/14291d32-efa8-4668-9e49-4c5697b9be5b/belur-sharath/stats"
+  },
+  {
+    "id": "abhijeet-tomar",
+    "name": "Abhijeet Tomar",
+    "role": "Batter",
+    "country": "India",
+    "status": "Uncapped",
+    "team": "—",
+    "base": 0.3,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 1,
+      "Runs": 4,
+      "Average": 4,
+      "Strike rate": 50,
+      "Wickets": 0,
+      "Economy": 0
+    },
+    "previousTeams": [
+      "KKR"
+    ],
+    "rating": 59,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/a3855a31-49d0-4920-9bac-57808f96a303/abhijeet-tomar/stats"
+  },
+  {
+    "id": "prayas-ray-barman",
+    "name": "Prayas Ray Barman",
+    "role": "Batter",
+    "country": "India",
+    "status": "Uncapped",
+    "team": "—",
+    "base": 0.3,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 1,
+      "Runs": 19,
+      "Average": 19,
+      "Strike rate": 79.17,
+      "Wickets": 0,
+      "Economy": 14
+    },
+    "previousTeams": [
+      "RCB"
+    ],
+    "rating": 62,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/2a10f29b-e7ee-4b7a-b696-8023694bc3f1/prayas-ray-barman/stats"
+  },
+  {
+    "id": "ajay-ahlawat",
+    "name": "Ajay Ahlawat",
+    "role": "All-rounder",
+    "country": "India",
+    "status": "Uncapped",
+    "team": "—",
+    "base": 0.3,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": null,
+      "Runs": null,
+      "Average": null,
+      "Strike rate": null,
+      "Wickets": null,
+      "Economy": null
+    },
+    "previousTeams": [],
+    "rating": 55,
+    "ratingMissing": [
+      "Matches",
+      "Runs",
+      "Strike rate",
+      "Wickets",
+      "Economy"
+    ],
+    "iplStatsSource": null
+  },
+  {
+    "id": "akash-parkar",
+    "name": "Akash Parkar",
+    "role": "All-rounder",
+    "country": "India",
+    "status": "Uncapped",
+    "team": "—",
+    "base": 0.3,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": null,
+      "Runs": null,
+      "Average": null,
+      "Strike rate": null,
+      "Wickets": null,
+      "Economy": null
+    },
+    "previousTeams": [],
+    "rating": 55,
+    "ratingMissing": [
+      "Matches",
+      "Runs",
+      "Strike rate",
+      "Wickets",
+      "Economy"
+    ],
+    "iplStatsSource": null
+  },
+  {
+    "id": "akash-vashisht",
+    "name": "Akash Vashisht",
+    "role": "All-rounder",
+    "country": "India",
+    "status": "Uncapped",
+    "team": "—",
+    "base": 0.3,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": null,
+      "Runs": null,
+      "Average": null,
+      "Strike rate": null,
+      "Wickets": null,
+      "Economy": null
+    },
+    "previousTeams": [
+      "RR"
+    ],
+    "rating": 55,
+    "ratingMissing": [
+      "Matches",
+      "Runs",
+      "Strike rate",
+      "Wickets",
+      "Economy"
+    ],
+    "iplStatsSource": null
+  },
+  {
+    "id": "arjun-azad",
+    "name": "Arjun Azad",
+    "role": "All-rounder",
+    "country": "India",
+    "status": "Uncapped",
+    "team": "—",
+    "base": 0.3,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": null,
+      "Runs": null,
+      "Average": null,
+      "Strike rate": null,
+      "Wickets": null,
+      "Economy": null
+    },
+    "previousTeams": [],
+    "rating": 55,
+    "ratingMissing": [
+      "Matches",
+      "Runs",
+      "Strike rate",
+      "Wickets",
+      "Economy"
+    ],
+    "iplStatsSource": null
+  },
+  {
+    "id": "baba-aparajith",
+    "name": "Baba Aparajith",
+    "role": "All-rounder",
+    "country": "India",
+    "status": "Uncapped",
+    "team": "—",
+    "base": 0.3,
+    "image": "/assets/commons-baba-aparajith.jpg",
+    "stats": {
+      "Matches": 0,
+      "Runs": 0,
+      "Average": 0,
+      "Strike rate": 0,
+      "Wickets": 0,
+      "Economy": 0
+    },
+    "previousTeams": [],
+    "rating": 55,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/18a861d1-7d5c-4b02-909c-0cf723ab85ca/baba-aparajith/stats",
+    "photoCredit": {
+      "image": "/assets/commons-baba-aparajith.jpg",
+      "title": "File:Baba Aparajith.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Baba_Aparajith.jpg",
+      "author": "Dee03",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Wikimedia thumbnail, resized"
+    }
+  },
+  {
+    "id": "ben-howell",
+    "name": "Ben Howell",
+    "role": "All-rounder",
+    "country": "England",
+    "status": "Uncapped",
+    "team": "—",
+    "base": 0.3,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 0,
+      "Runs": 0,
+      "Average": 0,
+      "Strike rate": 0,
+      "Wickets": 0,
+      "Economy": 0
+    },
+    "previousTeams": [
+      "PBKS"
+    ],
+    "rating": 55,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/399c1885-957f-4946-b34f-f932889b7047/benny-howell/stats"
+  },
+  {
+    "id": "bharat-sharma",
+    "name": "Bharat Sharma",
+    "role": "All-rounder",
+    "country": "India",
+    "status": "Uncapped",
+    "team": "—",
+    "base": 0.3,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": null,
+      "Runs": null,
+      "Average": null,
+      "Strike rate": null,
+      "Wickets": null,
+      "Economy": null
+    },
+    "previousTeams": [],
+    "rating": 55,
+    "ratingMissing": [
+      "Matches",
+      "Runs",
+      "Strike rate",
+      "Wickets",
+      "Economy"
+    ],
+    "iplStatsSource": null
+  },
+  {
+    "id": "dhruv-kaushik",
+    "name": "Dhruv Kaushik",
+    "role": "All-rounder",
+    "country": "India",
+    "status": "Uncapped",
+    "team": "—",
+    "base": 0.3,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": null,
+      "Runs": null,
+      "Average": null,
+      "Strike rate": null,
+      "Wickets": null,
+      "Economy": null
+    },
+    "previousTeams": [],
+    "rating": 55,
+    "ratingMissing": [
+      "Matches",
+      "Runs",
+      "Strike rate",
+      "Wickets",
+      "Economy"
+    ],
+    "iplStatsSource": null
+  },
+  {
+    "id": "digvijay-deshmukh",
+    "name": "Digvijay Deshmukh",
+    "role": "All-rounder",
+    "country": "India",
+    "status": "Uncapped",
+    "team": "—",
+    "base": 0.3,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 0,
+      "Runs": 0,
+      "Average": 0,
+      "Strike rate": 0,
+      "Wickets": 0,
+      "Economy": 0
+    },
+    "previousTeams": [
+      "MI"
+    ],
+    "rating": 55,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/365b9a9a-2b8e-4d3d-adc0-29d36a2ff996/digvijay-deshmukh/stats"
+  },
+  {
+    "id": "duan-jansen",
+    "name": "Duan Jansen",
+    "role": "All-rounder",
+    "country": "South Africa",
+    "status": "Uncapped",
+    "team": "—",
+    "base": 0.3,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 1,
+      "Runs": 0,
+      "Average": 0,
+      "Strike rate": 0,
+      "Wickets": 1,
+      "Economy": 13.25
+    },
+    "previousTeams": [],
+    "rating": 63,
+    "ratingMissing": [],
+    "iplStatsSource": "https://www.iplt20.com/players/10dd4c2a-b621-439e-b2e9-468f52ed4ec5/duan-jansen/stats"
+  },
+  {
+    "id": "gaurav-gambhir",
+    "name": "Gaurav Gambhir",
+    "role": "All-rounder",
+    "country": "India",
+    "status": "Uncapped",
+    "team": "—",
+    "base": 0.3,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": null,
+      "Runs": null,
+      "Average": null,
+      "Strike rate": null,
+      "Wickets": null,
+      "Economy": null
+    },
+    "previousTeams": [],
+    "rating": 55,
+    "ratingMissing": [
+      "Matches",
+      "Runs",
+      "Strike rate",
+      "Wickets",
+      "Economy"
+    ],
+    "iplStatsSource": null
+  },
+  {
+    "id": "girinath-reddy",
+    "name": "Girinath Reddy",
+    "role": "All-rounder",
+    "country": "India",
+    "status": "Uncapped",
+    "team": "—",
+    "base": 0.3,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": null,
+      "Runs": null,
+      "Average": null,
+      "Strike rate": null,
+      "Wickets": null,
+      "Economy": null
+    },
+    "previousTeams": [],
+    "rating": 55,
+    "ratingMissing": [
+      "Matches",
+      "Runs",
+      "Strike rate",
+      "Wickets",
+      "Economy"
+    ],
+    "iplStatsSource": null
+  },
+  {
+    "id": "hemanth-kumar",
+    "name": "Hemanth Kumar",
+    "role": "All-rounder",
+    "country": "India",
+    "status": "Uncapped",
+    "team": "—",
+    "base": 0.3,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": null,
+      "Runs": null,
+      "Average": null,
+      "Strike rate": null,
+      "Wickets": null,
+      "Economy": null
+    },
+    "previousTeams": [],
+    "rating": 55,
+    "ratingMissing": [
+      "Matches",
+      "Runs",
+      "Strike rate",
+      "Wickets",
+      "Economy"
+    ],
+    "iplStatsSource": null
+  },
+  {
+    "id": "jonty-sidhu",
+    "name": "Jonty Sidhu",
+    "role": "All-rounder",
+    "country": "India",
+    "status": "Uncapped",
+    "team": "—",
+    "base": 0.3,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": null,
+      "Runs": null,
+      "Average": null,
+      "Strike rate": null,
+      "Wickets": null,
+      "Economy": null
+    },
+    "previousTeams": [],
+    "rating": 55,
+    "ratingMissing": [
+      "Matches",
+      "Runs",
+      "Strike rate",
+      "Wickets",
+      "Economy"
+    ],
+    "iplStatsSource": null
+  },
+  {
+    "id": "kamal-tripathi",
+    "name": "Kamal Tripathi",
+    "role": "All-rounder",
+    "country": "India",
+    "status": "Uncapped",
+    "team": "—",
+    "base": 0.3,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": null,
+      "Runs": null,
+      "Average": null,
+      "Strike rate": null,
+      "Wickets": null,
+      "Economy": null
+    },
+    "previousTeams": [],
+    "rating": 55,
+    "ratingMissing": [
+      "Matches",
+      "Runs",
+      "Strike rate",
+      "Wickets",
+      "Economy"
+    ],
+    "iplStatsSource": null
+  },
+  {
+    "id": "arshad-khan",
+    "name": "Arshad Khan",
+    "role": "Bowler",
+    "country": "India",
+    "team": "GT",
+    "base": 0.3,
+    "image": "/assets/player-placeholder.svg",
+    "stats": {
+      "Matches": 27,
+      "Runs": 147,
+      "Average": 21,
+      "Strike rate": 148.48,
+      "Wickets": 18,
+      "Economy": 11.06
+    },
+    "status": "Uncapped",
+    "previousTeams": [
+      "GT"
+    ],
+    "iplStatsSource": "https://www.iplt20.com/players/8a2833b0-63de-40e2-b6b9-d155205e232f/arshad-khan/stats",
+    "rating": 60,
+    "ratingMissing": []
   }
 ]
