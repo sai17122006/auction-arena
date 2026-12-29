@@ -54,6 +54,10 @@ function selectionPage(){
 }
 const openXI=new Set();
 document.addEventListener('toggle',e=>{const t=e.target.dataset?.xiTeam;if(t)e.target.open?openXI.add(t):openXI.delete(t)},true);
+function xiAverage(team){
+ const list=(room.selections?.[team]||[]).map(id=>P(id)).filter(p=>Number.isFinite(p?.rating));
+ return list.length?(list.reduce((n,p)=>n+p.rating,0)/list.length).toFixed(1):'—';
+}
 function teamXI(r){
  const ids=room.selections?.[r.team]||[],list=ids.map(id=>P(id)).filter(Boolean),sales=room.sales||[];
  const paid=id=>{const s=sales.filter(s=>s.player===id&&s.team===r.team).pop();return Number.isFinite(s?.amount)?'₹'+s.amount.toFixed(2)+' Cr':'—'};
@@ -67,7 +71,7 @@ function standingsPage(){
  const winners=rows.filter(r=>r.score===rows[0].score);
  return sectionHead('Final standings','Ranked by player quality and role balance.')+
  '<div class="winner panel"><div class="winner-icon">'+icon('trophy',32)+'</div><div><span class="eyebrow">'+(winners.length>1?'JOINT WINNERS':'AUCTION WINNER')+'</span><h2>'+winners.map(r=>esc(T(r.team).name)).join(' · ')+'</h2><p>'+fmt(rows[0].score)+' points</p></div></div>'+
- '<div class="panel standings">'+rows.map((r,i)=>'<details class="xi-drop" data-xi-team="'+r.team+'" style="--team:'+T(r.team).color+'" '+(openXI.has(r.team)?'open':'')+'><summary class="rank-row"><b>#'+(rows.findIndex(x=>x.score===r.score)+1)+'</b>'+crest(T(r.team),36)+'<div><strong>'+esc(T(r.team).name)+'</strong><small>'+esc(r.name)+'</small></div><strong>'+fmt(r.score)+' pts</strong></summary>'+teamXI(r)+'</details>').join('')+'</div>'+
+ '<div class="panel standings">'+rows.map((r,i)=>'<details class="xi-drop" data-xi-team="'+r.team+'" style="--team:'+T(r.team).color+'" '+(openXI.has(r.team)?'open':'')+'><summary class="rank-row"><b>#'+(rows.findIndex(x=>x.score===r.score)+1)+'</b>'+crest(T(r.team),36)+'<div><strong>'+esc(T(r.team).name)+'</strong><small>'+esc(r.name)+'</small><small>XI average rating '+xiAverage(r.team)+'</small></div><strong>'+fmt(r.score)+' pts</strong></summary>'+teamXI(r)+'</details>').join('')+'</div>'+
  finalReport()+
  '<section class="content-section">'+'</section>';
 }
@@ -143,7 +147,7 @@ function showModal(type,extra){
   '<button class="btn secondary" data-open-board="results" data-close-menu>Sale results</button>'+
   '<button class="btn secondary" data-modal="invite">Room code · '+esc(room.code)+'</button>'+
   '<button class="btn secondary" data-action="sound-toggle">'+(soundEnabled?'Mute sound effects':'Enable sound effects')+'</button>'+
-  (room.host?'<hr><h3>Host settings</h3><button class="btn secondary" data-action="'+(room.paused?'resume':'pause')+'">'+(room.paused?'Resume auction':'Pause auction')+'</button><button class="btn secondary" data-action="next" '+(room.paused||room.rtm?'disabled':'')+'>Close lot</button><button class="btn secondary" data-modal="end">End auction</button>':'')+
+  (room.host?'<hr><h3>Host settings</h3><button class="btn secondary" data-action="'+(room.paused?'resume':'pause')+'">'+(room.paused?'Resume auction':'Pause auction')+'</button><button class="btn secondary" data-action="skip-set" '+(room.paused||room.rtm||room.bid||room.round===2?'disabled':'')+'>Skip set</button><button class="btn secondary" data-action="next" '+(room.paused||room.rtm?'disabled':'')+'>Close lot</button><button class="btn secondary" data-modal="end">End auction</button>':'')+
   '<button class="btn secondary" data-go="lobby">Lobby overview</button></div>';
  } else if(type==='invite'){
   title='Invite friends';sub='Share this link and room code with your friends.';
@@ -310,6 +314,7 @@ document.addEventListener('click',async e=>{
   }
   if(a==='start')await roomAction('start');
   if(a==='next')await roomAction('next');
+  if(a==='skip-set'){closeModal();await roomAction('skip-set')}
   if(a==='pause'||a==='resume'){await roomAction(a);if(modal==='live-menu')showModal('live-menu')}
   if(a==='end'){await roomAction('end');closeModal()}
   if(a==='finish')await roomAction('finish');

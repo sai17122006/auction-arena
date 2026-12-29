@@ -34,9 +34,10 @@ function buildAuctionSets() {
   const used=new Set(marquee.flat()),sets=marquee.map((ids,i)=>({
     id:'M'+(i+1),name:'Marquee '+(i+1),role:'Marquee',status:'Capped',players:ids.filter(id=>playerMap.has(id))
   }));
-  const roles=['Batter','Bowler','Wicketkeeper','All-rounder'],labels=['BAT','BOWL','WK','AR'];
+  const roles=['Batter','Bowler','All-rounder','Wicketkeeper'],labels=['BAT','BOWL','AR','WK'];
   const ranked=(a,b)=>(b.rating||0)-(a.rating||0)||a.name.localeCompare(b.name);
-  for(const status of ['Capped','Uncapped'])for(let i=0;i<roles.length;i++){
+  for(const status of ['Capped','Uncapped']){const byRole=[];for(let i=0;i<roles.length;i++){
+    byRole[i]=[];
     const role=roles[i],group=players.filter(p=>p.status===status&&p.role===role&&!used.has(p.id)).sort(ranked);
     let order;
     if(status==='Capped'){
@@ -45,10 +46,12 @@ function buildAuctionSets() {
       order=[];
       while(levels.some(g=>g.length))for(const level of levels)if(level.length)order.push(level.pop());
     }else order=shuffle(group);
-    for(let n=1;order.length;n++)sets.push({
+    for(let n=1;order.length;n++)byRole[i].push({
       id:(status==='Capped'?'C':'U')+labels[i]+n,name:status+' '+role+' set '+n,
       role,status,players:order.splice(0,8).map(p=>p.id)
     });
+  }
+  for(let n=0;byRole.some(g=>g[n]);n++)for(const g of byRole)if(g[n])sets.push(g[n]);
   }
   return sets;
 }
@@ -220,7 +223,7 @@ function decideRtm(r,action,offer) {
   }
   if(q.stage==='buyer'){
     const amount=action==='raise'?Number(offer):q.amount;
-    if(action==='raise'&&amount!==nextBid(q.amount))fail('Final raise must be ₹'+nextBid(q.amount).toFixed(2)+' Cr.');
+    if(action==='raise'){let step=nextBid(q.amount);while(step<amount&&step<1000)step=nextBid(step);if(step!==amount)fail('Choose a raise from the list.');}
     if(!Number.isFinite(amount)||money(amount)!==amount||amount<q.amount||!canBid(r,q.buyer,amount))fail('Final offer exceeds purse or squad limits.');
     q.final=amount;r.bid={team:q.buyer,amount};open('final');
     log(r,q.buyer+' set the final offer at ₹'+amount.toFixed(2)+' Cr.');return;
@@ -378,6 +381,19 @@ function api(route,b,t,remoteAddress) {
     if(!m.host||r.phase!=='lobby')fail('Bot settings are available in the lobby only.',403);
     r.bots=!!b.bots;
     log(r,'Host '+(r.bots?'enabled':'disabled')+' bot bidding.');
+  } else if(route==='/api/skip-set') {
+    if(!m.host||r.phase!=='auction') fail('Only the host can skip a set.',403);
+    if(r.pausedRemaining||r.rtm) fail('Resume the auction or finish RTM first.');
+    if(r.bid) fail('A bid is active. Skip the set after this player is sold.');
+    if(r.round===2) fail('Sets cannot be skipped in the unsold round.');
+    const set=r.sets.find(s=>s.players.includes(r.current));
+    if(!set) fail('No set to skip.');
+    r.sales=r.sales||[];
+    while(r.index<r.order.length&&set.players.includes(r.order[r.index])) {
+      const id=r.order[r.index++];
+      if(!Object.values(r.squads).some(s=>s.includes(id))) r.sales.push({player:id,team:null,amount:null,status:'unsold'});
+    }
+    log(r,'Host skipped '+set.name+'.');startPlayer(r);
   } else if(route==='/api/pause') {
     if(!m.host||r.phase!=='auction'||r.pausedRemaining||r.rtm) fail('Cannot pause auction.',403);
     r.pausedRemaining=Math.max(1,r.deadline-Date.now());r.deadline=null;log(r,'Host paused the auction.');

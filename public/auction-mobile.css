@@ -100,3 +100,5 @@
  .rtm-sheet-actions input{width:95px;min-height:44px;font-size:16px}
  .live-bid-area:has(.rtm-panel) .live-bid-form{visibility:hidden}
 }
+
+.rtm-offer{min-height:44px;min-width:140px;font-size:16px;padding:6px 10px;border:1px solid #a86c39;border-radius:8px;background:#1a2028;color:#fff}

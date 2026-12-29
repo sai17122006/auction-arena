@@ -140,13 +140,13 @@ test('room sets have fixed marquees, role order, balanced capped groups and no d
   const a=rules.buildAuctionSets(),b=rules.buildAuctionSets();
   assert.deepEqual(a[0].players,['virat-kohli','rohit-sharma','ms-dhoni','jasprit-bumrah','shubman-gill','rishabh-pant','suryakumar-yadav','rashid-khan']);
   assert.deepEqual(a[1].players,['shreyas-iyer','hardik-pandya','ravindra-jadeja','kl-rahul','pat-cummins','axar-patel','yashasvi-jaiswal','ruturaj-gaikwad']);
-  const roles=['Batter','Bowler','Wicketkeeper','All-rounder'];
+  const roles=['Batter','Bowler','All-rounder','Wicketkeeper'];
   const order=['Capped','Uncapped'].flatMap(s=>roles.map(r=>s+' '+r));
   let last=-1;
   const ids=[];
   for(const s of a.slice(2)){
-    const index=order.indexOf(s.status+' '+s.role);
-    assert.ok(index>=last&&index>=0);last=index;
+    const index=(s.status==='Capped'?0:1000)+Number(s.name.split(' ').pop())*10+roles.indexOf(s.role);
+    assert.ok(index>last);last=index;
     assert.ok(s.players.length>0&&s.players.length<=8);
     assert.ok(s.players.every(id=>byId.get(id).role===s.role&&byId.get(id).status===s.status));
     ids.push(...s.players);
