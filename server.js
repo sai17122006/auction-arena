@@ -104,6 +104,7 @@ function publicState(r,t) {
     index:r.index, total:r.order?.length||0, log:r.log, standings:r.standings||[],
     selections:r.phase==='finished'?r.selections||{}:(me&&r.selections?.[me.team]?{[me.team]:r.selections[me.team]}:{}), autoPicked:r.phase==='finished'?r.autoPicked||[]:[],
     trades:me?(r.trades||[]).filter(q=>q.from===me.team||q.to===me.team):[],
+    tradeOpen:r.phase==='selection'&&!!r.tradeOpen, tradeDone:r.tradeDone||[],
     xiSubmitted:r.members.filter(x=>!x.bot&&r.selections?.[x.team]).map(x=>x.team),
     retained:me?r.squads[me.team]||[]:[],
     retentionConfirmed:!!me?.retentionConfirmed,retentionPrices:me?r.retentionPrices?.[me.team]||{}:{},
@@ -245,10 +246,37 @@ function canBid(r,team,amount) {
   if(overseas(r.current)&&r.squads[team].filter(overseas).length>=overseasLimit(r))return false;
   return slots>0 && amount<=r.balances[team];
 }
+// Bot "manager brain": what a player is worth to this team right now, in crores.
+const BOT_PRICES=[[55,0.3],[65,0.8],[72,1.8],[78,3.5],[84,6.5],[88,9],[92,13],[95,16],[98,20]];
+function botValue(r,team,id=r.current) {
+  const p=playerMap.get(id); if(!p)return 0;
+  const rating=p.rating||60, squad=(r.squads?.[team]||[]).map(x=>playerMap.get(x)).filter(Boolean);
+  const balance=Number(r.balances?.[team])||0, size=r.squadSize||20;
+  let value=BOT_PRICES[0][1];
+  for(let i=1;i<BOT_PRICES.length;i++) {
+    const [x1,y1]=BOT_PRICES[i-1],[x2,y2]=BOT_PRICES[i];
+    if(rating>=x1) value=y1+(y2-y1)*Math.min(1,(rating-x1)/(x2-x1));
+  }
+  // Role need: chase what the squad lacks, ease off when a role is full.
+  const share={Batter:0.3,Bowler:0.35,'All-rounder':0.22,Wicketkeeper:0.13}[p.role]||0.25;
+  const have=squad.filter(x=>x.role===p.role).length;
+  if(have>=Math.ceil(share*size)) value*=0.5; else if(have<(p.role==='Wicketkeeper'?1:3)) value*=1.2;
+  // Spending pace: spend more when rich for the places left, save when short.
+  const core=Math.min(size,18), left=Math.max(1,core-squad.length);
+  const pace=(balance/left)/((r.purse||120)/core);
+  value*=Math.max(0.6,Math.min(1.5,pace));
+  // Each bot has its own taste, fixed for this player so it does not change mid-bidding.
+  let h=0; for(const c of String(r.code||'')+team+id) h=(h*31+c.charCodeAt(0))>>>0;
+  value*=0.8+(h%1000)/2500;
+  if(squad.length<11) value=Math.max(value,p.base||0);
+  // Keep money back to complete at least 15 players.
+  const reserve=0.5*Math.max(0,Math.min(size,15)-squad.length-1);
+  return Math.max(0,Math.min(value,balance-reserve));
+}
 function botRtmAction(r,q,bot,random=Math.random){
-  if(q.stage==='owner')return bot&&random()<.5?'use':'pass';
-  if(q.stage==='buyer')return bot&&random()<.4&&canBid(r,q.buyer,nextBid(q.amount))?'raise':'keep';
-  return bot&&canBid(r,q.team,q.final)&&random()<.65?'accept':'decline';
+  if(q.stage==='owner')return bot&&botValue(r,q.team)>=q.amount?'use':'pass';
+  if(q.stage==='buyer')return bot&&canBid(r,q.buyer,nextBid(q.amount))&&botValue(r,q.buyer)>nextBid(q.amount)*1.1&&random()<.7?'raise':'keep';
+  return bot&&canBid(r,q.team,q.final)&&botValue(r,q.team)>=q.final*(0.85+random()*0.3)?'accept':'decline';
 }
 function bid(r,team,amount) {
   if(r.rtm) fail('Waiting for the RTM decision.');
@@ -264,7 +292,7 @@ function bid(r,team,amount) {
   log(r,team+' bid ₹'+amount.toFixed(2)+' Cr for '+playerMap.get(r.current).name);
 }
 function autoXI(r,team) {
-  const ids=r.squads[team]; const groups=['Wicketkeeper','Batter','All-rounder','Bowler'];
+  const ids=[...r.squads[team]].sort((a,b)=>(playerMap.get(b)?.rating||0)-(playerMap.get(a)?.rating||0)); const groups=['Wicketkeeper','Batter','All-rounder','Bowler'];
   const selected=[];
   for(const role of groups) {
     const count=role==='Bowler'?3:role==='Batter'?3:1;
@@ -280,6 +308,15 @@ function autoXI(r,team) {
 function trade(r,m,b) {
   if(r.phase!=='selection') fail('The trade window is closed.');
   r.trades ||= [];
+  if(!r.tradeOpen) fail('The trade window is closed.');
+  const close=()=>{r.tradeOpen=false;for(const q of r.trades)if(q.status==='pending')q.status='expired';log(r,'Trade window closed. Select your Playing XI.');};
+  if(b.op==='close') { if(!m.host) fail('Only the host can close the trade window.',403); close(); return; }
+  if(b.op==='done') {
+    if(!r.tradeDone.includes(m.team)) r.tradeDone.push(m.team);
+    if(r.members.every(x=>x.bot||r.tradeDone.includes(x.team))) close();
+    return;
+  }
+  if(r.tradeDone.includes(m.team)) fail('You already finished trading.');
   const human=t=>r.members.find(x=>x.team===t&&!x.bot);
   const check=q=>{
     for(const t of [q.from,q.to]) if(human(t)&&r.selections[t]) fail(t+' has already submitted a Playing XI.');
@@ -320,7 +357,7 @@ function trade(r,m,b) {
   }
 }
 function autoSelections(r) {
-  r.selections={};
+  r.selections={}; r.tradeOpen=true; r.tradeDone=[];
   for(const m of r.members) if(m.bot) r.selections[m.team]=autoXI(r,m.team);
 }
 function score(r,team) {
@@ -358,13 +395,15 @@ function tickRooms(activeRooms=rooms.values(),notify=publish){
     if(r.phase!=='auction'||r.pausedRemaining) continue;
     const now=Date.now(); let changed=false;
     if(now>=r.deadline) {settle(r);changed=true;}
-    else if(r.bots && now>(r.nextBot||0) && r.deadline-now<14000) {
-      r.nextBot=now+3500+Math.random()*3000;
-      const p=playerMap.get(r.current);
-      const min=r.bid?nextBid(r.bid.amount):p?.base;
-      const candidates=r.members.filter(m=>m.bot&&m.team!==r.bid?.team&&canBid(r,m.team,min));
-      if(candidates.length && Math.random()<0.72 && min<=Math.max(1,p.base*(1.5+Math.random()*2))) {
-        try{bid(r,candidates[Math.floor(Math.random()*candidates.length)].team,min);changed=true;}catch{}
+    else if(r.bots) {
+      const lot=r.current+':'+(r.bid?.amount||0), span=(r.bidSeconds||10)*1000;
+      // Think for a human-like moment after each new player or bid, always before the clock runs out.
+      if(r.botLot!==lot) { r.botLot=lot; r.nextBot=now+Math.min(span-1800,700+Math.random()*Math.random()*5000); }
+      if(now>=r.nextBot) {
+        const min=r.bid?nextBid(r.bid.amount):playerMap.get(r.current)?.base;
+        const keen=r.members.filter(m=>m.bot&&m.team!==r.bid?.team&&canBid(r,m.team,min)&&botValue(r,m.team)>=min);
+        if(keen.length) try{bid(r,keen[Math.floor(Math.random()*keen.length)].team,min);changed=true;}catch{}
+        r.nextBot=Infinity;
       }
     }
     if(changed) notify(r);
@@ -489,6 +528,7 @@ function api(route,b,t,remoteAddress) {
     trade(r,m,b);
   } else if(route==='/api/xi') {
     if(r.phase!=='selection') fail('Playing XI selection is closed.');
+    if(r.tradeOpen) fail('Finish the trade window before selecting your XI.');
     const ids=Array.isArray(b.ids)?[...new Set(b.ids)]:[];
     if(ids.length!==xiLimit(r,m.team)||ids.some(id=>!r.squads[m.team].includes(id))) fail('Select the required number of squad players.');
     if(ids.filter(overseas).length>4)fail('Playing XI allows at most four overseas players.');
@@ -549,4 +589,4 @@ if(require.main===module) {
     }
   });
 }
-module.exports={server,rules:{nextBid,overseasLimit,canBid,auctionSets,buildAuctionSets,retentionQuote,botRetention,setRetention,botRtmAction,tickRooms}};
+module.exports={server,rules:{nextBid,overseasLimit,canBid,auctionSets,buildAuctionSets,retentionQuote,botRetention,setRetention,botRtmAction,botValue,tickRooms}};

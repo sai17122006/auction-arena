@@ -6285,7 +6285,7 @@
     "previousTeams": [
       "RCB"
     ],
-    "rating": 78,
+    "rating": 84,
     "ratingMissing": [],
     "iplStatsSource": "https://www.iplt20.com/players/1bd01724-c2b9-403e-8f86-462255d2a34c/devdutt-padikkal/stats",
     "squadSource2026": "https://www.iplt20.com/news/article/tata-ipl-2026-player-retentions-announced",
@@ -6388,7 +6388,8 @@
         "wickets": 0,
         "economy": 0
       }
-    ]
+    ],
+    "manualRating": true
   },
   {
     "id": "obed-mccoy",
@@ -7069,7 +7070,7 @@
     "previousTeams": [
       "DC"
     ],
-    "rating": 88,
+    "rating": 89,
     "ratingMissing": [],
     "iplStatsSource": "https://www.iplt20.com/players/5dd88d41-8842-423f-ab24-c492bef795a4/axar-patel/stats",
     "squadSource2026": "https://www.iplt20.com/news/article/tata-ipl-2026-player-retentions-announced",
@@ -9125,7 +9126,7 @@
       "MI"
     ],
     "iplStatsSource": "https://www.iplt20.com/players/f72b8290-8d0b-49dd-8e2e-25ad5ef10746/naman-dhir/stats",
-    "rating": 76,
+    "rating": 80,
     "ratingMissing": [],
     "squadSource2026": "https://www.iplt20.com/news/article/tata-ipl-2026-player-retentions-announced",
     "ratingComponents": {
@@ -9175,7 +9176,8 @@
         "wickets": 0,
         "economy": 0
       }
-    ]
+    ],
+    "manualRating": true
   },
   {
     "id": "nitish-rana",
@@ -16277,7 +16279,7 @@
     "previousTeams": [
       "RCB"
     ],
-    "rating": 69,
+    "rating": 80,
     "ratingMissing": [],
     "iplStatsSource": "https://www.iplt20.com/players/af866799-ba6c-4277-9918-cd529af96990/romario-shepherd/stats",
     "squadSource2026": "https://www.iplt20.com/news/article/tata-ipl-2026-player-retentions-announced",
@@ -16354,7 +16356,8 @@
         "wickets": 7,
         "economy": 11.92
       }
-    ]
+    ],
+    "manualRating": true
   },
   {
     "id": "sarfaraz-khan",

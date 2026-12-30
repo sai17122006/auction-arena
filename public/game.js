@@ -18,7 +18,7 @@ function roomLobby(){
  const taken=room.members.map(m=>m.team);
  return roomHeader(esc(room.name),'Lobby · '+room.mode.toUpperCase()+' auction · '+room.squadSize+' player squads')+
  (room.ephemeralHost?'<div class="panel squad-warnings">This Render server has no persistent data file configured. Rooms can disappear on sleep, restart or redeploy. Finish the auction in one sitting and avoid redeploying during play.</div>':'')+
- '<div class="panel version-notice"><b>Auction Arena v2.14</b><span>RTM '+(room.rules?.rtm?(room.rules.rtmCards||1)+' card(s) per team':'off')+' · Quick reactions enabled</span></div>'+
+ '<div class="panel version-notice"><b>Auction Arena v2.15</b><span>RTM '+(room.rules?.rtm?(room.rules.rtmCards||1)+' card(s) per team':'off')+' · Quick reactions enabled</span></div>'+
  '<div class="panel lobby-panel"><div class="panel-heading"><div><h3>Room settings</h3><p>Invite friends with a link or share the room code.</p></div><span class="tag green">'+esc(room.visibility.toUpperCase())+'</span></div>'+
  '<div class="setting-grid"><div><small>Auction type</small><b>'+room.mode.toUpperCase()+'</b></div><div><small>Starting purse</small><b>₹'+formatPrice(room.purse)+' Cr</b></div><div><small>Squad size</small><b>'+room.squadSize+'</b></div><div><small>Overseas limit</small><b>'+room.overseasLimit+'</b></div><div><small>Bots</small><b>'+(room.bots?'Enabled':'Disabled')+'</b></div></div>'+
  (room.host?'<label class="toggle-row"><input type="checkbox" id="bots-toggle" '+(room.bots?'checked':'')+'> Fill empty franchises with bots</label>':'')+'</div>'+
@@ -47,25 +47,25 @@ function selectionPage(){
  const ids=room.squads[room.myTeam]||[];const submitted=!!room.selections[room.myTeam];
  const foreign=[...selectedXI].filter(id=>P(id)?.country!=='India').length;
  const roles=[['Batter','Batters'],['Wicketkeeper','Wicketkeepers'],['All-rounder','All-rounders'],['Bowler','Bowlers']];
+ if(room.tradeOpen)return roomHeader('Trade window','Finish trading first. Playing XI selection opens after this.')+tradeWindow();
  return roomHeader('Build your Playing XI','Select up to 11 players from your auction squad.')+
- tradeWindow()+
  '<div class="panel panel-heading"><div><h3>'+esc(T(room.myTeam).name)+'</h3><p>'+selectedXI.size+' / 11 selected · '+foreign+' / 4 overseas</p></div><span class="tag">'+(submitted?'Submitted':'Selection open')+'</span></div>'+
  roles.map(([role,label])=>{const group=ids.map(id=>P(id)).filter(p=>p?.role===role);return '<section class="content-section"><h3>'+label+' · '+group.filter(p=>selectedXI.has(p.id)).length+' selected</h3><div class="player-grid">'+group.map(p=>'<button class="player-card xi-card '+(selectedXI.has(p.id)?'chosen':'')+'" data-xi="'+p.id+'" '+(submitted?'disabled':'')+'><div class="player-image"><img src="'+esc(p.image)+'" alt=""><span class="select-mark">'+(selectedXI.has(p.id)?icon('check',16):'+')+'</span></div><div class="player-info"><strong>'+esc(p.name)+'</strong><small>'+esc(p.role)+' · ★ '+p.rating+(p.country!=='India'?' · Overseas':'')+'</small></div></button>').join('')+'</div></section>'}).join('')+
  '<div class="inline-actions"><button class="btn primary" data-action="submit-xi" '+(submitted?'disabled':'')+'>Submit Playing XI</button>'+(room.host?'<button class="btn secondary" data-action="finish">Publish standings</button>':'')+'</div><p class="muted">Unsubmitted teams receive an automatic XI when the host publishes standings.</p>';
 }
 let tradeDraft={to:'',give:'',get:'',cash:''};
 function tradeWindow(){
- const mine=room.myTeam,done=room.xiSubmitted||[],locked=done.includes(mine);
+ const mine=room.myTeam,done=room.tradeDone||[],locked=done.includes(mine);
  const others=room.members.filter(m=>m.team!==mine&&!done.includes(m.team));
  if(!others.some(m=>m.team===tradeDraft.to))tradeDraft.to=others[0]?.team||'';
  const name=id=>esc(P(id)?.name||id);
  const list=(team,key,label)=>{const ids=room.squads[team]||[];if(!ids.includes(tradeDraft[key]))tradeDraft[key]=ids[0]||'';return '<label>'+label+'<select data-trade="'+key+'">'+ids.map(id=>'<option value="'+esc(id)+'" '+(tradeDraft[key]===id?'selected':'')+'>'+name(id)+' · '+esc(P(id)?.role||'')+'</option>').join('')+'</select></label>'};
- const form=locked?'<p>You submitted your XI, so your trading is closed.</p>':!others.length?'<p>No team is open to trade.</p>':
+ const form=locked?'<p>You finished trading. Waiting for the other managers.</p>':!others.length?'<p>No team is open to trade.</p>':
   '<label>Trade with<select data-trade="to">'+others.map(m=>'<option value="'+m.team+'" '+(tradeDraft.to===m.team?'selected':'')+'>'+esc(T(m.team).name)+' · '+esc(m.name)+'</option>').join('')+'</select></label>'+
   list(mine,'give','You give')+list(tradeDraft.to,'get','You get')+
   '<label>Extra cash you pay (Cr)<input data-trade="cash" type="number" min="0" step="0.25" inputmode="decimal" value="'+esc(tradeDraft.cash)+'" placeholder="0"></label><button class="btn primary" data-trade-op="offer">Send offer</button>';
  const offers=(room.trades||[]).slice().reverse().map(q=>'<div class="trade-offer"><p><b>'+q.from+'</b> gives '+name(q.give)+(q.cash?' + ₹'+q.cash.toFixed(2)+' Cr':'')+' to <b>'+q.to+'</b> for '+name(q.get)+' · '+q.status+'</p>'+(q.status!=='pending'?'':q.to===mine?'<button class="btn primary" data-trade-op="accept" data-id="'+q.id+'">Accept</button><button class="btn secondary" data-trade-op="reject" data-id="'+q.id+'">Reject</button>':'<button class="btn secondary" data-trade-op="cancel" data-id="'+q.id+'">Cancel</button>')+'</div>').join('');
- return '<section class="panel trade-window"><h3>Trade window</h3><p>Swap players before submitting your XI. Your purse: ₹'+Number(room.balances[mine]).toFixed(2)+' Cr</p><div class="trade-form">'+form+'</div>'+offers+'</section>';
+ return '<section class="panel trade-window"><h3>Trade window</h3><p>Swap players now. Your purse: ₹'+Number(room.balances[mine]).toFixed(2)+' Cr</p><div class="trade-form">'+form+'</div>'+offers+'<div class="inline-actions">'+(locked?'':'<button class="btn secondary" data-trade-op="done">Done trading</button>')+(room.host?'<button class="btn primary" data-trade-op="close">Close trade window</button>':'')+'</div></section>';
 }
 document.addEventListener('input',e=>{const k=e.target.dataset?.trade;if(!k)return;tradeDraft[k]=e.target.value;if(k==='to'){tradeDraft.get='';render()}});
 document.addEventListener('click',async e=>{

@@ -214,6 +214,9 @@ test('multiplayer auction lifecycle',async(ctx)=>{
     assert.equal(next.data.sales[0].status,'sold');
     let ended=await call('end',{code},token);
     assert.equal(ended.data.phase,'selection');
+    assert.equal((await call('xi',{code,ids:[]},token)).status,400);
+    assert.equal((await call('trade',{code,op:'close'},friend)).status,403);
+    assert.equal((await call('trade',{code,op:'close'},token)).status,200);
     assert.equal((await call('xi',{code,ids:[]},token)).status,200);
     let final=await call('xi',{code,ids:ended.data.squads.MI},friend);
     assert.equal(final.data.phase,'finished');
