@@ -120,6 +120,11 @@ function liveSquadPanel(teamsView=false){
  }).join('')+'</div>':'<p class="live-empty">No players purchased yet.</p>')+'</section>';
 }
 let rtmChoice={key:'',value:0};
+const bidStep=n=>n<0.995?'₹'+Math.round(n*100)+' L':'₹'+n.toFixed(2)+' Cr';
+function bidHistoryList(){
+ const list=room.bidHistory||[];
+ return list.length?'<ol class="bid-history">'+list.map(h=>{const t=T(h.team),m=room.members.find(x=>x.team===h.team);return '<li data-key="'+h.amount+'" style="color:'+t.color+'"><span>● '+esc(h.team)+(m?' ('+esc(m.name)+')':'')+'</span><b>₹'+Number(h.amount).toFixed(2)+' Cr</b></li>'}).join('')+'</ol>':'';
+}
 const rtmKey=q=>room.code+':'+room.current+':'+q.amount;
 function rtmOptions(q){
  const purse=Number(room.balances?.[q.buyer])||0;let out='';
@@ -147,13 +152,13 @@ function liveAuctionPage(){
  return '<div class="live-room" data-mobile-tab="'+mobileAuctionTab+'"><div class="live-time-line"><div id="live-time-fill"></div></div>'+
  rtmPhoneSheet(q,actor,p)+'<header class="live-header"><div class="live-room-id"><b>'+esc(room.code)+'</b><span>'+esc(set?.name||'Player set')+' · '+lotIndex+'/'+room.total+(room.round===2?' · Round 2':'')+'</span></div>'+
  '<div class="live-header-actions"><span class="live-online">'+room.members.filter(m=>!m.bot).length+' manager(s)</span><button class="live-menu-btn" data-modal="live-menu">Menu</button><span class="live-clock">'+icon('clock',20)+' <b id="timer">--</b></span></div></header>'+
- '<div class="live-grid"><aside class="live-player-panel"><div class="live-portrait"><img src="'+esc(p.image)+'" alt="'+esc(p.name)+'"></div><h1>'+esc(p.name)+'</h1>'+wishButton(p.id)+'<p class="live-role-label">'+esc(p.role)+' · '+(p.country==='India'?'INDIAN':'OVERSEAS')+'</p>'+
+ '<div class="live-grid"><aside class="live-player-panel"><div class="live-portrait"><img src="'+esc(p.image)+'" alt="'+esc(p.name)+'"></div><h1>'+esc(p.name)+'</h1>'+wishButton(p.id)+'<p class="live-role-label">'+esc(p.role)+' · '+(p.country==='India'?'INDIAN':'OVERSEAS')+' · BASE ₹'+Number(p.base).toFixed(2)+' Cr</p>'+
  '<div class="live-stat-box"><small>IPL STATS</small><div class="live-stat-list">'+(Object.entries(stats).filter(([,v])=>v!=null).map(([k,v])=>'<span>'+esc(k)+'</span><strong>'+fmt(v)+'</strong>').join('')||'<span>Unavailable</span>')+'</div></div>'+
  '<div class="live-stat-box"><small>BASE PRICE</small><b class="accent">₹'+Number(p.base).toFixed(2)+' Cr</b></div><div class="live-stat-box"><small>CATEGORY</small><b>'+esc(set?.name||p.role)+'</b></div></aside>'+
  '<main class="live-center"><div class="live-bid-area"><small>'+(room.bid?'CURRENT BID':'BASE PRICE')+'</small><div class="live-price">₹'+Number(room.bid?.amount||p.base).toFixed(2)+' Cr</div>'+
- '<p>'+(room.rtm?'RTM decision':room.paused?'Auction paused':room.bid?'<span class="leading-team" style="color:'+T(room.bid.team).color+'">Leading · '+esc(room.bid.team)+' · '+esc(room.members.find(m=>m.team===room.bid.team)?.name||'')+'</span>':'No bids yet')+'</p>'+rtm+
+ '<p>'+(room.rtm?'RTM decision':room.paused?'Auction paused':room.bid?'<span class="leading-team" style="color:'+T(room.bid.team).color+'">Leading · '+esc(room.bid.team)+' · '+esc(room.members.find(m=>m.team===room.bid.team)?.name||'')+'</span>':'No bids yet')+'</p>'+bidHistoryList()+rtm+
  '<form id="bid-form" class="live-bid-form"><div class="live-purse"><small>'+esc(room.myTeam)+' purse</small><b>₹'+Number(myBalance).toFixed(2)+' Cr</b><small>RTM cards left · '+(room.rules?.rtm?(room.rtmRemaining?.[room.myTeam]||0):0)+'</small></div>'+
- '<div class="live-bid-controls"><button class="live-bid-button" '+(bidPending||room.paused||room.rtm||room.bid?.team===room.myTeam||min>myBalance?'disabled':'')+'>'+ (bidPending?'Sending…':room.rtm?'RTM in progress':room.paused?'Paused':room.bid?.team===room.myTeam?'You lead':min>myBalance?'Not enough balance':'Bid ₹'+Number(min).toFixed(2)+' Cr')+'</button><button type="button" class="sets-trigger" data-modal="sets-popup" aria-label="View player sets">⋮</button>'+
+ '<div class="live-bid-controls"><button class="live-bid-button" '+(bidPending||room.paused||room.rtm||room.bid?.team===room.myTeam||min>myBalance?'disabled':'')+'>'+ (bidPending?'Sending…':room.rtm?'RTM in progress':room.paused?'Paused':room.bid?.team===room.myTeam?'You lead':min>myBalance?'Not enough balance':'Bid ₹'+Number(min).toFixed(2)+' Cr'+(room.bid?'<small class="bid-step">+'+bidStep(min-room.bid.amount)+'</small>':''))+'</button><button type="button" class="sets-trigger" data-modal="sets-popup" aria-label="View player sets">⋮</button>'+
  '<input name="amount" type="hidden" value="'+min+'"></div></form>'+(bidFeedback?'<p class="bid-feedback" role="alert">'+esc(bidFeedback)+'</p>':'')+'</div>'+
  '<div class="mobile-auction-tabs">'+[['squad','Squad'],['teams','Teams'],['chat','Chat'],['log','Log']].map(([id,label])=>'<button data-mobile-tab="'+id+'" class="'+(mobileAuctionTab===id?'active':'')+'" aria-pressed="'+(mobileAuctionTab===id)+'">'+label+'</button>').join('')+'</div>'+liveSquadPanel()+'</main>'+
  '<aside class="live-right"><div class="live-team-section"><div class="live-right-title">FRANCHISES</div><div class="live-franchises">'+room.members.map(m=>'<button class="live-franchise" data-live-team="'+esc(m.team)+'">'+crest(T(m.team),28)+'<span><b>'+esc(m.team)+' '+esc(m.name)+'</b><small>'+((room.squads[m.team]||[]).length)+' players'+(m.team===room.myTeam?' · You':'')+'</small></span><strong>₹'+Number(room.balances[m.team]).toFixed(2)+' Cr</strong></button>').join('')+'</div></div>'+

@@ -279,3 +279,19 @@ input[type=checkbox]{accent-color:var(--orange);width:17px;height:17px}
 .xi-row div{flex:1;min-width:0;display:flex;flex-direction:column;overflow-wrap:anywhere}
 .xi-row strong{white-space:nowrap}
 .xi-note{color:#ffd35d}
+
+.trade-window{padding:14px;margin-bottom:14px;font-size:14px}
+.trade-form{display:grid;gap:10px}
+.trade-form label{display:grid;gap:4px}
+.trade-form select,.trade-form input{width:100%;min-width:0;min-height:44px;font-size:16px;background:#1a2028;color:#fff;border:1px solid #3a4352;border-radius:8px;padding:6px 10px}
+.trade-offer{border-top:1px solid #3a4352;padding-top:8px;margin-top:8px}
+.trade-offer button{margin:0 8px 6px 0}
+
+.timer-options{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.timer-options .btn{min-height:44px}
+
+.bid-history{list-style:none;padding:0;margin:8px auto;width:100%;max-width:420px;font-size:14px}
+.bid-history li{display:flex;justify-content:space-between;gap:8px;padding:4px 8px;text-align:left;background:#12161d}
+.bid-history li span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bid-history li+li{opacity:.7}
+.bid-step{display:block;font-size:14px;line-height:1.2}

@@ -96,13 +96,15 @@ function publicState(r,t) {
   const referenced=new Set([r.current,...(r.sets||[]).flatMap(s=>s.players),...Object.values(r.squads||{}).flat()]);
   return {
     legacyPlayers:legacyPlayers.filter(p=>referenced.has(p.id)),
-    serverNow:Date.now(), ephemeralHost:!!process.env.RENDER&&!process.env.ARENA_DATA_FILE,
+    serverNow:Date.now(), bidHistory:r.bidHistory||[], bidSeconds:r.bidSeconds||10, ephemeralHost:!!process.env.RENDER&&!process.env.ARENA_DATA_FILE,
     code:r.code, name:r.name, visibility:r.visibility, mode:r.mode, squadSize:r.squadSize,
     purse:r.purse, overseasLimit:overseasLimit(r), bots:r.bots, phase:r.phase, host:me?.host||false, myTeam:me?.team||null,
     members:r.members.map(({name,team,host,bot,retentionConfirmed})=>({name,team,host,bot:!!bot,retentionConfirmed:!!retentionConfirmed})),
     squads:r.squads, balances:r.balances, current:r.current, bid:r.bid, deadline:r.deadline, paused:!!r.pausedRemaining, remaining:r.pausedRemaining||null,
     index:r.index, total:r.order?.length||0, log:r.log, standings:r.standings||[],
     selections:r.phase==='finished'?r.selections||{}:(me&&r.selections?.[me.team]?{[me.team]:r.selections[me.team]}:{}), autoPicked:r.phase==='finished'?r.autoPicked||[]:[],
+    trades:me?(r.trades||[]).filter(q=>q.from===me.team||q.to===me.team):[],
+    xiSubmitted:r.members.filter(x=>!x.bot&&r.selections?.[x.team]).map(x=>x.team),
     retained:me?r.squads[me.team]||[]:[],
     retentionConfirmed:!!me?.retentionConfirmed,retentionPrices:me?r.retentionPrices?.[me.team]||{}:{},
     sets:r.sets||auctionSets, sales:r.sales||[], round:r.round||1,
@@ -178,7 +180,7 @@ function startPlayer(r) {
     r.phase='selection'; r.current=null; r.bid=null; r.deadline=null;
     log(r,'Auction complete. Select your Playing XI.'); autoSelections(r); return;
   }
-  r.current=r.order[r.index]; r.bid=null; r.deadline=Date.now()+10000;
+  r.current=r.order[r.index]; r.bid=null; r.bidHistory=[]; r.deadline=Date.now()+(r.bidSeconds||10)*1000;
 }
 function recordLot(r) {
   if(!r.current)return;
@@ -257,7 +259,8 @@ function bid(r,team,amount) {
   if(!Number.isFinite(amount)||Math.abs(amount-min)>0.000001) fail('Next bid is ₹'+min.toFixed(2)+' Cr.');
   if(amount>r.balances[team])fail('Not enough balance.');
   if(!canBid(r,team,amount)) fail('Squad or overseas limit reached.');
-  r.bid={team,amount}; r.deadline=Date.now()+10000;
+  r.bidHistory=[{team,amount},...(r.bidHistory||[])].slice(0,4);
+  r.bid={team,amount}; r.deadline=Date.now()+(r.bidSeconds||10)*1000;
   log(r,team+' bid ₹'+amount.toFixed(2)+' Cr for '+playerMap.get(r.current).name);
 }
 function autoXI(r,team) {
@@ -272,6 +275,49 @@ function autoXI(r,team) {
   const xi=[];let foreign=0;
   for(const id of ordered){if(overseas(id)&&foreign>=4)continue;xi.push(id);if(overseas(id))foreign++;if(xi.length===11)break;}
   return xi;
+}
+// Trade window: open after the auction, until a team submits its Playing XI.
+function trade(r,m,b) {
+  if(r.phase!=='selection') fail('The trade window is closed.');
+  r.trades ||= [];
+  const human=t=>r.members.find(x=>x.team===t&&!x.bot);
+  const check=q=>{
+    for(const t of [q.from,q.to]) if(human(t)&&r.selections[t]) fail(t+' has already submitted a Playing XI.');
+    if(!r.squads[q.from].includes(q.give)||!r.squads[q.to].includes(q.get)) fail('One of these players has already moved.');
+    for(const [t,out,into,pay] of [[q.from,q.give,q.get,q.cash],[q.to,q.get,q.give,-q.cash]]) {
+      if(r.squads[t].filter(id=>id!==out).concat(into).filter(overseas).length>overseasLimit(r)) fail(t+' would exceed the overseas limit.');
+      if(money(r.balances[t]-pay)<0) fail(t+' does not have enough purse.');
+    }
+  };
+  const apply=q=>{
+    check(q);
+    const swap=(t,out,into)=>r.squads[t]=r.squads[t].map(id=>id===out?into:id);
+    swap(q.from,q.give,q.get);swap(q.to,q.get,q.give);
+    r.balances[q.from]=money(r.balances[q.from]-q.cash);r.balances[q.to]=money(r.balances[q.to]+q.cash);
+    for(const s of r.sales||[]) { if(s.player===q.give&&s.team===q.from)s.team=q.to; else if(s.player===q.get&&s.team===q.to)s.team=q.from; }
+    for(const t of [q.from,q.to]) if(!human(t)&&r.selections[t]) r.selections[t]=autoXI(r,t);
+    q.status='accepted';
+    log(r,'Trade: '+q.from+' gave '+playerMap.get(q.give).name+' to '+q.to+' for '+playerMap.get(q.get).name+(q.cash?' plus ₹'+q.cash.toFixed(2)+' Cr':'')+'.');
+  };
+  if(b.op==='offer') {
+    const q={id:token().slice(0,8),from:m.team,to:String(b.to),give:String(b.give),get:String(b.get),cash:money(Number(b.cash)||0),status:'pending'};
+    const other=r.members.find(x=>x.team===q.to);
+    if(!other||q.to===q.from) fail('Choose another team.');
+    if(q.cash<0) fail('Cash cannot be negative.');
+    if(r.trades.filter(x=>x.from===m.team&&x.status==='pending').length>=3) fail('You already have three pending offers.');
+    check(q);r.trades.push(q);
+    if(other.bot) {
+      const rating=id=>playerMap.get(id)?.rating||60;
+      if(rating(q.give)+q.cash*2>=rating(q.get)) apply(q); else q.status='rejected';
+    }
+  } else {
+    const q=r.trades.find(x=>x.id===b.id&&x.status==='pending');
+    if(!q) fail('This offer is no longer open.');
+    if(b.op==='cancel'&&q.from===m.team) q.status='cancelled';
+    else if(b.op==='reject'&&q.to===m.team) q.status='rejected';
+    else if(b.op==='accept'&&q.to===m.team) apply(q);
+    else fail('You cannot do that with this offer.');
+  }
 }
 function autoSelections(r) {
   r.selections={};
@@ -381,6 +427,10 @@ function api(route,b,t,remoteAddress) {
     if(!m.host||r.phase!=='lobby')fail('Bot settings are available in the lobby only.',403);
     r.bots=!!b.bots;
     log(r,'Host '+(r.bots?'enabled':'disabled')+' bot bidding.');
+  } else if(route==='/api/timer') {
+    if(!m.host||r.phase!=='auction') fail('Only the host can change the timer.',403);
+    if(![5,7,10,15,20].includes(Number(b.seconds))) fail('Choose 5, 7, 10, 15 or 20 seconds.');
+    r.bidSeconds=Number(b.seconds);log(r,'Host set the bidding timer to '+r.bidSeconds+' seconds.');
   } else if(route==='/api/skip-set') {
     if(!m.host||r.phase!=='auction') fail('Only the host can skip a set.',403);
     if(r.pausedRemaining||r.rtm) fail('Resume the auction or finish RTM first.');
@@ -435,6 +485,8 @@ function api(route,b,t,remoteAddress) {
     if(r.rtm)fail('Resolve the RTM decision first.');
     r.rtm=null;recordLot(r);
     r.phase='selection';r.current=null;r.bid=null;r.deadline=null;r.pausedRemaining=null;autoSelections(r);log(r,'Host closed the auction.');
+  } else if(route==='/api/trade') {
+    trade(r,m,b);
   } else if(route==='/api/xi') {
     if(r.phase!=='selection') fail('Playing XI selection is closed.');
     const ids=Array.isArray(b.ids)?[...new Set(b.ids)]:[];
